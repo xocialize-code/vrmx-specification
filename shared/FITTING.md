@@ -1,0 +1,554 @@
+# Spec-fit: fitting tops and bottoms to any body
+
+**Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
+
+**Status:** version 0.6 (2026-11-18; notes on other tools' internals removed, 2026-11-26, VRMX-A D38). All five steps are built in the reference library
+(`vrmxa-core/src/fit/`) and checked (§8). Version 0.3 settled the choices that building steps 2 to 5 found
+inside §5 (SPEC-QUESTIONS #47 to #60), so two apps compute the same fit; §12.1 lists them. Version 0.4 says
+which skin a fitted garment's weights come from and how the measurer finds a shoe lift (#62, #63); §12.2. Version 0.5 lists a station's `axis` values (#82); §12.3. Version 0.6 adds a check on the character's model as written, now that skin under worn items may be hidden (#100); §12.4. Version 0.2 brought the proposal into the specification repository; §12 lists what changed from 0.1.
+
+**About the file names in this document.** Names such as `bodyMeasure.js` are source files of the
+reference library (`vrmxa-core`). They are not in this repository.
+
+**One-line summary:** every top and bottom is made for one standard body, **Spec**. To dress any other
+body, measure it the way a tailor would (girths, widths and depths at fixed places, plus lengths). Then
+move each point of the garment from where it sits around Spec's body to the same place around the new
+body, keeping its distance from the skin (the *ease*).
+
+---
+
+## 1. Goals and scope
+
+- **Tops:** shirts, blouses, sweaters, jackets.
+- **Bottoms:** trousers, shorts, skirts.
+- **One-pieces:** treated as a top over the torso and a bottom below the waist; this comes later.
+- **Not covered:**
+  - hair (anchored to the head; `wearAnchor.js`);
+  - shoes and socks (foot length and girth; a later extension using the same stations);
+  - accessories.
+- **Benefits:**
+  - The wardrobe is authored once, on Spec.
+  - It fits any body made from Spec on the Body page.
+  - It fits a foreign body once that body has been measured.
+  - No donor-to-target pairs, and no garment copies per avatar.
+
+## 2. What happens today
+
+- **Wearing:**
+  - A garment is skinned to humanoid bones by name.
+  - `wearAnchor.js` moves each bone's part of the garment to the worn body's bone position and scales it
+    by one avatar-wide factor `S`.
+- **Body page edits:**
+  - These are bone changes (length, scale and per-bone skin width).
+  - Worn garments copy the bones and the same per-bone skin width (`bodyLive.js`), so they roughly follow.
+- **Outfit > Fit:**
+  - Loose / Tight, Size and small moves, set by hand per item (`itemFit.js`).
+- **What's missing:**
+  - Bones can't describe shape: a fuller bust, a wider waist or rounder hips don't move any bone.
+  - Garments don't know how far they sit from the skin, so skin pokes through after Body page edits.
+  - A foreign body is only scaled as a whole.
+
+## 3. The standard base and the assumptions
+
+| | Assumption |
+|---|---|
+| A1 | **The fit base is Spec**, the base for humans (`assets/spec/spec.vrm`, VRM 1.0, made in VRoid Studio 2.13), named by its SHA-256. It is the gender-neutral base adopted on 2026-11-13 (VRMX-A D10). A different Spec file is a different base, and garments are prepared again. Another humanoid type would have a base and reference measurements of its own; the stations of §4 are defined for humans (VRMX-A §5.1, `species`). |
+| A2 | **Every top and bottom in the closet is Spec-fitted:** authored on Spec, or brought onto Spec once by this method (§7). |
+| A3 | **Bodies are in the VRM T-pose** (VRMC_vrm-1.0 `tpose.md`, definitions 1.1–1.4): standing toward +Z, symmetrical on X, feet on Y = 0, arms along X; Y up, metres. A VRM 0.x body faces −Z and is turned round first. |
+| A4 | **The skin and bones are read in bind space:** joint positions are `inverse(inverse-bind matrix)`, so bones and skin agree whatever rest rotations the nodes carry (a VRM 1.0 file may have any). |
+| A5 | **Garments are skinned to humanoid bones.** Helper bones count as their nearest humanoid ancestor, as extraction already does. |
+| A6 | **The licence travels with the garment.** A garment's `meta` says whether it may be modified and redistributed (VRMC_vrm `meta.md`), and that is carried with it onto Spec and into any bundle. Honouring it is the app's responsibility: the format states licences and does not enforce them (VRMX-A §5.3). |
+
+## 4. Measuring a body (built: `src/lib/bodyMeasure.js`)
+
+### 4.1 How
+
+1. **Label the skin.** Each body-skin vertex is labelled torso, head, left / right arm or left / right leg.
+   The label comes from the humanoid bone that carries most of its weight.
+   - Body skin is found by the material names VRoid writes into exported files (`{F00|M00|N00}_…_Body_00_SKIN`).
+   - Other avatars use the skin parts guessed from their names (`donorParts.js`, the same step as Match a
+     Donor Face), which the person can correct.
+2. **Cut a cross-section (a "station").**
+   - Torso and legs are cut by a horizontal plane.
+   - Arms are cut by a plane square to the bone.
+   - Only that segment's skin is cut: an arm never adds to a chest girth, and each thigh is measured alone.
+   - The hip is the one exception: it is cut through the torso and both legs together, as a tape goes round
+     both buttocks.
+3. **Wrap the cut in its convex hull.** This is what a tape measure does: it bridges hollows, such as the
+   gap between the breasts. Each station gives:
+   - the **girth** (the hull's perimeter);
+   - the **width** (across) and **depth** (front to back);
+   - the **centre**;
+   - a **profile**: the hull's radius at 32 angles. 0° is toward the model's left (+X) and 90° is the front.
+     For arms, 0° is up and 90° is the front.
+4. **Find the landmarks again on every body.** The fullest and narrowest places are searched in 5 mm steps,
+   so a station sits on the body's own bust, waist and hips wherever they are:
+
+| Station | Where |
+|---|---|
+| `neck` | half-way between the neck and head joints |
+| `neckBase` | at the neck joint |
+| `bust` | fullest cut between the waist and 4.5 cm under the shoulder joints |
+| `underbust` | narrowest cut 2–9 cm under the bust |
+| `waist` | narrowest cut between the pelvis and the chest |
+| `highHip` | half-way between the waist and the hip |
+| `hip` | fullest cut (torso and both legs) between the crotch and 2 cm under the waist |
+| `thighL/R` | fullest cut from 3 cm under the crotch down 40 % of the way to the knee |
+| `kneeL/R` | at the knee joint |
+| `calfL/R` | fullest cut in the upper half of the lower leg |
+| `ankleL/R` | narrowest cut just above the ankle joint |
+| `upperArmL/R` | half-way from the shoulder joint to the elbow |
+| `elbowL/R` | at the elbow joint |
+| `forearmL/R` | fullest cut in the upper half of the forearm |
+| `wristL/R` | narrowest cut just before the hand |
+
+5. **Measure the lengths:**
+   - stature;
+   - shoulder joint distance and shoulder breadth;
+   - arm and upper-arm length;
+   - torso (pelvis to neck), back waist (neck to waist) and waist to hip;
+   - crotch, knee and ankle heights;
+   - leg and thigh length.
+6. **Never guess.** A cut only counts when skin goes at least 12 of 16 sectors round the centre. A fullest or
+   narrowest place is refused in two cases: when most of its search band has no full ring, or when it sits
+   next to a cut that has none (the real place may be in the part that's missing). Refused stations are
+   listed in `missing` with the reason.
+   - Bodies have skin cut away under clothes when an export deletes hidden polygons (VRoid's
+     exports can, and MMD conversions do the same).
+
+### 4.2 Spec's reference measurements
+
+These are saved in `assets/spec/spec.measurements.json` (with Spec's SHA-256); the test checks that they are
+still current. The tables below were written from that file.
+
+| Station | Height (m) | Girth (cm) | Width (cm) | Depth (cm) |
+|---|---|---|---|---|
+| neck | 1.335 | 21.6 | 6.6 | 7.0 |
+| neckBase | 1.298 | 31.8 | 13.3 | 7.3 |
+| bust | 1.198 | 67.5 | 24.1 | 16.3 |
+| underbust | 1.108 | 58.6 | 20.8 | 15.4 |
+| waist | 1.033 | 51.0 | 18.1 | 13.8 |
+| highHip | 0.925 | 69.4 | 24.4 | 18.0 |
+| hip | 0.816 | 77.1 | 30.4 | 15.3 |
+| thigh (each) | 0.771 | 44.8 | 14.2 | 14.9 |
+| knee | 0.501 | 26.1 | 7.4 | 9.6 |
+| calf | 0.373 | 29.0 | 8.4 | 10.4 |
+| ankle | 0.126 | 17.5 | 4.9 | 6.6 |
+| upper arm | 0.25 along the arm | 20.6 | 6.4 | 6.6 |
+| elbow | 0.51 | 17.2 | 4.7 | 6.1 |
+| forearm | 0.64 | 18.9 | 5.9 | 5.9 |
+| wrist | 0.95 | 11.6 | 2.9 | 4.5 |
+
+**Lengths (cm):**
+
+| Length | cm |
+|---|---|
+| Stature | 157.8 |
+| Shoulder joints | 22.7 |
+| Shoulder breadth | 19.5 |
+| Arm | 43.5 |
+| Upper arm | 22.0 |
+| Torso | 40.5 |
+| Back waist | 26.5 |
+| Waist to hip | 21.8 |
+| Crotch height | 80.1 |
+| Knee height | 50.1 |
+| Ankle height | 8.6 |
+| Leg | 76.8 |
+| Thigh | 35.3 |
+
+Spec is the gender-neutral base adopted on 2026-11-13. It was reshaped from the VRoid female figure
+that the first Spec was: against that figure the bust is 4.4 cm smaller, the underbust 5.9 cm larger,
+the waist 0.7 cm larger and the shoulders 0.7 cm broader, and the bust and underbust stations sit
+3 cm higher. Stature, legs and arms are unchanged. It is close to what the first Spec measured with
+Female / Male Physique at +1.
+
+### 4.3 What Body page edits do to Spec's measurements
+
+Each body was made with one slider at its end, written into the mesh, then measured the same way. Girths and
+heights are in cm.
+
+| Body | Bust | Underbust | Waist | Hip | Thigh | Shoulder breadth | Stature | Crotch height |
+|---|---|---|---|---|---|---|---|---|
+| Spec | 67.5 | 58.6 | 51.0 | 77.1 | 44.8 | 19.5 | 157.8 | 80.1 |
+| Female / Male Physique +1 | 67.4 | 59.9 | 51.9 | 76.8 | 44.8 | 20.6 | 157.8 | 80.1 |
+| Female / Male Physique −1 | 66.6 | 57.1 | 49.9 | 77.5 | 44.8 | 18.5 | 157.8 | 80.1 |
+| Waist Size +1 | 67.5 | 58.9 | 53.2 | 77.1 | 44.8 | 19.5 | 157.8 | 80.1 |
+| Bust Size +1 | 71.6 | 53.9 | 51.0 | 77.1 | 44.8 | 19.4 | 157.8 | 80.1 |
+| Height +1 | 75.7 | 67.8 | 57.1 | 86.3 | 50.1 | 21.9 | 176.7 | 89.8 |
+| Slender +1 | 61.7 | 47.4 | 44.8 | 71.1 | 39.5 | 17.8 | 157.5 | 80.1 |
+| Shoulder Width +1 | 69.5 | 58.8 | 51.0 | 77.1 | 44.8 | 21.7 | 157.8 | 80.1 |
+| Leg Length +1 | 67.5 | 58.6 | 51.0 | 77.1 | 44.9 | 19.5 | 167.0 | 89.3 |
+
+- Bust Size +1 changes the bust by +6 % while bones stay put, and moves the bust and underbust
+  stations 3 cm down. A bone-following garment can't fit that; a measured fit can.
+- That's why stations are found on each body rather than at Spec's heights.
+
+### 4.4 Other avatars
+
+| Avatar | What the measurer reports |
+|---|---|
+| Elena, Smoke | The same girths as the VRoid female figure Spec was reshaped from (the first Spec, §4.2). Elena: bust 70.5 cm; her upper arms and elbows are missing (skin cut away under her sleeves). Smoke: 156.9 cm tall. |
+| Twist | Waist, hip, legs and arms measured. Bust and underbust missing: the skin from her shoulders to her waist band was removed under her T-shirt. |
+| RoxySSB | A VRM 0.x MMD conversion, turned to face +Z. Measured: stature 140.5, waist 42.0, high hip 57.0, hip 64.3, thigh 36.6 cm. Missing: bust, underbust, calves, upper arms and elbows. |
+
+Many VRoid avatars share the figure Spec was reshaped from, so they differ from Spec mainly at the
+chest and shoulders. Fitting matters most after Body page edits and for foreign bodies.
+
+### 4.5 The measurements document
+
+```json
+{
+  "format": "vrm-body-measurements", "version": 1, "units": "m",
+  "frame": { "up": "+Y", "forward": "+Z", "turned": false, "profileAngles": 32 },
+  "joints":   { "hips": [0, 0.8934, 0.0036], "leftUpperArm": [0.1135, 1.2588, -0.0255], "…": [] },
+  "lengths":  { "stature": 1.5781, "ground": 0, "shoulderBreadth": 0.1947, "crotchHeight": 0.8009, "…": 0 },
+  "stations": [ { "id": "waist", "segment": "torso", "axis": "y", "at": 1.0334, "girth": 0.5101,
+                  "width": 0.1813, "depth": 0.1375, "center": [0, 1.0334, 0.0426],
+                  "profile": [0.0891, 0.0869, 0.0835, "… 32 radii …"], "coverage": 1 } ],
+  "missing":  [ { "id": "bust", "reason": "no skin there" } ],
+  "warnings": [],
+  "source":   { "file": "spec.vrm", "sha256": "81dadc42…c253" }
+}
+```
+
+**Barefoot heights.** A body in shoes stands higher by its soles (§9). The measurer finds the lift from the
+body alone: on each side, the foot joint's and the toe joint's height above where Spec's would be on a leg
+that long (Spec's foot and toe joint heights per metre of leg, hip joint to foot joint, read from Spec's own
+joints: today 0.11196 and 0.02982), averaged. It is believed when it is at least 2 mm and the body's lowest
+skin is off the floor by at least half of it, so a barefoot body of other proportions standing on the floor
+is never shortened. Stature and the crotch, knee and ankle heights are then measured from that floor:
+`lengths.ground` is the floor and `lengths.lift` the lift taken out. With no lift neither changes, and `lift`
+is left out. Elena: 31.3 mm, and her heights then equal Spec's.
+
+A station's `axis` is `y` for the torso and leg stations (horizontal cuts) and `arm` for the arm stations
+(cuts across the arm's own axis).
+
+A character's own measurements are kept in its bundle as a cache, `appearance/measurements.json`.
+That copy adds `"of": { "base": "<sha256>", "edits": "<sha256>" }`, naming the base and the edit
+document it was measured from; a reader measures again when either no longer matches (VRMX-A §6).
+
+`node scripts/measure-body.mjs <model.vrm>` prints any body's measurements. `--body '{"waistSize":1}'`
+measures Spec (or any model) with Body page edits written in, and `--json` or `--out` writes the document.
+
+## 5. The fitting method
+
+### 5.1 Body coordinates: describing a garment relative to Spec (once per garment)
+
+For each garment vertex `p`:
+
+1. **Zones.**
+   - Its skin weights, summed by segment, give zone weights `ω_z` over torso / left arm / right arm /
+     left leg / right leg.
+   - A vertex at the armpit or crotch has two zones, which is how seams blend.
+2. **For each zone, find the vertex on Spec's body.**
+   - **Station parameter `s`:** position between the zone's stations, piecewise linear in height (torso, legs)
+     or along the arm. Between stations `k` and `k+1`: `s = k + (y − y_k) / (y_{k+1} − y_k)`. Beyond the
+     last station it continues to the nearest joint (neck, crotch, shoulder, wrist, ankle).
+   - **Angle `θ`** around the zone's axis, in the station's plane.
+   - **Distance `r`** from the axis.
+3. **Spec's skin radius there:** `R_spec(s, θ)`. Between two stations the skin is cut again at the same
+   share of the way on every body: three cuts between each two stations, and between the end stations and
+   the end joints. Cuts are horizontal for the torso and legs, square to the bone for the arms. `R` is
+   interpolated between those cuts' 32-point profiles (linear in `s`, wrapping linear in `θ`). Stations stay
+   the anchors of `s`. A straight line between two stations' profiles would put the shoulders inside the
+   skin (on Spec the cut at 1.273 m measures 57.3 cm, against 67.5 cm and 31.8 cm at the stations either
+   side). Below the waist the torso's cuts take the legs' skin too, as the hip station does. A cut with skin
+   on less than 12 of 16 sectors round is filled in from its neighbours.
+4. **Ease:** `e = r − R_spec(s, θ)`, the cloth's distance outside the skin (negative means tucked into the
+   body).
+
+- **Weight on no fitted zone** (the head's share of a hood or a high collar) follows the bones: that share
+  of the vertex is placed where the shaped skeleton puts it, blended with the zones' places.
+- **Skirts and dresses below the hip station** are fitted on the torso alone: weight on a leg counts as
+  torso, so a skirt isn't wrapped round one leg. Beyond its end joints a segment's `s` runs in metres; under
+  the torso it is scaled by the thigh's length.
+
+The per-zone `(s, θ, e)` values are the garment's **fit coordinates**. They depend only on the garment and
+Spec, so they're computed once and cached by (garment SHA-256, Spec measurement SHA-256).
+
+### 5.2 Measuring the body to dress
+
+- **Made from Spec on the Body page:**
+  - Write the slider shape into a copy of Spec's mesh (`body.js bakeBody`) and measure it (about 0.1 s).
+  - This is exact: it's the same mesh, moved.
+  - Live, this runs when a slider is released, not during a drag; during a drag garments keep following the
+    bones as they do now.
+- **A foreign body:** measure its own file (with its guessed or corrected skin parts).
+- **Missing stations** (skin cut away):
+  - Estimate them from Spec. Take the girth ratio target / Spec of the nearest measured stations above and
+    below, interpolate it to the missing station by `s`, and scale Spec's profile by that ratio. Widths
+    there come from the shoulder or hip breadth ratio.
+  - Each estimated station is flagged, and garments over it get the `relaxed` ease rule (§5.4).
+
+### 5.3 Moving a vertex
+
+For each zone `z` of the vertex:
+
+```
+p'_z = C_t(s) + (cos θ · u_t(s) + sin θ · v_t(s)) · (R_t(s, θ) + e')
+p'   = Σ_z ω_z · p'_z  /  Σ_z ω_z
+```
+
+- `C_t(s)`: the target body's axis point at `s`. For torso and legs these are the station centres
+  interpolated by `s`; for arms, the point along the target's arm bones.
+- `u_t`, `v_t`: the station plane's axes on the target.
+- `R_t(s, θ)`: the target's skin radius from its profiles.
+- `e'`: the ease to keep (§5.4).
+
+What this gives:
+
+- **Hems follow the body.** `s` is measured in station space, so a hem at the hip line stays at the hip
+  line, and a sleeve ending 70 % of the way down the forearm stays there, on any body. A garment can opt out
+  with `hemAnchor: "absolute"` (for example, a cropped top that should stay a fixed distance above the
+  navel).
+- **No change on Spec.** If the target is Spec, then `C_t = C_spec`, `R_t = R_spec` and `e' = e`, so
+  `p' = p`. This is the first test (§8).
+
+Two cases where `(s, θ, e)` alone moves a point wrongly:
+
+- **Skin steep to the axis** (shoulder tops, the crotch). There a horizontal cut's radius changes fast with
+  height, so a station moving a millimetre slides the cloth sideways (Elena's bolero slid 6 mm inward on top
+  of unchanged shoulders under Bust Size +1). Where the skin under a vertex is at more than about 55° to the
+  segment's axis, the bones' move is blended in, all of it past about 65° (per zone, by
+  `|skin normal · axis|` from 0.55 to 0.9, smoothstep).
+- **Points near the axis** (a trouser crotch seam, inside the two legs' hull). Their ease is close to `−R` and
+  `θ` is barely defined, so keeping `e` flips them through the axis on a narrower body. A point inside 70 %
+  of its profile's radius keeps its share of the radius instead of its distance from the skin, blended in
+  from 70 % down to 30 %.
+
+### 5.4 Ease: how far the cloth stays from the skin
+
+| Rule | Used for | `e'` |
+|---|---|---|
+| `fitted` (default) | tops, trousers, shorts | `e` (the same distance from the skin as on Spec) |
+| `relaxed` | jackets, loose tops, skirts, anything over an estimated station | `e · G_t(s) / G_spec(s)` (ease grows with the girth) |
+
+- **The floor, c_min = 3 mm.** Cloth stays at least min(c_min, how far out it sat on the source) outside the
+  target's skin, so "no change on Spec" holds for cloth sitting 1 mm out. Where the body grew under it (the
+  target's radius at `(s, θ)` more than 0.5 mm larger than the source's), the full c_min. 
+- Cloth that was tucked in (`e < 0`) keeps its `e`, except over a station estimated on the source (§5.2):
+  there the real skin is unknown, so cloth is taken to be outside it, with no negative ease and the full
+  c_min.
+- **Skirts** never narrow downward below the hip station (the radius at each `θ` is at least the one above
+  it, and at least the hip station's), so they clear the hips and thighs. Avatar Studio's fitted skirts
+  follow the same rule.
+- **Default rule per item type:** `top` and `pants` `fitted`; `skirt`, `dress` and `coat` `relaxed`, a coat
+  with `hemAnchor: "absolute"` (VRMX-W §6).
+
+### 5.5 Clean-up
+
+In this order (smoothing after the clearance would pull pushed cloth back into the skin):
+
+1. **Welds.**
+   - VRoid splits vertices at texture seams, and garment primitives share one vertex buffer (VRM
+     file-editing notes).
+   - Vertices with the same position get the same displacement (averaged), so seams don't open.
+   - The garment's data is split from other primitives before it's written.
+2. **Smoothing.** Two Laplacian passes on the displacement field `Δ = p' − p`, not on the positions, so
+   folds and seams sculpted into the garment stay sharp. A hem vertex is smoothed with its neighbours along
+   the hem only, so the hem doesn't move along the body.
+3. **Clearance.**
+   - Any garment vertex less than its floor (§5.4) outside the target skin (nearest-point test against the
+     skin) is pushed out along the skin normal to it.
+   - A coarse garment's long edges can cut across a curve its vertices clear. So also: skin the garment
+     covered on the source that has cloth beneath it and none over it on the target pushes that cloth
+     triangle out along the skin normal. Never where it was already through on the source. On a body made
+     on the Body page, the covered skin is the skin the item covers on Spec, vertex for vertex. From a
+     foreign body it is any skin away from a hem whose triangle sat outside the source's skin.
+4. **Layering.**
+   - Inner garments are fitted first. Items' `layer` (VRMX-W §4) orders them; equal layers are ordered by
+     slot: socks and gloves, then bottoms, one-pieces and shoes, then tops, then coats (`outer`), then
+     accessories. This is the fitting order; the merge order is unchanged.
+   - An outer garment's floor is the inner garment's ease along the skin normal plus min(c_min, the gap it
+     had over the inner garment on Spec).
+
+### 5.6 Binding and springs
+
+- The fitted positions are written into the garment in the target's bind space.
+- **Weights.** The item keeps its own weights. In the character's model (`avatar.vrm`), a Spec-fitted
+  garment's vertices may take the weights of the body skin under their fitted place: the nearest point of
+  the fitted body's skin, at rest, bust bones included, so the cloth moves with the body in any pose. Within
+  3 cm of the skin the body's weights are taken whole; from 3 to 8 cm they are blended with the garment's
+  own by distance; beyond 8 cm the garment keeps its own, so a long hem or a flared skirt isn't split
+  between the legs. Vertices weighted to the item's own spring bones (a skirt's chains) keep their weights.
+  The weights are read where the cloth lies after the fit, not where it sat on Spec: read on Spec, the
+  sample fitted top still left 4.28 % of the skin it covers showing at Bust Size +1 in the stage's pose;
+  read on the fitted body, none. Without this, a vertex whose weights mix the chest with an upper
+  arm carries its fitted displacement with the arm when the arms come down, and a fuller bust shows through
+  a fitted top (seen at Bust Size +1 with the arms lowered; not at rest, not in the T-pose).
+- Its inverse bind matrices become `inverse(target joint bind)` (re-skinning rule, VRM file-editing notes).
+- **Normals** take the change of the surface's own normal there: `n' = normalise(n + (N_fitted − N_source))`,
+  `N` being area-weighted face normals. (The torso's and legs' station frames never turn, so rotating
+  normals with them would change nothing.) Morph targets' normal deltas are kept.
+- **Morph targets** are moved by the same zone move, `δ' = Z(p + δ) − Z(p)`, with the clean-up's
+  displacement shared (VRMX-W §8.1).
+- Spring chains (skirt bones) are seated as `wearAnchor.js` does. Their `stiffness`, `gravityPower` and
+  `hitRadius` are scaled by the local girth ratio at the chain's root station, not by one avatar-wide factor.
+
+### 5.7 When it runs, and what is saved
+
+- **A garment's Spec-fitted model is never changed.** A `.vrmxw` is always based on Spec, and a
+  closet holds it exactly as it arrived.
+- **What is particular to one character is kept in that character's bundle**, in the item's
+  `fitting` in `closet/closet.json` (VRMX-A §7.5): the automatic-fit switch, rule overrides and the
+  hand adjustments.
+- **The fitted result is written into `avatar.vrm`**, the last configured character, which every
+  bundle carries (VRMX-A §5.2). The bundle may also keep an item's fitted shape, as offsets from the
+  item's model, so an app without the fitting code can put it on.
+- **The fit runs again** when the body's edits change. A stored shape says which edits it was
+  computed against, so a stale one is recognised.
+- **Outfit > Fit** hand adjustments are applied after the automatic fit, as small corrections.
+
+## 6. File changes
+
+- **Garment (`.vrmxw`):** the item's manifest, `vrmxw.json`, names the base and the fit rule
+  (VRMX-W §4 and §7):
+  ```json
+  "base": { "name": "Spec", "sha256": "…" },
+  "fit":  { "method": "spec-fit",
+            "class": "top" | "bottom" | "skirt" | "dress", "ease": "fitted" | "relaxed",
+            "hemAnchor": "body" | "absolute" }
+  ```
+  This method is `"method": "spec-fit"`; shoes, hair and accessories use the other methods listed
+  there. An older garment with no fit rule is treated as `fitted`, `body`, with its class guessed
+  from its part name (Tops, Bottoms, Onepiece …).
+- **Measurements:** the `vrm-body-measurements` document (§4.5). It is never stored in a model.
+  Spec's copy is `assets/spec/spec.measurements.json`; a character's is cached in its bundle (§4.5).
+- **The character's fine-tuning:** each item's entry in `closet/closet.json` may have a `fitting`
+  block (VRMX-A §7.5). The per-item Auto Fit switch is its `auto`, the ease and hem overrides are
+  its `rule`, Outfit > Fit is its `adjust`, and the fitted shape is its optional `fitted`. None of
+  it is in the item, and none of it is in the edit document any more.
+
+## 7. Bringing a foreign garment into the closet
+
+1. Measure the garment's original body.
+2. Compute the garment's fit coordinates against that body (§5.1 with the donor as the source).
+3. Move it onto Spec (§5.3 with Spec as the target).
+4. Save it as a Spec-fitted `.vrmxw` whose `base` is Spec.
+
+From then on, every body is one step from Spec. This replaces today's bone-by-bone borrowed-garment mapping
+for tops and bottoms. The garment's licence goes with it (A6).
+
+## 8. Checks before it's switched on
+
+| Check | Pass when |
+|---|---|
+| No change on Spec | Spec → Spec moves no vertex more than 1e-6 m |
+| Round trip | Spec → body → Spec comes back within 1 mm |
+| Skin through cloth | under 0.5 % of covered skin vertices end up outside the garment: every Body slider at −1 and +1, plus Elena, Smoke, Twist and RoxySSB. A skin vertex is through when no cloth is within 8 cm over it along its normal and cloth is between 0.05 mm and 12 mm beneath it; on a body made on the Body page only the skin the item covered on Spec counts. Skin with no cloth either side (a hem moved past it) is reported apart, as uncovered. This check measures the fit, on the full skin; hiding skin under worn items (VRMX-A §5.2) never counts towards passing it |
+| The model as written | a second check, on the character's `avatar.vrm` as written, after any skin is hidden (VRMX-A §5.2): in the Looks poses (rest, Walk, Cheer), front, side and back, **visible skin through cloth** (skin front-most with a garment less than 2 cm behind it) and **holes** (skin that should show, hidden), with the share of skin hidden reported beside them. It covers every worn item, including those placed by their bones, which the check above doesn't see |
+| Ease kept (`fitted`) | RMS of `e' − e` under 1 mm where no clearance push was needed |
+| Hems | each hem's station parameter `s` unchanged |
+| Looks | front, side and back pictures of each test body, worn and moving (Walk in Place, Cheer) |
+| Speed | under 50 ms for a 10,000-vertex garment in the browser (after the body is measured) |
+
+## 9. Hard cases
+
+| Case | Approach |
+|---|---|
+| **Skin cut away** (Twist, RoxySSB) | Stations are estimated (§5.2) and flagged; garments over them use `relaxed`. A torso fill (patching the missing skin from Spec) can also supply skin there. |
+| **Bust bones** (`J_Sec_*`) | Stations describe the rest shape, so Spec-fit follows Bust Size at rest. Items carry no weights on these bones (VRMX-W §5.3 rule 3); in the character's model a fitted top takes the body's weights under it, bust bones included, so it follows the bust while animating too (§5.6). Under the bones fallback a top doesn't follow Bust Size and a fuller bust shows through. |
+| **Arms in T-pose** | Garments are fitted in the rest pose; sleeves deform with skinning when the arms come down. In the character's model a fitted garment takes the body's weights under it, so it follows the body in any pose (§5.6). |
+| **Very different bodies** (child-sized, very tall) | Landmarks and ease still hold. Ratios beyond about 0.6–1.6 get a warning and the `relaxed` rule. |
+| **Long coats and capes** | Treated as `relaxed` with `hemAnchor: "absolute"` below the hip; their spring chains do the rest. |
+| **Shoe lift** | A dressed VRoid avatar stands higher than Spec by the height of its soles: every bone of Elena is 31.3 mm above the first Spec's, Smoke 20.4 mm, Twist 14.7 mm, with the skeleton otherwise identical to it. Items are stored without the lift and shoes carry it as `fit.lift` (VRMX-W §7.1). The measurer takes the lift out of a dressed body's heights and reports it as `lengths.lift` (§4.5; §11, question 4, decided 2026-11-17). |
+| **A-pose foreign bodies** | Not T-pose: the arm stations would be cut at the wrong angle. The measurer already warns when an upper arm points more than 20° away from X (definition 1.4). The VRM sample model Seed-san is bound in an A-pose (44°) and is warned. The fit will refuse such a body until it's posed. |
+
+## 10. Plan
+
+| Step | What | State |
+|---|---|---|
+| 1 | Measure bodies: `bodyMeasure.js`, `scripts/measure-body.mjs`, `scripts/test-measure.mjs`, Spec's reference measurements | **built** |
+| 2 | Fit coordinates for a garment on Spec, the Spec → Spec test, and an ease heat map on the garment in the viewer | **built** (2026-11-17) |
+| 3 | Fit to bodies made on the Body page (§5.2 to §5.5), run when a slider is released; replaces per-bone width following for tops and bottoms | **built** |
+| 4 | Foreign bodies and estimated stations; bringing foreign garments onto Spec (§7) | **built** |
+| 5 | Skirts and springs, layering, the per-item Auto Fit switch and ease rule in Outfit > Fit | **built**, with the body's weights under a fitted garment (§5.6) and barefoot measuring (§11, question 4; reported as `lengths.lift`), 2026-11-17 (vrmxa-core SPEC-QUESTIONS #62, #63, decided 2026-11-17: §5.6, §4.5) |
+
+## 11. Open questions
+
+1. **Storing fit coordinates.** Should they go in the `.vrmxw` (instant, about 16 bytes per vertex) or be
+   computed on first wear and cached (about 0.1 s)? **Decided 2026-11-13: compute and cache** (VRMX-W
+   W4), to be adjusted during app development if needed.
+2. **Default ease per VRoid part.** **Decided 2026-11-17 as proposed:** Tops and Bottoms `fitted`, skirts
+   and Onepiece skirts `relaxed`; coats `relaxed` with `hemAnchor: "absolute"` (§5.4).
+3. **Following Spec.** When Spec itself changes (a new export), should garments be moved from the old Spec
+   to the new one by this same method? The proposal is yes: it's §7 with the old Spec as the donor.
+   This has now happened once: the gender-neutral Spec replaced the first one on 2026-11-13 (VRMX-A
+   D10). It is the same model with its shape modified, so garments taken from avatars built on the
+   first Spec need steps 2 to 4 to follow it. Whether and how an app does this is the app's own
+   business: moving to a changed base is outside the specification (VRMX-A D21), and fine-tuning
+   made on the old base will probably need revisiting.
+4. **Shoe lift when measuring.** A body in shoes stands higher by its sole height (§9). Should the
+   measurer subtract it, so heights and stature are the barefoot ones? **Decided 2026-11-17: yes, and
+   report the lift it removed** (how it is found: §4.5). The fit doesn't need it (`s` is measured in station space, and the importer
+   takes the lift out first, VRMX-W §7.1); the heights a person is shown become the barefoot ones.
+
+## 12. Changes from version 0.1
+
+| Where | 0.1 | 0.2 |
+|---|---|---|
+| A1, §4.2 | Spec and its measurements at `src/assets/` | at `assets/spec/` in this repository |
+| §4.2, §4.3, §4.5 | the first Spec's numbers | the gender-neutral Spec's, measured again on 2026-11-13 with the same measurer |
+| §4.4 | sample avatars share Spec's body | they share the figure Spec was reshaped from |
+| §4.5 | measurements are computed and stored nowhere | a character's are cached in its bundle, with an `of` key |
+| §5.7 | nothing fitted is stored in a `.vrmxa`; Export body .vrm writes the fit | nothing fitted is stored in an item; the fit is written into `avatar.vrm`, which every bundle carries |
+| §6 | the fit rule in the GLB, `asset.extras.fit` | in the item's manifest, `vrmxw.json`, as `fit` with `"method": "spec-fit"` |
+| §7 | `extras.fit.base` | the manifest's `base` |
+| §9 | | new hard case: shoe lift, with the measured values |
+| §5.7, §6 | the fit adjustments in the character's edit document; no fitted shape stored outside `avatar.vrm` | the fine-tuning in the character's closet document, optionally with the fitted shape; the item itself is still never changed (2026-11-14) |
+| §11 | question 1 open | question 1 decided (compute and cache); question 3 tied to the change of base; question 4 added |
+
+Everything else, including the method (§5), is unchanged.
+
+## 12.1 Changes from version 0.2
+
+Decided 2026-11-17, from building steps 2 to 5 (`vrmxa-core/SPEC-QUESTIONS.md` #47 to #60).
+
+| # | Where | 0.2 | 0.3 |
+|---|---|---|---|
+| 47 | §5.1 step 3 | `R` interpolated between two stations' profiles | three more cuts between each two stations; `R` interpolated between cuts |
+| 48 | §5.4 | at least 3 mm outside the target's skin | at least min(3 mm, the distance on the source); the full 3 mm where the body grew |
+| 49 | §5.5 | welds, clearance, smoothing | welds, smoothing, clearance; hems smoothed along the hem only |
+| 50 | §5.1 | weight on no zone undefined | follows the bones |
+| 51 | §5.1, §5.4 | which zone a skirt over the thighs uses undefined | the torso alone below the hip station; `s` beyond end joints in metres |
+| 52 | §5.6 | normals rotated with the station frame | normals take the change of the surface's own normal |
+| 53 | §5.5 | inner first, with every `layer` 0 | equal layers ordered by slot; the outer floor over the inner ease |
+| 54 | §5.3 | | the bones' move blended in where the skin is steep to the axis |
+| 55 | §5.4 | tucked-in cloth keeps its ease | not over a station estimated on the source |
+| 56 | §5.3 | | points near the axis keep their share of the radius |
+| 57 | §5.5 | clearance by vertex | also by triangle, over skin the garment covered |
+| 58 | §11 q2, §5.4 | proposed | decided as proposed; coats added |
+| 59 | §11 q4, §9 | open | decided: the measurer takes the lift out and reports it |
+| 60 | §5.6, §9 | weights unchanged | the item keeps its weights; in `avatar.vrm` a fitted garment takes the body's weights under it, except on its own spring bones |
+| | §8 | "outside the garment" undefined | how skin through is counted |
+| | §5.6 | | morph targets moved by the zone move (VRMX-W §8.1) |
+
+Still noted, not decided: hems follow the stations, so on Bust Size +1 a corset's top edge moves down at the
+back too, uncovering up to 7 % of what it covered there (reported apart from skin through).
+
+## 12.2 Changes from version 0.3
+
+Decided 2026-11-17, from building §5.6's weights and barefoot measuring (`vrmxa-core/SPEC-QUESTIONS.md` #62, #63).
+
+| # | Where | 0.3 | 0.4 |
+|---|---|---|---|
+| 62 | §5.6 | "the body skin under them (the nearest skin point)" | the fitted body's skin under the fitted place, at rest; whole within 3 cm, blended to 8 cm, the garment's own beyond |
+| 63 | §4.5, §9, §11 q4 | the measurer takes the lift out | how: foot and toe joints against Spec's per metre of leg, believed from 2 mm when the skin is off the floor too; `lengths.ground` and `lengths.lift` |
+
+## 12.3 Changes from version 0.4
+
+Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUESTIONS.md` #82).
+
+| # | Where | 0.4 | 0.5 |
+|---|---|---|---|
+| 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.4 Changes from version 0.5
+
+Decided 2026-11-18, from the editor-layers trial's study of hiding skin under worn items
+(`vrmxa-core/SPEC-QUESTIONS.md` #100; VRMX-A D37).
+
+| # | Where | 0.5 | 0.6 |
+|---|---|---|---|
+| 100 | §8 | one skin-through check, on the fit, for Spec-fitted items only | that check is unchanged and hiding never helps it pass; a second check on `avatar.vrm` as written: visible skin through cloth and holes in the Looks poses, front, side and back, with the share hidden, for every worn item |

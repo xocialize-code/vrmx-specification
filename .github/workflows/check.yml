@@ -1,0 +1,56 @@
+# On every push and pull request:
+#   assets      the published assets against assets/spec/bases.json (tools/check-assets.py): real files, not Git LFS
+#               pointers; sizes and SHA-256s match; each base is a VRM GLB
+#   fixtures    the JSON Schemas load and the published data files pass them; every fixture behaves as
+#               fixtures/expected.json says (valid ones pass with nothing to report, each invalid one fails for the rule
+#               it names); the game items in fixtures-vrmxi/ likewise, and they are what their generator makes; the
+#               conformance kit's cases and expected results are well formed. tools/check only: this does
+#               not depend on the reference app.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Check the assets
+        run: python3 tools/check-assets.py
+
+  fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tools/check
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/check/package-lock.json
+      - run: npm ci
+      - name: The schemas
+        run: node vrmxa-spec.mjs schemas
+      - name: The fixtures, against the schemas and the container, reference and item-model rules
+        run: node vrmxa-spec.mjs fixtures
+      - name: The game item fixtures (VRMXI), and that they are what their generator makes
+        run: |
+          node vrmxa-spec.mjs fixtures --dir ../../fixtures-vrmxi
+          node ../make-vrmxi-fixtures/make.mjs --check
+      - name: The conformance kit is well formed
+        run: node vrmxa-spec.mjs kit

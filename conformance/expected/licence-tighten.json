@@ -1,0 +1,132 @@
+{
+ "result": {
+  "id": "5759b565-35be-429d-ba61-ebfe64d84ecf",
+  "fileId": "d3dba964-1090-4bff-b067-e500b67f1bce",
+  "title": "Mira",
+  "errors": [],
+  "avatarOfClosetCurrent": true,
+  "closet": {
+   "items": [
+    "Boots",
+    "Borrowed hat",
+    "Fitted top",
+    "Fitted trousers",
+    "Ribbon top",
+    "Short hair",
+    "Short sword",
+    "Staff"
+   ],
+   "worn": [
+    "Boots",
+    "Borrowed hat",
+    "Fitted top",
+    "Fitted trousers",
+    "Short sword"
+   ],
+   "states": {
+    "Short sword": "stowed"
+   },
+   "hair": "Short hair",
+   "outfits": [
+    {
+     "name": "Adventurer",
+     "items": [
+      "Boots",
+      "Fitted top",
+      "Fitted trousers",
+      "Short sword"
+     ],
+     "states": {
+      "Short sword": "stowed"
+     }
+    },
+    {
+     "name": "Ribbon and staff",
+     "items": [
+      "Fitted trousers",
+      "Ribbon top",
+      "Staff"
+     ],
+     "states": {}
+    }
+   ]
+  },
+  "voices": [
+   "Mira",
+   "Recorded stand-in"
+  ],
+  "avatar": {
+   "meta": {
+    "name": "Mira",
+    "version": "1.0",
+    "authors": [
+     "Xocialize LLC"
+    ],
+    "copyrightInformation": "© 2026 Xocialize LLC",
+    "licenseUrl": "https://vrm.dev/licenses/1.0/",
+    "avatarPermission": "onlySeparatelyLicensedPerson",
+    "allowExcessivelyViolentUsage": false,
+    "allowExcessivelySexualUsage": false,
+    "commercialUsage": "personalNonProfit",
+    "allowPoliticalOrReligiousUsage": false,
+    "allowAntisocialOrHateUsage": false,
+    "creditNotation": "required",
+    "allowRedistribution": false,
+    "modification": "prohibited",
+    "contactInformation": "https://example.com/contact",
+    "references": [
+     "https://example.com/characters/mira"
+    ]
+   },
+   "pieces": [
+    "Boots",
+    "Borrowed hat",
+    "Fitted top",
+    "Fitted trousers",
+    "Short hair",
+    "Short sword"
+   ]
+  },
+  "entries": [
+   "vrmxa.json",
+   "thumbnail.png",
+   "avatar.vrm",
+   "character.sqlite",
+   "appearance/edits.json",
+   "appearance/measurements.json",
+   "appearance/hair/hair-7040f416-2918-404a-8761-3681aca13d53.vrmxw",
+   "appearance/eyes/eyes.json",
+   "appearance/mouth/mouth.json",
+   "appearance/mouth/shapes/b755c593cc68.bin",
+   "appearance/baked/3f0850dbff33.png",
+   "appearance/baked/514ad8fef517.png",
+   "appearance/baked/bb520de6a54b.png",
+   "appearance/baked/dbf32075af63.png",
+   "appearance/layers/16a79e1e00bb.png",
+   "appearance/layers/1b4a7bb81682.png",
+   "appearance/layers/1fbd23e9090e.png",
+   "appearance/layers/4990b399b5bb.png",
+   "appearance/layers/6b75f9ce6145.png",
+   "appearance/skin/skin.json",
+   "closet/closet.json",
+   "closet/items/accessory-1fb182e4-a5a0-4893-8cc6-e6e6c8faa19d.vrmxw",
+   "closet/items/accessory-4915a6aa-8b6d-48a5-9eb1-4b1e48e261b2.vrmxw",
+   "closet/items/accessory-bd8b3324-19a4-4e23-aac2-edb16bbaba16.vrmxw",
+   "closet/items/bottoms-5a21be0e-7ca9-4051-b768-8db8db3496f7.vrmxw",
+   "closet/items/shoes-44306415-3c48-41c4-b6dd-b363c031bf03.vrmxw",
+   "closet/items/tops-5f4aec67-c581-46f3-8c29-d680259e7dc5.vrmxw",
+   "closet/items/tops-aca19fc2-e451-43c2-a97b-fb4d6193e863.vrmxw",
+   "closet/thumbs/5f4aec67-c581-46f3-8c29-d680259e7dc5.png",
+   "animations/animations.json",
+   "animations/clips/5d705cd72c5d.vrma",
+   "animations/clips/bc00461eaca4.vrma",
+   "animations/clips/dc4ab3889868.vrma",
+   "animations/clips/df56a6abb0a4.vrma",
+   "animations/edits/5d705cd72c5d.json",
+   "voice/voices.json",
+   "voice/clips/88418cf6d4de.timings.json",
+   "voice/clips/88418cf6d4de.wav",
+   "voice/clips/9640d93799ac.wav"
+  ]
+ }
+}

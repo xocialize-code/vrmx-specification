@@ -1,0 +1,409 @@
+{
+ "vrm": "1.0",
+ "meta": {
+  "name": "Mira",
+  "version": "1.0",
+  "authors": [
+   "Xocialize LLC"
+  ],
+  "copyrightInformation": "© 2026 Xocialize LLC",
+  "licenseUrl": "https://vrm.dev/licenses/1.0/",
+  "avatarPermission": "onlySeparatelyLicensedPerson",
+  "allowExcessivelyViolentUsage": false,
+  "allowExcessivelySexualUsage": false,
+  "commercialUsage": "personalProfit",
+  "allowPoliticalOrReligiousUsage": false,
+  "allowAntisocialOrHateUsage": false,
+  "creditNotation": "required",
+  "allowRedistribution": true,
+  "modification": "allowModification",
+  "contactInformation": "https://example.com/contact",
+  "references": [
+   "https://example.com/characters/mira"
+  ]
+ },
+ "bones": {
+  "hips": [
+   0,
+   0.942733,
+   0.003576
+  ],
+  "spine": [
+   0,
+   0.995429,
+   0.016244
+  ],
+  "chest": [
+   0,
+   1.109798,
+   0.01933
+  ],
+  "upperChest": [
+   0,
+   1.218734,
+   0.004508
+  ],
+  "neck": [
+   0,
+   1.35261,
+   -0.034309
+  ],
+  "head": [
+   0,
+   1.426662,
+   -0.02505
+  ],
+  "leftEye": [
+   0.017529,
+   1.490057,
+   -0.003357
+  ],
+  "rightEye": [
+   -0.017529,
+   1.490057,
+   -0.003357
+  ],
+  "leftUpperLeg": [
+   0.078082,
+   0.902482,
+   -0.000124
+  ],
+  "leftLowerLeg": [
+   0.078082,
+   0.53677,
+   -0.007777
+  ],
+  "leftFoot": [
+   0.078082,
+   0.106979,
+   -0.033685
+  ],
+  "leftToes": [
+   0.078082,
+   0.043167,
+   0.078332
+  ],
+  "rightUpperLeg": [
+   -0.078082,
+   0.902482,
+   -0.000124
+  ],
+  "rightLowerLeg": [
+   -0.078082,
+   0.53677,
+   -0.007777
+  ],
+  "rightFoot": [
+   -0.078082,
+   0.106979,
+   -0.033685
+  ],
+  "rightToes": [
+   -0.078082,
+   0.043167,
+   0.078332
+  ],
+  "leftShoulder": [
+   0.022664,
+   1.325689,
+   -0.025821
+  ],
+  "leftUpperArm": [
+   0.113405,
+   1.312776,
+   -0.025821
+  ],
+  "leftLowerArm": [
+   0.335897,
+   1.312776,
+   -0.025821
+  ],
+  "leftHand": [
+   0.553158,
+   1.312779,
+   -0.025808
+  ],
+  "rightShoulder": [
+   -0.022664,
+   1.325689,
+   -0.025821
+  ],
+  "rightUpperArm": [
+   -0.113405,
+   1.312776,
+   -0.025821
+  ],
+  "rightLowerArm": [
+   -0.335897,
+   1.312776,
+   -0.025821
+  ],
+  "rightHand": [
+   -0.553158,
+   1.312779,
+   -0.025808
+  ],
+  "leftThumbMetacarpal": [
+   0.556724,
+   1.30265,
+   -0.009653
+  ],
+  "leftThumbProximal": [
+   0.592523,
+   1.300563,
+   0.020973
+  ],
+  "leftThumbDistal": [
+   0.615357,
+   1.299581,
+   0.038834
+  ],
+  "leftIndexProximal": [
+   0.619426,
+   1.320248,
+   -0.005915
+  ],
+  "leftIndexIntermediate": [
+   0.653088,
+   1.320248,
+   -0.006569
+  ],
+  "leftIndexDistal": [
+   0.673793,
+   1.319649,
+   -0.007368
+  ],
+  "leftMiddleProximal": [
+   0.620329,
+   1.320248,
+   -0.023736
+  ],
+  "leftMiddleIntermediate": [
+   0.657831,
+   1.320248,
+   -0.023736
+  ],
+  "leftMiddleDistal": [
+   0.680967,
+   1.320248,
+   -0.023736
+  ],
+  "leftRingProximal": [
+   0.619564,
+   1.320248,
+   -0.039559
+  ],
+  "leftRingIntermediate": [
+   0.654352,
+   1.320248,
+   -0.039559
+  ],
+  "leftRingDistal": [
+   0.674428,
+   1.320248,
+   -0.039559
+  ],
+  "leftLittleProximal": [
+   0.614992,
+   1.320248,
+   -0.055334
+  ],
+  "leftLittleIntermediate": [
+   0.646812,
+   1.320248,
+   -0.055334
+  ],
+  "leftLittleDistal": [
+   0.665151,
+   1.320248,
+   -0.055334
+  ],
+  "rightThumbMetacarpal": [
+   -0.556724,
+   1.30265,
+   -0.009653
+  ],
+  "rightThumbProximal": [
+   -0.592523,
+   1.300563,
+   0.020973
+  ],
+  "rightThumbDistal": [
+   -0.615357,
+   1.299581,
+   0.038834
+  ],
+  "rightIndexProximal": [
+   -0.619426,
+   1.320248,
+   -0.005915
+  ],
+  "rightIndexIntermediate": [
+   -0.653088,
+   1.320248,
+   -0.006569
+  ],
+  "rightIndexDistal": [
+   -0.673793,
+   1.319649,
+   -0.007368
+  ],
+  "rightMiddleProximal": [
+   -0.620329,
+   1.320248,
+   -0.023736
+  ],
+  "rightMiddleIntermediate": [
+   -0.657831,
+   1.320248,
+   -0.023736
+  ],
+  "rightMiddleDistal": [
+   -0.680967,
+   1.320248,
+   -0.023736
+  ],
+  "rightRingProximal": [
+   -0.619564,
+   1.320248,
+   -0.039559
+  ],
+  "rightRingIntermediate": [
+   -0.654352,
+   1.320248,
+   -0.039559
+  ],
+  "rightRingDistal": [
+   -0.674428,
+   1.320248,
+   -0.039559
+  ],
+  "rightLittleProximal": [
+   -0.614992,
+   1.320248,
+   -0.055334
+  ],
+  "rightLittleIntermediate": [
+   -0.646812,
+   1.320248,
+   -0.055334
+  ],
+  "rightLittleDistal": [
+   -0.665151,
+   1.320248,
+   -0.055334
+  ]
+ },
+ "meshes": {},
+ "bbox": {
+  "min": [
+   -0.706358,
+   -0.02,
+   -0.16
+  ],
+  "max": [
+   0.706358,
+   1.641523,
+   0.62
+  ]
+ },
+ "pieces": [
+  {
+   "id": "44306415-3c48-41c4-b6dd-b363c031bf03",
+   "name": "Boots",
+   "slot": "shoes",
+   "type": "shoes",
+   "state": null,
+   "meta": {
+    "version": "1.0",
+    "authors": [
+     "Xocialize LLC"
+    ],
+    "copyrightInformation": "© 2026 Xocialize LLC",
+    "licenseUrl": "https://vrm.dev/licenses/1.0/",
+    "commercialUsage": "corporation",
+    "creditNotation": "unnecessary",
+    "allowRedistribution": true,
+    "modification": "allowModificationRedistribution"
+   }
+  },
+  {
+   "id": "5a21be0e-7ca9-4051-b768-8db8db3496f7",
+   "name": "Fitted trousers",
+   "slot": "bottoms",
+   "type": "pants",
+   "state": null,
+   "meta": {
+    "version": "1.0",
+    "authors": [
+     "Xocialize LLC"
+    ],
+    "copyrightInformation": "© 2026 Xocialize LLC",
+    "licenseUrl": "https://vrm.dev/licenses/1.0/",
+    "commercialUsage": "corporation",
+    "creditNotation": "unnecessary",
+    "allowRedistribution": true,
+    "modification": "allowModificationRedistribution"
+   }
+  },
+  {
+   "id": "7040f416-2918-404a-8761-3681aca13d53",
+   "name": "Short hair",
+   "slot": "hair",
+   "type": "hair",
+   "state": null,
+   "meta": {
+    "version": "1.0",
+    "authors": [
+     "Xocialize LLC"
+    ],
+    "copyrightInformation": "© 2026 Xocialize LLC",
+    "licenseUrl": "https://vrm.dev/licenses/1.0/",
+    "commercialUsage": "corporation",
+    "creditNotation": "unnecessary",
+    "allowRedistribution": true,
+    "modification": "allowModificationRedistribution"
+   }
+  },
+  {
+   "id": "aca19fc2-e451-43c2-a97b-fb4d6193e863",
+   "name": "Fitted top",
+   "slot": "tops",
+   "type": "top",
+   "state": null,
+   "meta": {
+    "version": "1.0",
+    "authors": [
+     "Xocialize LLC"
+    ],
+    "copyrightInformation": "© 2026 Xocialize LLC",
+    "licenseUrl": "https://vrm.dev/licenses/1.0/",
+    "commercialUsage": "corporation",
+    "creditNotation": "unnecessary",
+    "allowRedistribution": true,
+    "modification": "allowModificationRedistribution"
+   }
+  },
+  {
+   "id": "bd8b3324-19a4-4e23-aac2-edb16bbaba16",
+   "name": "Short sword",
+   "slot": "accessory",
+   "type": "handR",
+   "state": "stowed",
+   "meta": {
+    "version": "1.0",
+    "authors": [
+     "Xocialize LLC"
+    ],
+    "copyrightInformation": "© 2026 Xocialize LLC",
+    "licenseUrl": "https://vrm.dev/licenses/1.0/",
+    "commercialUsage": "corporation",
+    "creditNotation": "unnecessary",
+    "allowRedistribution": true,
+    "modification": "allowModificationRedistribution"
+   }
+  }
+ ],
+ "hairMaterials": 3,
+ "springs": 2
+}

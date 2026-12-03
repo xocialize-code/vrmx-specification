@@ -1,0 +1,7 @@
+# Models, items, bundles and clips are binary and change whole: keep them in Git LFS.
+*.vrm   filter=lfs diff=lfs merge=lfs -text
+*.vrma  filter=lfs diff=lfs merge=lfs -text
+*.vrmxa filter=lfs diff=lfs merge=lfs -text
+*.vrmxw filter=lfs diff=lfs merge=lfs -text
+*.vrmxi filter=lfs diff=lfs merge=lfs -text
+*.glb   filter=lfs diff=lfs merge=lfs -text

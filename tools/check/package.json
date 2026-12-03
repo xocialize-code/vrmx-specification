@@ -1,0 +1,12 @@
+{
+  "name": "vrmxa-spec-check",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Checks VRMXA files against the specification's JSON Schemas and container rules, without the reference app: validate a file, check the fixtures, compare an app's output with the conformance kit.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "vrmxa-spec": "./vrmxa-spec.mjs" },
+  "scripts": { "test": "node vrmxa-spec.mjs fixtures && node vrmxa-spec.mjs fixtures --dir ../../fixtures-vrmxi && node vrmxa-spec.mjs schemas" },
+  "dependencies": { "@cfworker/json-schema": "4.1.1" },
+  "engines": { "node": ">=20" }
+}

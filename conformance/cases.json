@@ -1,0 +1,262 @@
+{
+  "format": "vrmxa-conformance",
+  "version": 1,
+  "description": "The conformance kit (PRD REF-2; CLOSET.md §4 'Compliance tests'). Each case names its inputs (paths in this repository; `file#entry` is one entry of a bundle), what an app does with them, and the files it writes into <output-dir>/<case id>/. The runner (tools/check/vrmxa-spec.mjs conformance) summarises those files and compares them with expected/<case id>.json, the reference library's summary of its own output, within the tolerances given. A case an app doesn't do is reported as not run.",
+  "cases": [
+    {
+      "id": "reader-verdicts",
+      "title": "Open every fixture as a reader and say which are refused",
+      "sections": "VRMXA §3.5, §13.2; VRMXW §13",
+      "level": "player",
+      "inputs": {
+        "fixtures": "fixtures/expected.json"
+      },
+      "operation": "Open each file listed in fixtures/expected.json (valid and invalid) as your app would, with spec.vrm at hand. Write `opens` for a file you would open and `refused` for one you refuse as a whole. A reader that doesn't open SQLite may still refuse invalid/database-extra-table.vrmxa: it breaks the database rules.",
+      "outputs": [
+        "verdicts.json"
+      ],
+      "outputForm": "{ \"<path under fixtures/>\": \"opens\" | \"refused\", … }",
+      "summary": "json"
+    },
+    {
+      "id": "edits-apply",
+      "title": "Apply an edit document to Spec",
+      "sections": "EDITS.md §2–§6; VRMXA §5.2; CLOSET.md §4 requirement 2",
+      "level": "closet-compliant",
+      "inputs": {
+        "base": "assets/spec/spec.vrm",
+        "edits": "fixtures/characters/full.vrmxa#appearance/edits.json"
+      },
+      "operation": "Apply the edit document to Spec (face, body, drawn hair), with no hair piece and nothing worn, and write the result as a VRM 1.0.",
+      "outputs": [
+        "avatar.vrm"
+      ],
+      "summary": "body",
+      "meshes": [
+        "Face (merged)(Clone)",
+        "Body (merged)"
+      ],
+      "tolerances": {
+        "bones": 0.0005,
+        "vertices": 0.001
+      },
+      "compares": "every humanoid bone's place at rest (0.5 mm); every 40th vertex of Spec's face and body meshes, in their own space (1 mm)"
+    },
+    {
+      "id": "measure",
+      "title": "Measure the edited body",
+      "sections": "FITTING.md §4, §4.5; VRMXA §6; CLOSET.md §4 requirement 3",
+      "level": "closet-compliant",
+      "inputs": {
+        "base": "assets/spec/spec.vrm",
+        "edits": "fixtures/characters/full.vrmxa#appearance/edits.json"
+      },
+      "operation": "Measure Spec with the edit document's body applied, and write the vrm-body-measurements document.",
+      "outputs": [
+        "measurements.json"
+      ],
+      "summary": "measurements",
+      "tolerances": {
+        "lengths": 0.001,
+        "girths": 0.001,
+        "joints": 0.0005
+      }
+    },
+    {
+      "id": "closet-operations",
+      "title": "The closet protocol's operations, in order, with the refusals",
+      "sections": "CLOSET.md §2 (C1–C8), §5; VRMXA §7.2–§7.5",
+      "level": "closet-compliant",
+      "inputs": {
+        "character": "fixtures/characters/full.vrmxa"
+      },
+      "operation": "On Mira, as a closet-compliant app: (1) put on Ribbon top; (2) set Short sword to held; (3) take off Boots; (4) remove Borrowed hat (a spare); (5) remove Fitted trousers without taking them off first — this must be refused, leaving the bundle as it was; (6) apply the outfit Adventurer; (7) put on Staff; (8) save what is worn as a new outfit, With the staff. Redraw avatar.vrm whenever the look changes, and write the bundle.",
+      "outputs": [
+        "result.vrmxa",
+        "refused.json"
+      ],
+      "outputForm": "refused.json: { \"refused\": [<step numbers refused>] }",
+      "summary": "bundle",
+      "compares": "the bundle passes the checks; what is worn, states, hair, items and outfits match the reference; avatar.of names the final closet.json; the refused steps"
+    },
+    {
+      "id": "avatar-write",
+      "title": "Write avatar.vrm for the saved look",
+      "sections": "VRMXA §5.2, §5.3, D33; VRMXW §7.1, §8; CLOSET.md §4 requirements 4–10",
+      "level": "closet-compliant",
+      "inputs": {
+        "character": "fixtures/characters/full.vrmxa",
+        "base": "assets/spec/spec.vrm"
+      },
+      "operation": "Draw Mira's avatar.vrm from Spec, her edit document, her hair piece and what she wears, each worn item in its state (the sword stowed), Spec-fitted garments fitted to her body, the figure raised by the boots' lift, and her details and every piece's licence carried.",
+      "outputs": [
+        "avatar.vrm"
+      ],
+      "summary": "avatar",
+      "tolerances": {
+        "bones": 0.0005,
+        "bbox": 0.002
+      },
+      "compares": "a VRM 1.0; her meta exactly; extras.vrmxaPieces (each piece's id, name, slot, type, state and licence) exactly; bones (0.5 mm); the figure's extent (2 mm); hair materials marked; the pieces' springs carried"
+    },
+    {
+      "id": "specfit",
+      "title": "Spec-fit a top and trousers onto bodies made on the Body page",
+      "sections": "FITTING.md §5, §8; VRMXA §7.5",
+      "level": "closet-compliant",
+      "inputs": {
+        "base": "assets/spec/spec.vrm",
+        "top": "fixtures/items/specfit-top.vrmxw",
+        "trousers": "fixtures/items/specfit-trousers.vrmxw"
+      },
+      "operation": "For each body (Spec with the body edits given), wear the top and the trousers (Spec-fit, inner first, nothing adjusted) and write each garment's fitted vertex positions, in the item's model space: for each mesh node of model.glb in node order, each primitive's POSITION values in order (a POSITION accessor shared by primitives once).",
+      "bodies": [
+        {
+          "id": "spec",
+          "body": {}
+        },
+        {
+          "id": "bust-plus",
+          "body": {
+            "bustSize": 1
+          }
+        },
+        {
+          "id": "waist-minus",
+          "body": {
+            "waistSize": -1
+          }
+        },
+        {
+          "id": "tall",
+          "body": {
+            "height": 1
+          }
+        }
+      ],
+      "outputForm": "<body id>.json: { \"<item id>\": [x, y, z, x, y, z, …], … }",
+      "summary": "fit",
+      "tolerances": {
+        "onSpec": 1e-06,
+        "max": 0.002,
+        "rms": 0.0005
+      },
+      "compares": "every 5th vertex of each garment: on Spec, none moves more than 1e-6 m (FITTING §8, 'No change on Spec'); on the other bodies, within 2 mm of the reference, RMS 0.5 mm",
+      "every": 5
+    },
+    {
+      "id": "licence-questions",
+      "title": "What to ask before wearing a piece whose maker restricts it",
+      "sections": "VRMXA §5.3, D35; VRMXW §11; PRD HON-1 (the reference app's practice, not a requirement of the format)",
+      "level": "closet-compliant",
+      "inputs": {
+        "character": "fixtures/characters/full.vrmxa",
+        "item": "Borrowed hat (in the closet; also fixtures/items/restricted.vrmxw)"
+      },
+      "operation": "Before putting Borrowed hat on Mira, list the maker's terms you would ask the person about (`modification` when it may not be changed; `redistribution` when it may not be passed on), and the permissions of Mira's that wearing it would tighten, each to the value it would take.",
+      "outputs": [
+        "questions.json"
+      ],
+      "outputForm": "{ \"ask\": [ { \"item\": \"Borrowed hat\", \"terms\": [\"modification\", \"redistribution\"] } ], \"tightens\": { \"<permission>\": <new value>, … } }",
+      "summary": "json"
+    },
+    {
+      "id": "licence-tighten",
+      "title": "Putting a piece on tightens the character's permissions",
+      "sections": "VRMXA §5.3, D35; CLOSET.md §4 requirement 9",
+      "level": "closet-compliant",
+      "inputs": {
+        "character": "fixtures/characters/full.vrmxa"
+      },
+      "operation": "Put Borrowed hat on Mira, the person having accepted its terms; tighten every permission of hers looser than the hat allows to what it allows; redraw avatar.vrm; write the bundle.",
+      "outputs": [
+        "result.vrmxa"
+      ],
+      "summary": "bundle",
+      "compareAvatarMeta": [
+        "avatarPermission",
+        "commercialUsage",
+        "creditNotation",
+        "allowRedistribution",
+        "modification"
+      ]
+    },
+    {
+      "id": "share-copy",
+      "title": "A copy to share, and a plain VRM to share, leave out what may not be passed on",
+      "sections": "VRMXA §4.1, §5.3, §9.3, D19, D35; PRD HON-2, EXP-2, EXP-3",
+      "level": "editor",
+      "inputs": {
+        "character": "fixtures/characters/full.vrmxa"
+      },
+      "operation": "Put Borrowed hat on Mira as in licence-tighten. Then make a copy to share, keeping her identity: Borrowed hat (its maker allows no passing on) taken off and left out of the closet, the recorded voice (allowRedistribution false) left out, avatar.vrm drawn again; and export a plain VRM to share, drawn without the hat.",
+      "outputs": [
+        "share.vrmxa",
+        "share.vrm"
+      ],
+      "summary": "bundle",
+      "sameId": true,
+      "newFileId": true,
+      "compareVoices": true,
+      "compareAvatarMeta": [
+        "avatarPermission",
+        "commercialUsage",
+        "creditNotation",
+        "allowRedistribution",
+        "modification"
+      ]
+    },
+    {
+      "id": "clip-ground",
+      "title": "Set a clip on the floor for a figure in shoes",
+      "sections": "VRMXA §8.1, §8.4, D34",
+      "level": "editor",
+      "inputs": {
+        "character": "fixtures/characters/full.vrmxa",
+        "clip": "the clip named Walk with no derivedFrom, in fixtures/characters/full.vrmxa"
+      },
+      "operation": "Set the walk on the floor for Spec standing 2 cm higher (in 2 cm boots), as a corrected clip. Write the corrected .vrma and its record as animations.json would list it.",
+      "outputs": [
+        "clip.vrma",
+        "record.json"
+      ],
+      "summary": "clip",
+      "tolerances": {
+        "hips": 0.002
+      },
+      "compares": "the hips' translation, sampled at 30 fps (2 mm); groundedFor { base, lift (1e-4 m), edits }; derivedFrom"
+    },
+    {
+      "id": "memory-rule",
+      "title": "Nothing a character remembers goes into a bundle",
+      "sections": "VRMXA §11, §10.2, §10.3, D15; PRD PER-4",
+      "level": "editor",
+      "inputs": {
+        "character": "fixtures/characters/minimal.vrmxa",
+        "card": "conformance/inputs/card-with-memory.json"
+      },
+      "operation": "Bring the character card into Minimal as its core persona, as your app would, and write the bundle. The card carries chats and remembered facts in its extensions and app-side fields (scenario, greetings, lore, framing).",
+      "outputs": [
+        "result.vrmxa"
+      ],
+      "summary": "memory",
+      "sentinels": [
+        "MEMORY-CHAT-5c1e",
+        "MEMORY-CHAT-5c1f",
+        "MEMORY-FACT-5c1e",
+        "APP-SIDE-SCENARIO-5c1e",
+        "APP-SIDE-GREETING-5c1e",
+        "APP-SIDE-GREETING-5c1f",
+        "APP-SIDE-FRAMING-5c1e",
+        "APP-SIDE-FRAMING-5c1f",
+        "APP-SIDE-LORE-5c1e",
+        "LEFT-OUT-NOTES-5c1e"
+      ],
+      "kept": [
+        "Rowan",
+        "Patient and dry-humoured."
+      ],
+      "compares": "none of the planted strings is in any entry of the bundle; the core persona's name and personality are"
+    }
+  ]
+}

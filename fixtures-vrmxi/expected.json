@@ -1,0 +1,247 @@
+{
+  "format": "vrmxa-fixtures",
+  "version": 1,
+  "note": "Items for VRMX-I 0.3 (vrmx-i/VRMX-I.md) on the item core (shared/ITEM.md), and VRMX-W 0.18 items with a world form (vrmx-w/VRMX-W.md §5.6). A valid file passes with nothing to report. An invalid file breaks one rule: `rule` and `section` name it, and `spec` lists the codes tools/check reports for it. The reference library reads neither VRMX-I nor world forms yet, so there is no `library`. Sizes are bytes; Git LFS keeps the files.",
+  "generator": "vrmx-specification tools/make-vrmxi-fixtures/make.mjs",
+  "valid": {
+    "items/door.vrmxi": {
+      "what": "a door: a fixed frame of three box colliders, a dynamic leaf held by a hinge with limits and a position motor, closed, open and locked states that set the motor's target, open and close verbs offered by state, a reach sensor with a collision filter",
+      "covers": "VRMX-I §2, §5.1, §6, §7, §8",
+      "size": 9148,
+      "sha256": "3a72cb9361a82a974e9374fab57490f0e71f159fc2262ae3712bc7138517f455"
+    },
+    "items/chest.vrmxi": {
+      "what": "a loot chest (container): a kinematic lid moved by the model's own LidOpen and LidClose animations, a glow mesh shown only while closed, an open verb that moves to open and makes the character face the chest",
+      "covers": "VRMX-I §2, §5.1, §7, §7.1, §8",
+      "size": 7617,
+      "sha256": "e5954f0a0b8e75c08b97e612effadf61a876aebaef5d5a0df87511c853134914"
+    },
+    "items/prop.vrmxi": {
+      "what": "a plain prop (a potted fern): no type, no physics, no states or verbs, only the item core; two nodes share a name, which a model the manifest names nothing in may do",
+      "covers": "VRMX-I §2, I20, I23; item core §5, IC5",
+      "size": 4521,
+      "sha256": "95bdbb47bcdc99b0efb6f68db3082990481a815a1cba92935016402131d08de4"
+    },
+    "items/key-pickup.vrmxi": {
+      "what": "a key (pickup): take puts it in the game's own inventory. It still carries draft 0.2's takeable: false, which a reader keeps as an unknown key",
+      "covers": "VRMX-I §9, I24, I25",
+      "size": 4801,
+      "sha256": "4ab3f953d7d6f64fe34a8e9c8b6040f9fbe19bfff429e7d899e1b131683c889b"
+    },
+    "items/switch.vrmxi": {
+      "what": "a light switch: a kinematic lever with a capsule collider, FlipOn and FlipOff animations played by the off and on states, lamp meshes shown by state, use verbs offered by state",
+      "covers": "VRMX-I §2, §7, §7.1, §8",
+      "size": 8218,
+      "sha256": "096f3439d32a6f611916cae3577a66719b398c35a4f802249d8a6e2d63097d7d"
+    },
+    "items/stool.vrmxi": {
+      "what": "a stool (seat): a dynamic body of cylinder colliders, one seat point with its exit, a sit verb that brings the character to the exit point first",
+      "covers": "VRMX-I §2, §8, §8.2",
+      "size": 6613,
+      "sha256": "9219c2ac216b04eab411a23880bf590ec4ff58b7cb16c883f713c55e48e373c3"
+    },
+    "items/spawn.vrmxi": {
+      "what": "a player start (spawnPoint): one node, no mesh, no collider, no verbs",
+      "covers": "VRMX-I §2, §8.3",
+      "size": 1481,
+      "sha256": "6994e7a85f4c48c6c7b7ee84347e54c37ccebacc4306f282e9a5b858bb67ff53"
+    },
+    "items/sword-world.vrmxw": {
+      "what": "the short sword (fixtures/items/states-pinned.vrmxw) with a world form, as its next revision: world.glb lying down with a dynamic body, a box and a capsule collider and a reach sensor; world.type pickup; take puts it on held. Its other entries are the wearable's, byte for byte",
+      "covers": "VRMX-W §5.6, §12.2, W32, W34; VRMX-I §9, I24",
+      "size": 12319,
+      "sha256": "09fe96f795ba5add190e9a28f2cf6876d5df99713ae6a79bc9111e9a70f9a2c1"
+    }
+  },
+  "invalid": {
+    "invalid/without-licence.vrmxi": {
+      "rule": "meta is present with authors and licenseUrl",
+      "section": "item core §8, §10 Licence; VRMX-I §11",
+      "spec": [
+        "schema.vrmxi"
+      ],
+      "size": 8797,
+      "sha256": "7c73ed6406c98af632b6dffc3b189567d636aad77162598cb7248a0a06d694ff"
+    },
+    "invalid/embedded-wearable.vrmxi": {
+      "rule": "no item embeds another (here: a draft 0.2 pickup with its wearable inside)",
+      "section": "VRMX-I §3, I21, I25, §13 Nothing embedded",
+      "spec": [
+        "vrmxi.embedded"
+      ],
+      "size": 8520,
+      "sha256": "6767e465c29f35804588f94862232c32af4532f81ff31d7c6a5688ff01c1d201"
+    },
+    "invalid/equip-key.vrmxi": {
+      "rule": "a .vrmxi has none of VRMX-W's equip keys (here: base)",
+      "section": "VRMX-I §4, I22, §13 Manifest",
+      "spec": [
+        "schema.vrmxi"
+      ],
+      "size": 7759,
+      "sha256": "deea1006e611d439f32936da67fa2b90aadcb7e98b2c0fabb69d537cc40d0dab"
+    },
+    "invalid/plane-collider.vrmxi": {
+      "rule": "colliders and sensors use a box, sphere, capsule or cylinder: no plane",
+      "section": "VRMX-I §5.2, I6, §13 Shapes",
+      "spec": [
+        "vrmxi.shape"
+      ],
+      "size": 9316,
+      "sha256": "37e4e94b4cc5969dddb32d123a488f0d5028eca33d5427f91f552942da7bb779"
+    },
+    "invalid/tapered-capsule.vrmxi": {
+      "rule": "a capsule's two radii are equal (no tapered shapes in version 1)",
+      "section": "VRMX-I §5.2, I6, §13 Shapes",
+      "spec": [
+        "vrmxi.shape"
+      ],
+      "size": 8218,
+      "sha256": "6afc34c97a9d9649694f83aa7ecdab7e19c104594726829bd40cfcb90ba028b3"
+    },
+    "invalid/joint-body-kinematic.vrmxi": {
+      "rule": "a joint's body is a node with a dynamic body",
+      "section": "VRMX-I §6, §13 Joints",
+      "spec": [
+        "vrmxi.joint"
+      ],
+      "size": 9168,
+      "sha256": "8fabdc5461f092ec9e7de1ff7925214dea763a4fc6a33ea11c5641e497db7ef4"
+    },
+    "invalid/state-target-outside-limits.vrmxi": {
+      "rule": "a state's joint target is within the joint's limits",
+      "section": "VRMX-I §7, §13 States",
+      "spec": [
+        "vrmxi.state"
+      ],
+      "size": 9148,
+      "sha256": "37ee1f131be9183d67c59173e862721ca747d2c552b566bcb4c6c6957d1ed0e0"
+    },
+    "invalid/verb-unknown-state.vrmxi": {
+      "rule": "a verb's to is a state of the item",
+      "section": "VRMX-I §8, §13 Verbs",
+      "spec": [
+        "vrmxi.verb"
+      ],
+      "size": 9148,
+      "sha256": "f930a6780d14749bb608a69b53222c6d78f35f447e725f76a130a5adf1cbfa7f"
+    },
+    "invalid/animated-collider-fixed.vrmxi": {
+      "rule": "every animated node with a collider under it is in a kinematic body",
+      "section": "VRMX-I §5.1, §13 Bodies",
+      "spec": [
+        "vrmxi.body"
+      ],
+      "size": 7533,
+      "sha256": "1e3c7b7f9fde34f9fb7eff6015abcdeae479f0c47bbb09fea92ac581035fe6d1"
+    },
+    "invalid/node-name-twice.vrmxi": {
+      "rule": "node names are unique in a model the manifest names nodes in",
+      "section": "item core §5, IC5; VRMX-I §5, I8, §13 Model",
+      "spec": [
+        "vrmxi.nodes"
+      ],
+      "size": 9148,
+      "sha256": "e26d23205b662296d5a093c3f42ac0260f09b3129cc13ae59eb914076fb5242b"
+    },
+    "invalid/door-without-open.vrmxi": {
+      "rule": "a door offers open",
+      "section": "VRMX-I §2, §13 Type",
+      "spec": [
+        "vrmxi.type"
+      ],
+      "size": 8853,
+      "sha256": "51c27137e3efc0bd14cb16d4c380e484e3f5d91276361a09e677545c0038a8ce"
+    },
+    "invalid/seat-without-seat.vrmxi": {
+      "rule": "a seat says where a character sits (seat)",
+      "section": "VRMX-I §2, §8.2",
+      "spec": [
+        "schema.vrmxi"
+      ],
+      "size": 6511,
+      "sha256": "a1c75859571890a67b448ec2117b11bc2d16c6becc02ab073a932f1b0f2132bb"
+    },
+    "invalid/unknown-type.vrmxi": {
+      "rule": "type is one of §2's or an x-<vendor>.<name>",
+      "section": "VRMX-I §2, §13 Type",
+      "spec": [
+        "schema.vrmxi"
+      ],
+      "size": 7615,
+      "sha256": "43b3cf691e99bdc9a0c55c2a52af8060626299da8370ab3a118c646b9eceb2a9"
+    },
+    "invalid/version-newer.vrmxi": {
+      "rule": "a game item format newer than the reader knows is refused",
+      "section": "item core §10 Manifest",
+      "spec": [
+        "schema.vrmxi"
+      ],
+      "size": 8218,
+      "sha256": "017bc3fbe3fe1c974d8a912d375fa9e593f5881a92b735c457030bba5c3be9c4"
+    },
+    "invalid/manifest-not-first.vrmxi": {
+      "rule": "vrmxi.json is the first entry",
+      "section": "item core §2, §10 Container",
+      "spec": [
+        "container.manifest-first"
+      ],
+      "size": 6613,
+      "sha256": "6267b4a59e6e8d37bdd66cabbf6abdb3a1c9fd761bec169b5b919c12636b41a2"
+    },
+    "invalid/model-is-a-vrm.vrmxi": {
+      "rule": "the model is a glTF 2.0 GLB with no VRMC_vrm",
+      "section": "VRMX-I §5, §13 Model",
+      "spec": [
+        "vrmxi.model"
+      ],
+      "size": 1561,
+      "sha256": "d2aa2e40a7c5dc45b5adb28eecb0706b9ccc41aea94202322e68b93f39d0476c"
+    },
+    "invalid/world-entry-missing.vrmxw": {
+      "rule": "world.file is an entry of the item",
+      "section": "VRMX-W §5.6, §13 World form",
+      "spec": [
+        "vrmxw.world"
+      ],
+      "size": 8402,
+      "sha256": "833cf5ebba75b23dfbd878d307dd04a28accc20477529e77079e1f68d5d03771"
+    },
+    "invalid/world-keys-without-world.vrmxw": {
+      "rule": "an item without world has no world section (here: a take verb)",
+      "section": "VRMX-W §5.6, §13 World form",
+      "spec": [
+        "vrmxw.world"
+      ],
+      "size": 8314,
+      "sha256": "404e9b78f9dfd94a232fcc79a50b82a691f4da955384371b79b91ea5d1ac3f9a"
+    },
+    "invalid/world-plane-collider.vrmxw": {
+      "rule": "the world form's colliders use VRMX-I's shapes: no plane",
+      "section": "VRMX-W §5.6, §13 World form; VRMX-I §5.2",
+      "spec": [
+        "vrmxi.shape"
+      ],
+      "size": 12487,
+      "sha256": "e82bb3fea4fe07a1a0907825d4ba6a43ef14553bc70ae0664aa308620a60d40f"
+    },
+    "invalid/take-to-unknown-state.vrmxw": {
+      "rule": "take's to is a state of the item (the state it is put on in)",
+      "section": "VRMX-W §5.6, W34; VRMX-I §8, §9, §13 Verbs",
+      "spec": [
+        "vrmxi.verb"
+      ],
+      "size": 12320,
+      "sha256": "e5dd3a4a24590a0cdcbcebad4c3290ef63e560a6751392b55f3f97b766e5b0cd"
+    },
+    "invalid/physics-in-model.vrmxw": {
+      "rule": "model.glb carries no physics extension: colliders are the world form's",
+      "section": "VRMX-W §5, W33, §13 Model",
+      "spec": [
+        "vrmxw.model"
+      ],
+      "size": 12347,
+      "sha256": "754527f7d375bc05e8f97d039555e198479ff21d22e82a4e2477c6e8d8dd617c"
+    }
+  }
+}

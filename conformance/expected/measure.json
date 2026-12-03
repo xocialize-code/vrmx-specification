@@ -1,0 +1,250 @@
+{
+ "lengths": {
+  "stature": 1.6156,
+  "ground": 0,
+  "shoulderJoints": 0.2268,
+  "shoulderBreadth": 0.1952,
+  "armL": 0.4398,
+  "armR": 0.4398,
+  "upperArmL": 0.2225,
+  "upperArmR": 0.2225,
+  "torso": 0.4099,
+  "backWaist": 0.2649,
+  "waistToHip": 0.2175,
+  "crotchHeight": 0.8302,
+  "kneeHeight": 0.5168,
+  "ankleHeight": 0.087,
+  "legL": 0.7964,
+  "legR": 0.7964,
+  "thigh": 0.3657
+ },
+ "joints": {
+  "hips": [
+   0,
+   0.9227,
+   0.0036
+  ],
+  "spine": [
+   0,
+   0.9754,
+   0.0162
+  ],
+  "chest": [
+   0,
+   1.0898,
+   0.0193
+  ],
+  "upperChest": [
+   0,
+   1.1987,
+   0.0045
+  ],
+  "neck": [
+   0,
+   1.3326,
+   -0.0343
+  ],
+  "head": [
+   0,
+   1.4067,
+   -0.0251
+  ],
+  "leftShoulder": [
+   0.0227,
+   1.3057,
+   -0.0258
+  ],
+  "leftUpperArm": [
+   0.1134,
+   1.2928,
+   -0.0258
+  ],
+  "leftLowerArm": [
+   0.3359,
+   1.2928,
+   -0.0258
+  ],
+  "leftHand": [
+   0.5532,
+   1.2928,
+   -0.0258
+  ],
+  "rightShoulder": [
+   -0.0227,
+   1.3057,
+   -0.0258
+  ],
+  "rightUpperArm": [
+   -0.1134,
+   1.2928,
+   -0.0258
+  ],
+  "rightLowerArm": [
+   -0.3359,
+   1.2928,
+   -0.0258
+  ],
+  "rightHand": [
+   -0.5532,
+   1.2928,
+   -0.0258
+  ],
+  "leftUpperLeg": [
+   0.0781,
+   0.8825,
+   -0.0001
+  ],
+  "leftLowerLeg": [
+   0.0781,
+   0.5168,
+   -0.0078
+  ],
+  "leftFoot": [
+   0.0781,
+   0.087,
+   -0.0337
+  ],
+  "leftToes": [
+   0.0781,
+   0.0232,
+   0.0783
+  ],
+  "rightUpperLeg": [
+   -0.0781,
+   0.8825,
+   -0.0001
+  ],
+  "rightLowerLeg": [
+   -0.0781,
+   0.5168,
+   -0.0078
+  ],
+  "rightFoot": [
+   -0.0781,
+   0.087,
+   -0.0337
+  ],
+  "rightToes": [
+   -0.0781,
+   0.0232,
+   0.0783
+  ]
+ },
+ "stations": {
+  "neck": {
+   "girth": 0.219,
+   "width": 0.0664,
+   "depth": 0.0706
+  },
+  "neckBase": {
+   "girth": 0.3204,
+   "width": 0.134,
+   "depth": 0.0742
+  },
+  "bust": {
+   "girth": 0.6822,
+   "width": 0.2406,
+   "depth": 0.1641
+  },
+  "underbust": {
+   "girth": 0.5938,
+   "width": 0.2096,
+   "depth": 0.1573
+  },
+  "waist": {
+   "girth": 0.5117,
+   "width": 0.1819,
+   "depth": 0.1383
+  },
+  "highHip": {
+   "girth": 0.6993,
+   "width": 0.2466,
+   "depth": 0.1804
+  },
+  "hip": {
+   "girth": 0.7805,
+   "width": 0.3066,
+   "depth": 0.1566
+  },
+  "thighL": {
+   "girth": 0.4539,
+   "width": 0.1443,
+   "depth": 0.151
+  },
+  "kneeL": {
+   "girth": 0.2637,
+   "width": 0.0754,
+   "depth": 0.0972
+  },
+  "calfL": {
+   "girth": 0.2937,
+   "width": 0.0853,
+   "depth": 0.1048
+  },
+  "ankleL": {
+   "girth": 0.1769,
+   "width": 0.049,
+   "depth": 0.0664
+  },
+  "thighR": {
+   "girth": 0.4539,
+   "width": 0.1443,
+   "depth": 0.151
+  },
+  "kneeR": {
+   "girth": 0.2637,
+   "width": 0.0754,
+   "depth": 0.0972
+  },
+  "calfR": {
+   "girth": 0.2937,
+   "width": 0.0853,
+   "depth": 0.1048
+  },
+  "ankleR": {
+   "girth": 0.1769,
+   "width": 0.049,
+   "depth": 0.0664
+  },
+  "upperArmL": {
+   "girth": 0.2087,
+   "width": 0.0652,
+   "depth": 0.0671
+  },
+  "elbowL": {
+   "girth": 0.1736,
+   "width": 0.0473,
+   "depth": 0.0621
+  },
+  "forearmL": {
+   "girth": 0.191,
+   "width": 0.0601,
+   "depth": 0.0601
+  },
+  "wristL": {
+   "girth": 0.1169,
+   "width": 0.0295,
+   "depth": 0.0451
+  },
+  "upperArmR": {
+   "girth": 0.2087,
+   "width": 0.0652,
+   "depth": 0.0671
+  },
+  "elbowR": {
+   "girth": 0.1736,
+   "width": 0.0473,
+   "depth": 0.0621
+  },
+  "forearmR": {
+   "girth": 0.191,
+   "width": 0.0601,
+   "depth": 0.0601
+  },
+  "wristR": {
+   "girth": 0.1169,
+   "width": 0.0295,
+   "depth": 0.0451
+  }
+ }
+}

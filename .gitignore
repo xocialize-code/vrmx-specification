@@ -1,0 +1,7 @@
+# Working material the drafts were written from; not part of the specification.
+reference/
+
+.DS_Store
+
+# tools/check
+node_modules/

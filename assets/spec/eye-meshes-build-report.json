@@ -1,0 +1,157 @@
+{
+ "spec": "assets/spec/spec.vrm",
+ "full_export": "reference/EyeMeshSource.vrm",
+ "checks": {
+  "joy_vertices_changed": 758
+ },
+ "parts": {
+  "FaceMouth": {
+   "spec_triangles": 1696,
+   "spec_vertices": 1053,
+   "export_triangles": 1696,
+   "export_vertices": 1053,
+   "shift_mm": [
+    -0.0,
+    -14.7034,
+    0.0183
+   ],
+   "max_position_diff_m": 7.279351676992007e-08,
+   "max_uv_diff": 0.0,
+   "max_normal_diff": 2.384185791015625e-07,
+   "max_blend_shape_diff_m_excluding_joy": 2.9802322387695312e-08,
+   "max_joy_remainder_diff_m": 1.862645149230957e-08,
+   "max_weight_diff": 0.0,
+   "spec_triangles_found_in_export": 1696,
+   "identical": true
+  },
+  "EyeIris": {
+   "spec_triangles": 368,
+   "spec_vertices": 212,
+   "export_triangles": 528,
+   "export_vertices": 290,
+   "shift_mm": [
+    -0.0,
+    -14.7041,
+    0.0
+   ],
+   "max_position_diff_m": 3.5882277309162713e-08,
+   "max_uv_diff": 0.0,
+   "max_normal_diff": 6.407499313354492e-07,
+   "max_blend_shape_diff_m_excluding_joy": 2.6542693376541138e-08,
+   "max_joy_remainder_diff_m": 0.0,
+   "max_weight_diff": 0.0,
+   "spec_triangles_found_in_export": 368,
+   "identical": true
+  },
+  "EyeHighlight": {
+   "spec_triangles": 20,
+   "spec_vertices": 26,
+   "export_triangles": 528,
+   "export_vertices": 290,
+   "shift_mm": [
+    -0.0,
+    -14.7041,
+    0.0
+   ],
+   "max_position_diff_m": 3.4387295060056555e-08,
+   "max_uv_diff": 0.0,
+   "max_normal_diff": 6.407499313354492e-07,
+   "max_blend_shape_diff_m_excluding_joy": 2.6659108698368073e-08,
+   "max_joy_remainder_diff_m": 0.0,
+   "max_weight_diff": 0.0,
+   "spec_triangles_found_in_export": 20,
+   "identical": true
+  },
+  "Face_00_SKIN": {
+   "spec_triangles": 4232,
+   "spec_vertices": 2266,
+   "export_triangles": 4232,
+   "export_vertices": 2266,
+   "shift_mm": [
+    -0.0,
+    -14.7034,
+    0.0183
+   ],
+   "max_position_diff_m": 4.893578160469758e-07,
+   "max_uv_diff": 0.0,
+   "max_normal_diff": 1.7881393432617188e-07,
+   "max_blend_shape_diff_m_excluding_joy": 2.430751919746399e-07,
+   "max_joy_remainder_diff_m": 2.3841761276344187e-07,
+   "max_weight_diff": 0.0,
+   "spec_triangles_found_in_export": 4232,
+   "identical": true
+  },
+  "EyeWhite": {
+   "spec_triangles": 528,
+   "spec_vertices": 290,
+   "export_triangles": 528,
+   "export_vertices": 290,
+   "shift_mm": [
+    -0.0,
+    -14.7033,
+    0.0183
+   ],
+   "max_position_diff_m": 4.2833130931008156e-07,
+   "max_uv_diff": 0.0,
+   "max_normal_diff": 1.7881393432617188e-07,
+   "max_blend_shape_diff_m_excluding_joy": 2.430751919746399e-07,
+   "max_joy_remainder_diff_m": 2.3841761276344187e-07,
+   "max_weight_diff": 0.0,
+   "spec_triangles_found_in_export": 528,
+   "identical": true
+  },
+  "FaceBrow": {
+   "spec_triangles": 54,
+   "spec_vertices": 52,
+   "export_triangles": 160,
+   "export_vertices": 110,
+   "shift_mm": [
+    0.0,
+    -14.7033,
+    0.0183
+   ],
+   "max_position_diff_m": 2.796833331597526e-07,
+   "max_uv_diff": 0.0,
+   "max_normal_diff": 1.1920928955078125e-07,
+   "max_blend_shape_diff_m_excluding_joy": 8.381903171539307e-09,
+   "max_joy_remainder_diff_m": 2.3655593395233154e-07,
+   "max_weight_diff": 0.0,
+   "spec_triangles_found_in_export": 54,
+   "identical": true
+  },
+  "FaceEyeline": {
+   "spec_triangles": 112,
+   "spec_vertices": 90,
+   "export_triangles": 384,
+   "export_vertices": 260,
+   "shift_mm": [
+    -0.0,
+    -14.7033,
+    0.0183
+   ],
+   "max_position_diff_m": 3.6292605920529297e-07,
+   "max_uv_diff": 0.0,
+   "max_normal_diff": 1.1920928955078125e-07,
+   "max_blend_shape_diff_m_excluding_joy": 2.4400651454925537e-07,
+   "max_joy_remainder_diff_m": 0.0,
+   "max_weight_diff": 0.0,
+   "spec_triangles_found_in_export": 112,
+   "identical": true
+  }
+ },
+ "result": {
+  "out": "assets/spec/candidate/spec-candidate.vrm",
+  "bytes": 11395860,
+  "vertices_before": 3989,
+  "vertices_added": 720,
+  "vertices_after": 4709,
+  "joy": "Fcl_EYE_Joy and Fcl_ALL_Joy taken from the export",
+  "triangles": {
+   "EyeIris": 528,
+   "EyeHighlight": 528,
+   "FaceBrow": 160,
+   "FaceEyeline": 384,
+   "FaceEyelash": 224
+  }
+ }
+}

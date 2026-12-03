@@ -1,0 +1,954 @@
+{
+  "format": "vrmxa-fixtures",
+  "version": 1,
+  "note": "What each fixture is and the section it covers. A valid file passes with nothing to report. An invalid file breaks one rule: `rule` and `section` name it, `library` lists the codes the reference library reports (its checker's own and its schema findings), and `spec` the codes tools/check reports for it ([] when it needs SQLite, which tools/check does not open). Sizes are bytes; Git LFS keeps the files.",
+  "generator": "VRMXA reference library (vrmxa-core scripts/make-spec-fixtures.mjs)",
+  "base": "81dadc422ad70bd4cd72f724258afad70f35685ca5c3c7162c7d432bc424c253",
+  "valid": {
+    "characters/minimal.vrmxa": {
+      "what": "the least a bundle holds: manifest, avatar.vrm (Spec, named \"Minimal\"), thumbnail. No sections, no database",
+      "covers": "VRMXA §3.3, §4, §5.2, D2, D30",
+      "size": 4753047,
+      "sha256": "97e7e0fa86ac3b32aadbe3d6e22bc07c0c0151feff763b48b6781b7e4a1efb8b"
+    },
+    "characters/full.vrmxa": {
+      "what": "\"Mira\", every section: the edit document (face, body, drawn hair), measurements of the edited body, eye states over the six eye targets (fill, mask, image layers; confused hiding the highlight; squint made from default; smitten, of kind love, given as a finished texture alone), skin layers (a tone on both skin textures, a mark on the body); avatar.vrm carries the default eye set and the layered skin, flattened (§6.0), mouth states (offsets with layers and a baked lip patch recording the skin it was flattened over; shapes), pictures in appearance/layers/ and appearance/baked/, a closet of eight items with a Spec-fitted top and trousers, boots with lift, a sword stowed, a hair piece, fine-tuning, two outfits, a staff that brought its set and clip, a restricted hat as a spare; animations with a corrected clip, its edit document and groundedFor; a designed voice with madeWith and its clip's word timings, and a real-person stand-in with recorded consent; persona, examples, origin and a setting in character.sqlite; details and permissions in avatar.vrm, with every worn piece's licence in extras.vrmxaPieces",
+      "covers": "VRMXA §3–§12, D37; CLOSET.md C1–C8; EDITS v7; FITTING §4.5",
+      "size": 6182055,
+      "sha256": "2bd3296dc508eb67b0e83859b87a4253c130370cce879f2634fdb1afff7a4677"
+    },
+    "items/worn-skinned.vrmxw": {
+      "what": "a worn, skinned top: MToon with a texture, a ribbon on three bones of its own with a spring and a collider, a thumbnail, a listing",
+      "covers": "VRMXW §5.3, §5.5, §11",
+      "size": 6722,
+      "sha256": "e6d1ba4634d3879aefd0d09bb4b4b45ea21742bc4a4a44ba7e357b5eb18301eb"
+    },
+    "items/pinned.vrmxw": {
+      "what": "a hat pinned to the head",
+      "covers": "VRMXW §5.4, §8",
+      "size": 3576,
+      "sha256": "687c7a14764b123371da94d14cee529514d04cd38297571d87081956bfd6ffa1"
+    },
+    "items/states-pinned.vrmxw": {
+      "what": "a sword with two states: held in the right hand, stowed on the upper chest with a matrix; state tags",
+      "covers": "VRMXW §8",
+      "size": 3006,
+      "sha256": "1c832f710321c4778962bfb46554f7d498424861a247c14c38b380f2b868e4c3"
+    },
+    "items/states-shown.vrmxw": {
+      "what": "a worn top whose ribbon is a part of its own; states name the parts they show",
+      "covers": "VRMXW §8, W24",
+      "size": 6342,
+      "sha256": "c922218e6121f8111444844025b546de85467076d7f7a6adbcb2646054c4947f"
+    },
+    "items/animated.vrmxw": {
+      "what": "a staff that brings a clip and a set requiring its own tag, and carries a vendor extension with a file",
+      "covers": "VRMXW §9, §10",
+      "size": 4208,
+      "sha256": "b0a6687306a518d8aefc8a6959c8761006a2432e61776efad14d2182352a8f78"
+    },
+    "items/hair.vrmxw": {
+      "what": "a hair piece made from drawn strands (type hair, fit head)",
+      "covers": "VRMXW §6, §7; EDITS §6",
+      "size": 39517,
+      "sha256": "7e0d4c3d25ca693f00b15908d06bd6e123d5a98280ab477470dfc7e5b5e343d9"
+    },
+    "items/shoes-lift.vrmxw": {
+      "what": "boots made from Spec's feet with a 2 cm sole: fit.lift 0.02",
+      "covers": "VRMXW §7.1",
+      "size": 37764,
+      "sha256": "bc233fadabf4dadc748e40b80d33cfdabd34e3c15e58f164cf971523d1600a02"
+    },
+    "items/restricted.vrmxw": {
+      "what": "the hat under another maker's terms: no changes, no passing on, non-commercial, credit required",
+      "covers": "VRMXW §11; VRMXA §5.3; PRD HON",
+      "size": 3591,
+      "sha256": "fca5ce95b4080c622788791c360f415b11a2ea88bee2a09b47309b0fbf4cf2e4"
+    },
+    "items/specfit-top.vrmxw": {
+      "what": "a top made from Spec's own skin, 4 mm out, the bust bones folded in: for Spec-fit",
+      "covers": "FITTING §5, §8; VRMXW §5.3 rule 3",
+      "size": 51479,
+      "sha256": "3e95a4a431f784afaaec409c55f175f08170ffccf09862bbf6197c9581ea3d76"
+    },
+    "items/specfit-trousers.vrmxw": {
+      "what": "trousers made from Spec's own skin, 5 mm out: for Spec-fit",
+      "covers": "FITTING §5, §8",
+      "size": 49107,
+      "sha256": "e5b320343071715e1cc7255306c80225de726bc435cb91c44b00a5c82ce00b77"
+    },
+    "invalid/control.vrmxa": {
+      "what": "the small bundle the bundle faults are made from, without a fault: a 2 KB stand-in VRM, a thumbnail",
+      "covers": "VRMXA §3, §4",
+      "size": 2029,
+      "sha256": "6dc54ec790e8ab0fe54a1417a4ef975bd4c61a694629951b89152e2b5ee73dfa"
+    },
+    "invalid/control-closet.vrmxa": {
+      "what": "the same with a closet of five items and the set the staff brought: the base of the closet and animation faults",
+      "covers": "VRMXA §7, §8",
+      "size": 31701,
+      "sha256": "d78298710d8cb2aeac4122682cf2e4f50fb3d660c9348eb2693c37df2e08f536"
+    }
+  },
+  "invalid": {
+    "invalid/manifest-not-first.vrmxa": {
+      "rule": "the manifest is the first entry",
+      "section": "VRMXA §3.2",
+      "codes": [
+        "container.manifest-first"
+      ],
+      "spec": [
+        "container.manifest-first"
+      ],
+      "library": [
+        "container.manifest-first"
+      ],
+      "size": 2021,
+      "sha256": "3f0013b05548ebed5dcbee355048241b4d37fbf439208ea7df2987070851d667"
+    },
+    "invalid/entry-name-escapes.vrmxa": {
+      "rule": "an entry name never has a \"..\" segment, so nothing is written outside the folder",
+      "section": "VRMXA §3.5 Entry names",
+      "codes": [
+        "zip.entry-name",
+        "schema.manifest"
+      ],
+      "spec": [
+        "zip.entry-name",
+        "schema.manifest"
+      ],
+      "library": [
+        "schema.manifest",
+        "zip.entry-name"
+      ],
+      "size": 2206,
+      "sha256": "54de474dd182729112cfab4f390f209b279f2718bb86bb4501dbf9332ea2c13f"
+    },
+    "invalid/hash-mismatch.vrmxa": {
+      "rule": "each entry's SHA-256 matches the manifest",
+      "section": "VRMXA §3.2, §4 files",
+      "codes": [
+        "container.hash"
+      ],
+      "spec": [
+        "container.hash"
+      ],
+      "library": [
+        "container.hash"
+      ],
+      "size": 1984,
+      "sha256": "8582b7765c7c0c497e1b1f28da77e061d4589243fff9ec724240b3ffe4fb47d9"
+    },
+    "invalid/entry-not-listed.vrmxa": {
+      "rule": "every entry is in the manifest's files",
+      "section": "VRMXA §3.5 Inventory",
+      "codes": [
+        "container.inventory"
+      ],
+      "spec": [
+        "container.inventory"
+      ],
+      "library": [
+        "container.inventory"
+      ],
+      "size": 2143,
+      "sha256": "493ebe79e668498d6d2d1598db25679bb295ae1e32f5153af7714694e33d7169"
+    },
+    "invalid/listed-not-present.vrmxa": {
+      "rule": "every listed file is an entry",
+      "section": "VRMXA §3.5 Inventory",
+      "codes": [
+        "container.inventory",
+        "bundle.thumbnail"
+      ],
+      "spec": [
+        "container.inventory"
+      ],
+      "library": [
+        "bundle.thumbnail",
+        "container.inventory"
+      ],
+      "size": 1684,
+      "sha256": "ea5cfc637e85bee2f9c839c330e5e4ac857ecac7492d0ae910692c4d04e79fc4"
+    },
+    "invalid/zip-bomb.vrmxa": {
+      "rule": "an entry over 1 MB never unpacks to more than 500 times its packed size",
+      "section": "VRMXA §3.5 Sizes, D31",
+      "codes": [
+        "zip.ratio"
+      ],
+      "spec": [
+        "zip.ratio"
+      ],
+      "library": [
+        "zip.ratio"
+      ],
+      "size": 6281,
+      "sha256": "c9fc143b3f436ba3e270b5041197a9c16dd705d8395ea9ec42bcfd8fd1a35e01"
+    },
+    "invalid/id-not-uuid.vrmxa": {
+      "rule": "id, the character's identity, is a UUID",
+      "section": "VRMXA §4.1",
+      "codes": [
+        "bundle.id"
+      ],
+      "spec": [
+        "schema.manifest"
+      ],
+      "library": [
+        "bundle.id"
+      ],
+      "size": 2008,
+      "sha256": "90e4860b888ee0e0271717caf69b1d643d03dd88ece590f71e8650679d3fea89"
+    },
+    "invalid/no-avatar.vrmxa": {
+      "rule": "every bundle carries the last configured VRM, named in avatar",
+      "section": "VRMXA §5.2, D2",
+      "codes": [
+        "bundle.avatar"
+      ],
+      "spec": [
+        "schema.manifest"
+      ],
+      "library": [
+        "bundle.avatar"
+      ],
+      "size": 1930,
+      "sha256": "f0cde8bea43136451673da1572732de84297def448d074a0f28ff4d0d756a53c"
+    },
+    "invalid/version-newer.vrmxa": {
+      "rule": "a bundle version newer than the reader knows is refused",
+      "section": "VRMXA §2 rule 4, §1",
+      "codes": [
+        "bundle.version-newer"
+      ],
+      "spec": [
+        "schema.manifest"
+      ],
+      "library": [
+        "bundle.version-newer"
+      ],
+      "size": 2031,
+      "sha256": "89eaa4348e02e5f9793fd60aa4c94e223c0fe5b493bfbee5db534e0d37229f35"
+    },
+    "invalid/persona-without-database.vrmxa": {
+      "rule": "a persona section requires character.sqlite, named in database",
+      "section": "VRMXA §3.3",
+      "codes": [
+        "bundle.database"
+      ],
+      "spec": [
+        "schema.manifest"
+      ],
+      "library": [
+        "bundle.database",
+        "schema.manifest"
+      ],
+      "size": 2043,
+      "sha256": "0149ffc62063120c003f0acee53128616ce9383e1346046594962463b15e9c9c"
+    },
+    "invalid/unknown-base.vrmxa": {
+      "rule": "the base is a published Spec",
+      "section": "VRMXA §5.1",
+      "codes": [
+        "base.unknown"
+      ],
+      "spec": [
+        "base.unknown"
+      ],
+      "library": [
+        "base.unknown"
+      ],
+      "size": 1992,
+      "sha256": "22047ca697e815831cc9078a931aae3c20693cae4db814b4ef3a70c674ed921c"
+    },
+    "invalid/closet-two-tops-worn.vrmxa": {
+      "rule": "one item per slot except accessory",
+      "section": "CLOSET.md C4; VRMXA §7.2",
+      "codes": [
+        "closet.c4"
+      ],
+      "spec": [
+        "closet.c4"
+      ],
+      "library": [
+        "closet.c4"
+      ],
+      "size": 31714,
+      "sha256": "4b00c92d794cd866f0db3889e24dd509e8c8049a33be38a9f1b8d79f72410807"
+    },
+    "invalid/closet-unknown-state.vrmxa": {
+      "rule": "every state recorded is one the item has",
+      "section": "CLOSET.md C5",
+      "codes": [
+        "closet.c5"
+      ],
+      "spec": [
+        "closet.c5"
+      ],
+      "library": [
+        "closet.c5"
+      ],
+      "size": 31724,
+      "sha256": "fb80e56a78b35279bc70f4f1fc11ff2fd47eedc55c6403e89a194be2c9f30eeb"
+    },
+    "invalid/closet-worn-not-in-closet.vrmxa": {
+      "rule": "what is worn lists only items in the closet",
+      "section": "CLOSET.md C4",
+      "codes": [
+        "closet.c4"
+      ],
+      "spec": [
+        "closet.c4"
+      ],
+      "library": [
+        "closet.c4"
+      ],
+      "size": 31735,
+      "sha256": "0ecffabff3b16f23f4f440c2019555e9488ed4a86d040b9e163ed958c3636b2b"
+    },
+    "invalid/closet-outfit-id-not-uuid.vrmxa": {
+      "rule": "an outfit's id is a UUID",
+      "section": "VRMXA §7.4, D36",
+      "codes": [
+        "closet.outfit"
+      ],
+      "spec": [
+        "schema.closet"
+      ],
+      "library": [
+        "closet.outfit",
+        "schema.closet"
+      ],
+      "size": 31737,
+      "sha256": "fc9b42dd5122b93493a2198ec51701df15ad1fe06797a552aee34542bd2d89b5"
+    },
+    "invalid/closet-outfit-missing.vrmxa": {
+      "rule": "an outfit named in worn exists",
+      "section": "CLOSET.md C5",
+      "codes": [
+        "closet.c5"
+      ],
+      "spec": [
+        "closet.c5"
+      ],
+      "library": [
+        "closet.c5"
+      ],
+      "size": 31726,
+      "sha256": "cf32157c766bc4b58fc8db4134320e5a8857e6075845f119cbbe586eb5a74b62"
+    },
+    "invalid/closet-file-not-listed.vrmxa": {
+      "rule": "closet.json lists exactly the item files present",
+      "section": "CLOSET.md C3",
+      "codes": [
+        "closet.c3"
+      ],
+      "spec": [
+        "closet.c3"
+      ],
+      "library": [
+        "closet.c3"
+      ],
+      "size": 31581,
+      "sha256": "e87a36c961336c82e267f513e7c9fea23ecd25b5ff02acb6ed2317948a1f6e65"
+    },
+    "invalid/closet-item-other-base.vrmxa": {
+      "rule": "every item names the bundle's base",
+      "section": "CLOSET.md C2",
+      "codes": [
+        "closet.c2"
+      ],
+      "spec": [
+        "closet.c2"
+      ],
+      "library": [
+        "closet.c2"
+      ],
+      "size": 31753,
+      "sha256": "b1965f1de854dec7b6186bf77a93dade150837d4d1576aa9b8435c8edccc7c64"
+    },
+    "invalid/animations-set-from-missing-item.vrmxa": {
+      "rule": "a set marked as brought by an item belongs to an item in the closet",
+      "section": "CLOSET.md C7",
+      "codes": [
+        "closet.c7"
+      ],
+      "spec": [
+        "closet.c7"
+      ],
+      "library": [
+        "closet.c7"
+      ],
+      "size": 31725,
+      "sha256": "377fe43fd1757b5d29c575561adbbfcd5f82a8823bd04361e7d8ecfb56a12721"
+    },
+    "invalid/animations-default-without-idle.vrmxa": {
+      "rule": "the default set fills idle",
+      "section": "VRMXA §8.2",
+      "codes": [
+        "animations.default-idle"
+      ],
+      "spec": [
+        "schema.animations"
+      ],
+      "library": [
+        "animations.default-idle",
+        "schema.animations"
+      ],
+      "size": 31708,
+      "sha256": "4201c1b16a593814d72494999b566ab50839222e7f8fb79d945b8c3bd938f0db"
+    },
+    "invalid/animations-bad-tag.vrmxa": {
+      "rule": "a tag is namespace:value, each part [a-z0-9][a-z0-9._-]*",
+      "section": "VRMXA §8.3",
+      "codes": [
+        "animations.set"
+      ],
+      "spec": [
+        "schema.animations"
+      ],
+      "library": [
+        "animations.set",
+        "schema.animations"
+      ],
+      "size": 31701,
+      "sha256": "7d158a23b5ceff195a0abc9bf5241bd3862eed827025427df0a5c7c2a7764c76"
+    },
+    "invalid/animations-slot-clip-missing.vrmxa": {
+      "rule": "a slot plays clips that are in clips",
+      "section": "VRMXA §8.4",
+      "codes": [
+        "animations.slot-clip"
+      ],
+      "spec": [
+        "animations.slot-clip"
+      ],
+      "library": [
+        "animations.slot-clip"
+      ],
+      "size": 31701,
+      "sha256": "ad832f9013a7541b507a64a2905826a815c26b220fd1ecb3d809a4015d28ffce"
+    },
+    "invalid/voice-real-person-without-consent.vrmxa": {
+      "rule": "a real person's voice says how they agreed (consent)",
+      "section": "VRMXA §9.3, D19",
+      "codes": [
+        "voice.consent"
+      ],
+      "spec": [
+        "schema.voices"
+      ],
+      "library": [
+        "schema.voices",
+        "voice.consent"
+      ],
+      "size": 24998,
+      "sha256": "3bdeca8d9524a7f499cff3695617aea2e4b3b5b2585f12a8da1b4019b7d69cf4"
+    },
+    "invalid/voice-clip-without-transcript.vrmxa": {
+      "rule": "every clip has its exact transcript",
+      "section": "VRMXA §9.1, D8",
+      "codes": [
+        "voice.transcript"
+      ],
+      "spec": [
+        "schema.voices"
+      ],
+      "library": [
+        "schema.voices",
+        "voice.transcript"
+      ],
+      "size": 24989,
+      "sha256": "b73f9a54adc0781dfa21b729bd9be699f58f71bacfc0c1359223bdaa983c9a24"
+    },
+    "invalid/voice-clip-without-sha256.vrmxa": {
+      "rule": "a clip's record has its file, its sha256 and its transcript",
+      "section": "VRMXA §9.2, D36",
+      "codes": [
+        "voice.clip"
+      ],
+      "spec": [
+        "schema.voices"
+      ],
+      "library": [
+        "schema.voices",
+        "voice.clip"
+      ],
+      "size": 24941,
+      "sha256": "83904d2bdfd8b651ae1f3cb434384875e6ba9cb97dbdf09d963464d7ec4afdf3"
+    },
+    "invalid/voice-without-licence.vrmxa": {
+      "rule": "a voice says who made it and what they allow (meta)",
+      "section": "VRMXA §9.3, D19",
+      "codes": [
+        "licence.missing"
+      ],
+      "spec": [
+        "schema.voices"
+      ],
+      "library": [
+        "licence.missing"
+      ],
+      "size": 24814,
+      "sha256": "09ec654da78ed7c27ec030133f0d5ab5197b3bf5275d924a18e608eefbde558f"
+    },
+    "invalid/voice-timings-missing.vrmxa": {
+      "rule": "a clip's timings file is in the bundle",
+      "section": "VRMXA §9.2, D40",
+      "codes": [
+        "voice.timings-missing"
+      ],
+      "spec": [
+        "voice.timings-missing"
+      ],
+      "library": [
+        "voice.timings-missing"
+      ],
+      "size": 24516,
+      "sha256": "31acabf349d2455171cd7b177210f62a29950b4b861b87eab282389be7a2e819"
+    },
+    "invalid/voice-timings-not-word-timings.vrmxa": {
+      "rule": "a clip's timings file is a vrmxa-word-timings document",
+      "section": "VRMXA §9.2, D40",
+      "codes": [
+        "schema.word-timings"
+      ],
+      "spec": [
+        "schema.word-timings"
+      ],
+      "library": [
+        "schema.word-timings"
+      ],
+      "size": 24871,
+      "sha256": "1dfb4f36f0f75253092ab040074fa3ef3f3b5ec10d5c2393a85889cbd9f660b1"
+    },
+    "invalid/voice-made-with-local-path.vrmxa": {
+      "rule": "madeWith never holds a local path",
+      "section": "VRMXA §9.2, D35",
+      "codes": [
+        "voice.made-with"
+      ],
+      "spec": [
+        "schema.voices"
+      ],
+      "library": [
+        "schema.voices",
+        "voice.made-with"
+      ],
+      "size": 25011,
+      "sha256": "156453e1de90a77f5a933379470a2bb21b12dc0e5c82ab05104ab79ed677139f"
+    },
+    "invalid/eyes-first-state-not-default.vrmxa": {
+      "rule": "the first eye state is default",
+      "section": "VRMXA §6.1",
+      "codes": [
+        "eyes.default"
+      ],
+      "spec": [
+        "schema.eyes"
+      ],
+      "library": [
+        "eyes.default",
+        "schema.eyes"
+      ],
+      "size": 29800,
+      "sha256": "d615b31c5c8f4ec05242a022dd2eaabb38be66bc7cd5cae045ea9e0ab8c50402"
+    },
+    "invalid/eyes-morphs-as-list.vrmxa": {
+      "rule": "an eye state's morphs are face shape → weight, 0 to 1",
+      "section": "VRMXA §6.1, D36",
+      "codes": [
+        "eyes.state"
+      ],
+      "spec": [
+        "schema.eyes"
+      ],
+      "library": [
+        "eyes.state",
+        "schema.eyes"
+      ],
+      "size": 25279,
+      "sha256": "5410875e210da5da2741c160a67c6ad6d23f47c1a78044ba4f6d8d0967fe6918"
+    },
+    "invalid/mouth-offsets-count.vrmxa": {
+      "rule": "offsets are count records of 16 bytes",
+      "section": "VRMXA §6.2",
+      "codes": [
+        "mouth.offsets"
+      ],
+      "spec": [
+        "mouth.offsets"
+      ],
+      "library": [
+        "mouth.offsets"
+      ],
+      "size": 4031,
+      "sha256": "e6b6d44dd339e2fc29cfbd91456def297d2b93c21aaff082c4583f2a492a95f5"
+    },
+    "invalid/skin-layer-unknown-target.vrmxa": {
+      "rule": "a skin layer's targets are skinFace and skinBody",
+      "section": "VRMXA §6.3, D37",
+      "codes": [
+        "layers.target"
+      ],
+      "spec": [
+        "schema.skin"
+      ],
+      "library": [
+        "layers.target",
+        "schema.skin"
+      ],
+      "size": 7070,
+      "sha256": "cecf8470f3f9d3c08780cc94303a74c9e4890c981e121bfaf7aa209c93adb92f"
+    },
+    "invalid/skin-picture-missing.vrmxa": {
+      "rule": "every picture a layer names is in the bundle",
+      "section": "VRMXA §6.0, D37",
+      "codes": [
+        "layers.file"
+      ],
+      "spec": [
+        "layers.file"
+      ],
+      "library": [
+        "layers.file"
+      ],
+      "size": 2599,
+      "sha256": "9c4b1e8b5c61d64d0f23b37d27b8f342da031563debab32a892bcd4b407f730d"
+    },
+    "invalid/database-extra-table.vrmxa": {
+      "rule": "the database holds only the tables and columns of its schema (a memory table least of all)",
+      "section": "VRMXA §3.5 The database, §12, §11",
+      "codes": [
+        "db.extra-object"
+      ],
+      "spec": [],
+      "needs": "SQLite",
+      "library": [
+        "db.extra-object"
+      ],
+      "size": 3508,
+      "sha256": "a304152d43858497026cceea215f512b833582677aa304b9a570d87f053f2385"
+    },
+    "invalid/item-manifest-not-first.vrmxw": {
+      "rule": "vrmxw.json is the first entry",
+      "section": "VRMXW §3, §13 Container",
+      "codes": [
+        "container.manifest-first"
+      ],
+      "spec": [
+        "container.manifest-first"
+      ],
+      "library": [
+        "container.manifest-first"
+      ],
+      "size": 3576,
+      "sha256": "28fbc19fb04721dc523882cf4d5a1cde943ff2ef1fbc49dce75d92646baa0044"
+    },
+    "invalid/item-without-licence.vrmxw": {
+      "rule": "meta is present with authors and licenseUrl",
+      "section": "VRMXW §11, §13 Licence",
+      "codes": [
+        "licence.missing"
+      ],
+      "spec": [
+        "schema.item"
+      ],
+      "library": [
+        "licence.missing"
+      ],
+      "size": 3409,
+      "sha256": "1d0c9a59172506e0f93b5cd80e275b8593cbb565623f506ca2c922631c42060f"
+    },
+    "invalid/item-bad-permission.vrmxw": {
+      "rule": "every permission meta gives is one of VRM's values",
+      "section": "VRMXW §11, §13 Licence",
+      "codes": [
+        "licence.value"
+      ],
+      "spec": [
+        "schema.item"
+      ],
+      "library": [
+        "licence.value",
+        "schema.item"
+      ],
+      "size": 3574,
+      "sha256": "f92f0a7b7d31aa1988e261bfc18dc33c89ec2952908e62398b8f37d742aea50b"
+    },
+    "invalid/item-unknown-type.vrmxw": {
+      "rule": "type is one of VRMXW §6's, or an x-<vendor>.<name>",
+      "section": "VRMXW §6, §13 Type",
+      "codes": [
+        "item.type"
+      ],
+      "spec": [
+        "schema.item"
+      ],
+      "library": [
+        "item.type"
+      ],
+      "size": 3577,
+      "sha256": "1d0e3cd76c9a1af2b50a4c63c61df99ffeaa876066a37f76864da65b4f0c4b0a"
+    },
+    "invalid/item-bad-tag.vrmxw": {
+      "rule": "a tag is namespace:value, each part [a-z0-9][a-z0-9._-]*",
+      "section": "VRMXW §13 Tags",
+      "codes": [
+        "item.tag"
+      ],
+      "spec": [
+        "schema.item"
+      ],
+      "library": [
+        "item.tag",
+        "schema.item"
+      ],
+      "size": 3576,
+      "sha256": "50a40cf17fd4352d99ebc76dba6f01ff18b60cb746b42c5f26df4aeac32de6d8"
+    },
+    "invalid/item-rig-not-humanoid.vrmxw": {
+      "rule": "every name in rig.humanBones is a VRM 1.0 humanoid bone",
+      "section": "VRMXW §13 Rig",
+      "codes": [
+        "item.rig"
+      ],
+      "spec": [
+        "schema.item"
+      ],
+      "library": [
+        "item.rig",
+        "schema.item"
+      ],
+      "size": 3583,
+      "sha256": "772470f3cafbccc856b78447d6b148ef0ad0098a9571527cb18618bbb73d6ffd"
+    },
+    "invalid/item-rig-node-missing.vrmxw": {
+      "rule": "every index in rig.humanBones is a node in the model",
+      "section": "VRMXW §13 Rig",
+      "codes": [
+        "item.rig"
+      ],
+      "spec": [
+        "item.rig"
+      ],
+      "library": [
+        "item.rig"
+      ],
+      "size": 3579,
+      "sha256": "64635c42b404eaaa74e3760b7f315242d84087f879b54e4f3ab514051b5d43d0"
+    },
+    "invalid/item-pin-without-attach.vrmxw": {
+      "rule": "a pinned item names the humanoid bone it follows",
+      "section": "VRMXW §8, §13 Pin",
+      "codes": [
+        "item.attach"
+      ],
+      "spec": [
+        "schema.item"
+      ],
+      "library": [
+        "item.attach"
+      ],
+      "size": 3568,
+      "sha256": "501ce95c73b92c8e3169f130e401bd173f7e2cd37296cc8bd76ec1e38e1957b9"
+    },
+    "invalid/item-state-name-twice.vrmxw": {
+      "rule": "state names are unique",
+      "section": "VRMXW §8, §13 States",
+      "codes": [
+        "item.state"
+      ],
+      "spec": [
+        "item.state"
+      ],
+      "library": [
+        "item.state"
+      ],
+      "size": 3005,
+      "sha256": "1e9143e9e8dc304fea17781d6245585f1d185672df7946f0ca66429d87559034"
+    },
+    "invalid/item-state-bone-not-rigged.vrmxw": {
+      "rule": "each state's bone is in rig.humanBones",
+      "section": "VRMXW §8, §13 States",
+      "codes": [
+        "item.state"
+      ],
+      "spec": [
+        "item.state"
+      ],
+      "library": [
+        "item.state"
+      ],
+      "size": 3011,
+      "sha256": "0acd816e8045fff0a65ecb987f7d9b484099c836740bd052710e9f637c385fe0"
+    },
+    "invalid/item-state-shows-unknown-mesh.vrmxw": {
+      "rule": "each show name is a mesh node's",
+      "section": "VRMXW §8, W24, §13 States",
+      "codes": [
+        "item.state"
+      ],
+      "spec": [
+        "item.state"
+      ],
+      "library": [
+        "item.state"
+      ],
+      "size": 6347,
+      "sha256": "f7eb13c56aa12466480d9f701cd3a444416a4c54ce21a861ba66226550e48ef1"
+    },
+    "invalid/item-set-without-own-tag.vrmxw": {
+      "rule": "every set an item brings requires at least one of the item's own tags",
+      "section": "VRMXW §9, §13 Animations",
+      "codes": [
+        "animations.item-requires"
+      ],
+      "spec": [
+        "animations.item-requires"
+      ],
+      "library": [
+        "animations.item-requires"
+      ],
+      "size": 4209,
+      "sha256": "b71c872fd65c4401d3754e44958f950803af6cd8e9e5cde32d13ff4a7f7ad09b"
+    },
+    "invalid/item-hide-skin-not-boolean.vrmxw": {
+      "rule": "fit.hideSkin is true or false",
+      "section": "VRMXW §7, W29",
+      "codes": [
+        "item.fit"
+      ],
+      "spec": [
+        "schema.item"
+      ],
+      "library": [
+        "item.fit"
+      ],
+      "size": 3586,
+      "sha256": "84eb51462937a3c0eafb677478b95c8c91a603d2d2a0a0b503c92a5e13a7ca5a"
+    },
+    "invalid/item-lift-not-shoes.vrmxw": {
+      "rule": "only shoes record a lift",
+      "section": "VRMXW §7.1",
+      "codes": [
+        "item.lift"
+      ],
+      "spec": [
+        "schema.item"
+      ],
+      "library": [
+        "item.lift",
+        "schema.item"
+      ],
+      "size": 3583,
+      "sha256": "d09af0ace4c20a1495ee4bad6e8cd4f557e378ea52ea4ce08dc89a792762c9e8"
+    },
+    "invalid/item-version-newer.vrmxw": {
+      "rule": "an item format newer than the reader knows is refused",
+      "section": "VRMXW §13 Manifest",
+      "codes": [
+        "item.version-newer"
+      ],
+      "spec": [
+        "schema.item"
+      ],
+      "library": [
+        "item.version-newer"
+      ],
+      "size": 3579,
+      "sha256": "fdc878a7658ce6d95cd8499942de763ecc63c2f2b5a32ef5f4f05d5b068f0cd5"
+    },
+    "invalid/item-unknown-base.vrmxw": {
+      "rule": "base.sha256 is a published base",
+      "section": "VRMXW §13 Base",
+      "codes": [
+        "base.unknown"
+      ],
+      "spec": [
+        "base.unknown"
+      ],
+      "library": [
+        "base.unknown"
+      ],
+      "size": 3536,
+      "sha256": "e0fbe9c661d37fc81aff8c955d2e1e62b49490d6854390890b8b82c287862335"
+    },
+    "invalid/item-model-is-a-vrm.vrmxw": {
+      "rule": "the model is a glTF 2.0 GLB with no VRMC_vrm",
+      "section": "VRMXW §5, §13 Model",
+      "codes": [
+        "item.model-vrm"
+      ],
+      "spec": [
+        "item.model-vrm"
+      ],
+      "library": [
+        "item.model-vrm"
+      ],
+      "size": 3643,
+      "sha256": "43cc126485a583949816b052a36042dd3ea4eddbab5be6df8e98713f1444a47d"
+    },
+    "invalid/item-worn-mesh-unskinned.vrmxw": {
+      "rule": "every mesh of a worn item has a skin",
+      "section": "VRMXW §5.3 rule 1, §13 Worn",
+      "codes": [
+        "item.worn-skin"
+      ],
+      "spec": [
+        "item.worn-skin"
+      ],
+      "library": [
+        "item.worn-skin"
+      ],
+      "size": 6257,
+      "sha256": "c35036282bf7ce7f883d4bcc18b8c089a75f9e37a1ae1f1bd53d494ed18c0501"
+    },
+    "invalid/item-pin-skinned-to-body.vrmxw": {
+      "rule": "no mesh of a pinned item is skinned to a humanoid bone",
+      "section": "VRMXW §5.4, §13 Pin",
+      "codes": [
+        "item.pin-skin"
+      ],
+      "spec": [
+        "item.pin-skin"
+      ],
+      "library": [
+        "item.pin-skin"
+      ],
+      "size": 3727,
+      "sha256": "4fef7252ea3f10d6ebf6fc43c38dad55abee77d723ac38473df07d09040b535d"
+    },
+    "invalid/item-not-on-spec.vrmxw": {
+      "rule": "every humanoid joint's inverse bind matrix is Spec's to within 1e-5",
+      "section": "VRMXW §5.3 rule 4, §13 No change on Spec",
+      "codes": [
+        "item.bind"
+      ],
+      "spec": [
+        "item.bind"
+      ],
+      "library": [
+        "item.bind"
+      ],
+      "size": 6254,
+      "sha256": "5039286de194dffc279199f0d7955b8d211ad0a825deefe05602465202124da5"
+    },
+    "invalid/item-spring-joint-twice.vrmxw": {
+      "rule": "a node is a joint of one spring only",
+      "section": "VRMXW §5.5, §13 Springs",
+      "codes": [
+        "item.spring"
+      ],
+      "spec": [
+        "item.spring"
+      ],
+      "library": [
+        "item.spring"
+      ],
+      "size": 6272,
+      "sha256": "b2498b11cfdaa511d8850d5cf39ee60bb5f55a79450585e09f0f17bc3b42d92e"
+    }
+  }
+}

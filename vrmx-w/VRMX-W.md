@@ -1,0 +1,754 @@
+# VRMX-W — working base
+
+**Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
+
+**Status:** draft 0.18 (2026-12-02). Proposed as **item format version 1**. 0.18 rewrites the draft on the item
+core: a VRMX-W is a VRMX-I with an equip section (W30, W31, decided by the operator). What the core says is cited, not
+repeated, and a VRMX-W may now carry a world form so it can lie in a scene and be taken (§5.6, §12.2; W32). A
+`.vrmxw` written to 0.17 is still a valid version 1 item. Details are expected to change as VRMX Studio and VRMXA
+Avatar Studio are developed.
+**Builds on:** [`shared/ITEM.md`](../shared/ITEM.md) (the item core), [`vrmx-i/VRMX-I.md`](../vrmx-i/VRMX-I.md)
+(the world sections a world form carries), `vrmx-w/OUTLINE.md` (the outline), `shared/FITTING.md` (Spec-fit), the
+two tools that already write item files (VRM Developer's `extractItems.js` and item-studio's `edits.js`), and
+`vrmx-a/VRMX-A.md` §7, which this fills in. The `reference/` folder is working material and is not part of this
+repository.
+
+A `.vrmxw` file is one wearable: a top, a pair of shoes, a hairstyle, a sword. An app has fitted it
+to the base model **Spec**, and the file records that relationship so the item can be adjusted to
+any character varied from Spec.
+
+A `.vrmxw` is **not a VRM** and is not attached to one directly. A VRMX-A-compliant app adds it to a
+character's `.vrmxa`, fits it to the character's body and writes it into the character's
+`avatar.vrm`.
+
+**A VRMX-W is a VRMX-I with an equip section** (W30). Every item is written to the [item
+core](../shared/ITEM.md); a `.vrmxw` adds how a character equips it: its base, slot, kind, rig, fit,
+attachment, the equip keys of its states and the motions it brings. It may also carry a world form, a
+second model with VRMX-I's world sections, so the same sword lies on a counter, is taken, and goes into
+the closet as it is (§5.6).
+
+**Every item in a character's closet is a `.vrmxw`**, never a bare model (W10, decided 2026-11-14).
+A `.vrmxw` is always based on Spec, and everything about that relationship is inside it. The
+optional fine-tuning of an item on one particular body is not: it belongs to that character and is
+stored in the character's `.vrmxa` (§7.2).
+
+**Decided 2026-11-13** (§15): a ZIP container (W1), one metadata document (W2), item states for
+pinned and skinned items (W3, W9), items may carry animations that transfer to the character, fit
+coordinates computed not stored (W4), no covered-region map in version 1 (W5), no pruning
+requirement (W6), shoe lift (W7), and no game profile in the format: apps keep their own data,
+linked by id (W8). Closet items are always `.vrmxw`; what an item holds is its relationship to Spec,
+and its fine-tuning on a body is the character's (W10). Every item carries a VRM-style licence
+block and may say where it was obtained (W11). An item is one variant; another colour is another
+item (W12). An item names the humanoid type of its base, `species` (W13). On 2026-12-02 the
+operator decided that a VRMX-W is a VRMX-I with an equip section, on one item core (W30, W31). How
+this draft carries that out was accepted the same day (W32–W34). Open: a scene-only flag (§15).
+
+---
+
+## 1. Principles
+
+1. **The app fits; the item remembers.** VRMXA Avatar Studio fits an item to `spec.vrm`. The item records
+   which Spec, how it is attached and which fit rule applies. That is enough to adjust it to any
+   body made from Spec.
+2. **An item carries only what it transfers, and its world form.** Everything in a `.vrmxw` has a
+   defined place it goes to in a `.vrmxa` (§12), except its world form, which stays in the item
+   file and is ignored while it is worn (§5.6). An item is always based on Spec, and what it holds is
+   internal to that relationship. Nothing about a particular character is stored in the item.
+3. **An item knows how it is equipped**: its slot, the bone it follows, and the states it can be in.
+4. **The format gives the basics; apps bring them to life.** An item is a shape, how it is worn and
+   the motions that go with it. What it means in one app or game (damage, weight, rarity, price) is
+   that app's own data, linked by the item's `id` (§10). An item found in a game can add itself to
+   the character that picks it up (`CLOSET.md` §5.1; §12.2).
+5. **Built on the item core.** The container, identity, manifest basics, model basics, node names,
+   tags, states, licence and origin are the [item core](../shared/ITEM.md)'s, shared with VRMX-I.
+   This draft adds what is about equipping and fitting.
+
+## 2. What exists today
+
+Two tools write item files, and they don't agree. I extracted Elena's items with VRM Developer's
+code and read item-studio's export code to compare:
+
+| | VRM Developer (`extractItems.js`) | item-studio (`reference/web/src/edits.js`) |
+|---|---|---|
+| File | a bare GLB named `.vrmxw` | a bare GLB |
+| How it writes | edits the glTF JSON and binary directly | three.js `GLTFExporter` |
+| Toon materials (MToon) | **kept** as they were | **lost**: written as plain unlit materials |
+| Spring bones (skirts, hair) | **kept** (`VRMC_springBone`) | not found in the written file or in `vrmMerge.js` |
+| Metadata | `asset.extras.rig` and `asset.extras.provenance` | `asset.extras.itemStudio` (`source`, `licence`) |
+| Slot, type, fit rule | not in the file | not in the file |
+
+## 3. Container
+
+A `.vrmxw` is the item core's container ([item core §2](../shared/ITEM.md#2-container)): a ZIP under
+VRMX-A §3.2, the manifest first, a SHA-256 for every entry, identity by `id`, one variant per item
+(W12), changing an item changes that item, repeatable bytes, untrusted input. It adds clips and a world
+form:
+
+```
+ShortSword.vrmxw
+├── vrmxw.json                      manifest (first entry)
+├── model.glb                       the item, fitted to Spec (§5); never changed by wearing
+├── thumbnail.png                   optional, for closet lists
+├── animations/
+│   └── <sha12>.vrma                optional: clips the item brings (§9)
+├── world.glb                       optional: the item lying in the world, with its colliders (§5.6)
+└── extensions/
+    └── <name>/…                    optional: files an extension needs (§10)
+```
+
+- **Never changed by being worn.** The file's own SHA-256 changes only when the item itself is
+  edited and saved again: a closet holds the item file exactly as it arrived, world form included
+  (item core §2).
+- **A red bag and a black bag** are two items (W12). Recolouring the red bag black is an edit: the
+  same `id`, the next `revision`, a new model hash. To keep both, duplicate the item first.
+- **Repeatable.** Writers put entries in the order above, with zeroed timestamps and no folder
+  entries (item core §2). An item without a world form is ordered exactly as 0.17 ordered it.
+- **Telling old from new.** A version 1 item starts with the ZIP signature `PK`. The bare GLB
+  items written today start with `glTF`; readers still accept them (§14).
+
+**File identity** (W29). As for a `.vrmxa` (VRMX-A §3.6):
+
+| File | MIME type | Uniform Type Identifier | Conforms to | Extension |
+|---|---|---|---|---|
+| `.vrmxw` | `application/vnd.xocialize.vrmxw+zip` | `com.xocialize.vrmxw` | `public.zip-archive` | `vrmxw` |
+| `.vrm` (an item brought in from one) | `model/gltf-binary` | `org.vrm-consortium.vrm`, declared as an imported type | `org.khronos.glb`, `public.data` | `vrm` |
+
+The MIME type is in the `vnd.` tree with the `+zip` suffix (RFC 6838 §4.2.8), to be registered with IANA
+once the format leaves draft and used as if registered until then.
+
+## 4. Manifest (`vrmxw.json`)
+
+All item metadata is here and nowhere else. `model.glb` needs no metadata of its own. The keys every
+item has are the item core's ([item core §3](../shared/ITEM.md#3-manifest)); this section adds the
+equip section and the world form.
+
+A skinned item:
+
+```json
+{
+  "format": "vrmxw",
+  "version": 1,
+  "id": "5d0c9a1e-…",
+  "revision": 1,
+  "name": "Linen shirt",
+  "created": "2026-11-13T15:38:00.000Z",
+  "generator": "VRMXA Avatar Studio 0.1",
+  "slot": "tops",
+  "type": "top",
+  "kind": "worn",
+  "layer": 0,
+  "tags": [],
+  "base": { "name": "Spec", "species": "human", "sha256": "81dadc422ad70bd4cd72f724258afad70f35685ca5c3c7162c7d432bc424c253" },
+  "model": { "file": "model.glb" },
+  "rig": { "humanBones": { "hips": 1, "spine": 2, "chest": 3, "leftUpperArm": 21 } },
+  "fit": { "method": "spec-fit", "class": "top", "ease": "fitted", "hemAnchor": "body" },
+  "attach": null,
+  "states": [],
+  "animations": null,
+  "extensions": {},
+  "meta": { "version": "1.0", "authors": ["Xocialize"], "copyrightInformation": "© 2026 Xocialize LLC",
+            "licenseUrl": "https://vrm.dev/licenses/1.0/", "commercialUsage": "corporation",
+            "creditNotation": "required", "allowRedistribution": true,
+            "modification": "allowModificationRedistribution" },
+  "listing": { "url": "https://example.com/items/linen-shirt", "marketplace": "Example Market", "id": "LS-00417" },
+  "origin": { "made": "extracted", "source": "Elena.vrm" },
+  "thumbnail": null,
+  "files": [
+    { "path": "model.glb", "size": 7821756, "sha256": "…" }
+  ]
+}
+```
+
+A pinned item with two states and its own animations:
+
+```json
+{
+  "format": "vrmxw",
+  "version": 1,
+  "id": "c41f77b2-…",
+  "revision": 3,
+  "name": "Short sword",
+  "created": "2026-11-13T15:38:00.000Z",
+  "generator": "VRMXA Avatar Studio 0.1",
+  "slot": "accessory",
+  "type": "handR",
+  "kind": "pin",
+  "layer": 0,
+  "tags": ["weapon:sword"],
+  "base": { "name": "Spec", "species": "human", "sha256": "81dadc422ad70bd4cd72f724258afad70f35685ca5c3c7162c7d432bc424c253" },
+  "model": { "file": "model.glb" },
+  "rig": { "humanBones": { "rightHand": 42, "upperChest": 4 } },
+  "fit": { "method": "pin" },
+  "attach": { "bone": "rightHand" },
+  "states": [
+    { "name": "held", "bone": "rightHand", "tags": ["held:sword"] },
+    { "name": "stowed", "bone": "upperChest", "tags": ["stowed:sword"],
+      "matrix": [1, 0, 0, 0,  0, 1, 0, 0,  0, 0, 1, 0,  0, 0.12, -0.14, 1] }
+  ],
+  "animations": {
+    "clips": [
+      { "sha256": "c2d9…", "file": "animations/c2d93a6610fe.vrma", "name": "Idle, sword ready",
+        "duration": 4.0, "loops": true, "rootMotion": "inPlace", "speed": null,
+        "tracks": ["humanoid"], "source": "made in VRMXA Avatar Studio", "licence": null },
+      { "sha256": "a81b…", "file": "animations/a81b22c0f4e9.vrma", "name": "Slash",
+        "duration": 0.9, "loops": false, "rootMotion": "inPlace", "speed": null,
+        "tracks": ["humanoid"], "source": "made in VRMXA Avatar Studio", "licence": null }
+    ],
+    "sets": [
+      { "name": "Sword", "priority": 10, "requires": ["held:sword"],
+        "slots": { "idle": [ { "clip": "c2d9…" } ], "use": [ { "clip": "a81b…" } ] } }
+    ]
+  },
+  "extensions": {},
+  "meta": { "version": "2.1", "authors": ["Xocialize"], "licenseUrl": "https://vrm.dev/licenses/1.0/" },
+  "listing": null,
+  "origin": { "made": "generated", "source": "TRELLIS" },
+  "thumbnail": "thumbnail.png",
+  "files": [
+    { "path": "model.glb", "size": 412388, "sha256": "…" },
+    { "path": "thumbnail.png", "size": 18204, "sha256": "…" },
+    { "path": "animations/c2d93a6610fe.vrma", "size": 40112, "sha256": "c2d9…" },
+    { "path": "animations/a81b22c0f4e9.vrma", "size": 22930, "sha256": "a81b…" }
+  ]
+}
+```
+
+The core's keys (`format`, `version`, `id`, `revision`, `name`, `created`, `generator`, `tags`,
+`model`, `states`, `extensions`, `meta`, `listing`, `origin`, `madeWith`, `thumbnail`, `files`) are as
+the item core gives them; `format` is `"vrmxw"` and `version` the item format version, 1. `tags`
+here are mostly what the item means to animation sets (§9). `madeWith` is new to this draft with the
+core (W33). The **equip section**:
+
+| Field | Required | Meaning |
+|---|---|---|
+| `slot` | yes | where it is worn (§6) |
+| `type` | yes | what it is (§6); decides the defaults for everything below |
+| `kind` | yes | `worn` or `pin` (§5.2) |
+| `layer` | no (0) | inner items are fitted first; an outer item clears the inner one; equal layers are fitted in slot order (FITTING.md §5.5) |
+| `base` | yes | the base it is fitted to, by name and SHA-256, and that base's humanoid type, `species` (absent: `human`). An item is for characters of that species (VRMX-A §5.1) |
+| `rig.humanBones` | yes | humanoid bone name → node index in `model.glb` |
+| `fit` | yes | the item's fit rule: how it is to be adjusted to a body (§7); shoes add `lift` (§7.1); any item may add `hideSkin: false` (§7) |
+| `attach` | `pin` only | the bone it follows (§8) |
+| `states` | no | the core's state keys, plus `bone` and `matrix` (§8), and VRMX-I's world keys when the item has a world form (§5.6) |
+| `animations` | no | clips and sets the item brings to a character (§9) |
+| `origin` | no | the core's keys, plus how an item brought in was brought onto Spec (§11) |
+
+The **world form**, all optional (§5.6):
+
+| Field | Required | Meaning |
+|---|---|---|
+| `world` | no | `file`: the world model entry, `world.glb`; `type`: what the item is in a world, from VRMX-I §2 (absent: `pickup`) |
+| `joints`, `verbs`, `seat`, `spawn` | no, and only with `world` | VRMX-I's world sections (VRMX-I §6, §8), naming nodes of `world.glb` |
+
+A reader ignores keys it doesn't know and keeps them when it writes the item again.
+
+## 5. The model (`model.glb`)
+
+The item core's model rules apply ([item core §4](../shared/ITEM.md#4-the-model-modelglb), §5): a
+self-contained glTF 2.0 binary with no `VRMC_vrm`, so a VRM runtime treats it as a plain model and any
+glTF viewer can preview it; embedded PNG or JPEG textures; morph targets named in
+`mesh.extras.targetNames`. A `.vrmxw` adds:
+
+- Extensions it may use, the same ones a VRM 1.0 may use: the core's, and `VRMC_springBone`:
+
+  | Extension | For |
+  |---|---|
+  | `VRMC_materials_mtoon` | the toon look, kept exactly as authored |
+  | `KHR_materials_unlit` | MToon's fallback, as in a VRM |
+  | `VRMC_springBone` (and its `extended_collider` and `limit` extensions) | parts that swing |
+  | `KHR_texture_transform`, `KHR_materials_emissive_strength` | as in a VRM |
+
+- No physics extensions. Colliders and sensors are the world form's (§5.6).
+- Textures: Elena's top is 7.8 MB, of which 7.1 MB is 35 textures.
+
+### 5.1 Frame
+
+Spec's bind space: the VRM 1.0 T-pose, +Y up, facing +Z, metres, feet on Y = 0 (FITTING.md, A3 and
+A4). An item sits in the file exactly where it sits on Spec, at Spec's own height: a donor's shoe
+lift is taken out when the item is brought in (§7.1).
+
+### 5.2 Two kinds of item
+
+| `kind` | What | Follows the body by |
+|---|---|---|
+| `worn` | clothes and hair, skinned | its skin weights |
+| `pin` | rigid accessories: hats, glasses, held props | being a child of one humanoid bone |
+
+### 5.3 Rules for `worn` items
+
+1. Every mesh has a skin. Its joints are either **humanoid bones** or the item's **own bones**
+   (spring chains), which descend from a humanoid bone.
+2. `rig.humanBones` maps each humanoid bone name the item uses to its node index in `model.glb`.
+   Readers match bones through this map, never through node names.
+3. Weights on any other bone (a donor's helper bones) are moved to the nearest humanoid ancestor
+   by the writer. `extractItems.js` already does this. That includes VRoid's bust bones
+   (`J_Sec_*_Bust`): fitted by bones, a top then doesn't follow Bust Size, and a fuller bust shows
+   through it. Spec-fit reshapes the garment to the body at rest, and in the character's model a fitted
+   garment takes the body's weights under it, bust bones included (FITTING.md §5.6, §9).
+   A body bone stays a helper bone even when the donor makes it a spring joint, as VRoid does with
+   the bust: it is folded in like any other, never carried as the item's own chain, since a chain
+   of the garment's own would sway apart from the body under it (W21). A garment's own chains
+   (a skirt, ribbons, sleeves) are kept.
+4. For humanoid joints, the inverse bind matrices are **Spec's**. This is what "fitted to Spec"
+   means, and it makes wearing the item on Spec a no-op (§13, "No change on Spec").
+5. At most 4 influences per vertex (`JOINTS_0` / `WEIGHTS_0`).
+6. The model carries the skeleton nodes it needs. It may carry more (today's files carry the whole
+   tree: 347 nodes for Elena's top); writers should prune, readers ignore what the skins don't use.
+
+### 5.4 Rules for `pin` items
+
+1. The item's nodes are children of the node that `rig.humanBones[attach.bone]` names, with the
+   local transform that places them on Spec. This is what item-studio's `pinToBone` does.
+2. No skin to humanoid bones. The item follows the bone, including the bone's size when the Body or
+   Face page changes it.
+3. A dangling part (earring, tail, charm) is one spring chain under the pinned node. Its meshes may
+   be skinned to that chain's own bones only, since a chain moves only geometry skinned to it (W16).
+
+### 5.5 Parts that swing
+
+- Springs are `VRMC_springBone` 1.0 at the model's root. Joints are the item's own bones.
+- The item carries the colliders its springs need, on humanoid bones. At wear time each collider
+  moves to the character's matching bone and each chain's root is re-seated under its humanoid
+  ancestor (`wearAnchor.js`).
+- A node is a joint of one spring only, and a spring's joints descend from one another in order
+  (VRMC_springBone's own rules).
+- A writer may add spring chains to an item that has none (the four steps' Movement step, §14):
+  each is a chain of the item's own bones and descends from one humanoid bone (W25).
+
+### 5.6 The world form (`world.glb`)
+
+Decided 2026-12-02 (W32). A `.vrmxw` may carry a second model, **`world.glb`**, which is the item lying
+in a world: a sword on a counter, a folded shirt on a shelf, a hat on a peg. With it, the item reads in
+a scene as a VRMX-I does, and a character can take it into the closet as it is (§12.2; VRMX-I §9).
+
+```json
+"world": { "file": "world.glb", "type": "pickup" },
+"verbs": [ { "verb": "take", "prompt": "Take", "reach": "Reach", "to": "held" } ]
+```
+
+- **`world.glb` follows VRMX-I §5 exactly**: the world frame (origin on the surface it rests on, front
+  to +Z), `KHR_physics_rigid_bodies` and `KHR_implicit_shapes` for bodies, colliders and sensors,
+  unique node names, the item's own glTF animations. It names no humanoid bone and has no skin to one.
+- **`world.type`** is what the item is in a world, from VRMX-I §2; absent, `pickup`. The top-level
+  `type` stays the equip type (§6), so neither key carries two vocabularies.
+- **The world sections** (`joints`, `verbs`, `seat`, `spawn`, and the states' `joints`, `play`,
+  `loop` and `sensors`) are VRMX-I's, at the top level of `vrmxw.json`, and name nodes of `world.glb`.
+  An item without `world` has none of them.
+- **`take`** on a `.vrmxw` adds the item to the taking character's closet; its `to` names the state
+  the item is put on in (VRMX-I §8, §9).
+- **States are one list** (item core §7). The default state is the one a scene shows the item in and
+  the one it is first put on in. A state's `show` and `morphs` apply to whichever model is in use; a
+  name one of the two models lacks is ignored in that model. `bone` and `matrix` mean nothing in the
+  world.
+- **Separate from wearing.** `model.glb` stays in Spec's bind space and carries no physics. When the
+  item is worn, `world.glb` and the world sections are ignored: they are not merged into the
+  character's `avatar.vrm` and not copied into the closet document (§12). They stay in the item file,
+  so a sword copied back out of a closet lies in the world as it did before it was taken.
+- **Both kinds.** A pinned item's world form is usually its own nodes at rest; a worn item's is a
+  model of its own (a shirt folded, not in a T-pose). A writer may make either from `model.glb`.
+- **Size.** A world form is a second model, so textures it shares with `model.glb` are stored twice.
+  That is what draft 0.2 of VRMX-I paid too, when a pickup wrapped a whole `.vrmxw`.
+- **Adding one is an edit** (item core §2): the same `id`, the next `revision`. Done by anyone but the
+  maker, it takes the maker's `modification` permission.
+- **Without a world form** a `.vrmxw` is not placed in a world by this specification; an app may
+  place it in its own way.
+
+## 6. Slots and types
+
+`slot` says where an item is worn and what it replaces. `type` says what it is, which sets its
+defaults. The types are item-studio's 19 (`wearable.js`, `WEAR_TYPES`) and `bodyAccessory` (W18):
+
+| `type` | `slot` | `kind` | Bone | Swings | Default fit |
+|---|---|---|---|---|---|
+| `top` | `tops` | worn | | | spec-fit, class `top`, `fitted` |
+| `pants` | `bottoms` | worn | | | spec-fit, class `bottom`, `fitted` |
+| `skirt` | `bottoms` | worn | | skirt chains | spec-fit, class `skirt`, `relaxed` |
+| `dress` | `onepiece` | worn | | skirt chains | spec-fit, class `dress`, `relaxed` below the waist |
+| `coat` | `outer` | worn | | skirt chains | spec-fit, class `top`, `relaxed`, hem `absolute` below the hip |
+| `socks` | `socks` | worn | | | bones |
+| `shoes` | `shoes` | worn | | | bones, with `lift` |
+| `gloves` | `gloves` | worn | | | bones |
+| `hair` | `hair` | worn | | hair chains | head |
+| `hat`, `glasses` | `accessory` | pin | `head` | | pin |
+| `earrings` | `accessory` | pin | `head` | dangle | pin |
+| `necklace`, `back` | `accessory` | pin | `upperChest` | | pin |
+| `belt` | `accessory` | pin | `hips` | | pin |
+| `tail`, `charm` | `accessory` | pin | `hips` | dangle | pin |
+| `handR`, `handL` | `accessory` | pin | `rightHand`, `leftHand` | | pin |
+| `bodyAccessory` | `accessory` | worn | | its own chains | bones |
+
+`bodyAccessory` is an accessory that bends with the body: cat ears with spring chains, a ribbon
+over several bones, a choker that bends with the neck. It is skinned like any worn item (§5.3).
+
+Slot rules are VRMX-A's (§7.2): one item per slot except `accessory`; `onepiece` replaces `tops`
+and `bottoms`; `outer` goes over everything.
+
+**Other types** (W15). A vendor may add a type as `x-<vendor>.<name>`, as slots and species have
+`x-` names. It names a `slot` from the table and a `kind`, and takes that slot's defaults: a
+reader that doesn't know the type treats it as an item of its slot. Types that stick are promoted
+into the table.
+
+## 7. Fit
+
+`fit.method` names the rule an app uses to move the item from Spec onto a character's body:
+
+| `method` | Used by | Rule | State |
+|---|---|---|---|
+| `spec-fit` | tops, bottoms, one-pieces, coats | FITTING.md §5: keep each point's place around the body and its distance from the skin | built (FITTING.md 0.3) |
+| `bones` | socks, shoes, gloves, body accessories; until Spec-fit, any garment brought in (§14) | follow the bones' positions and size (`wearAnchor.js`) | built |
+| `head` | hair | anchored to the head bone; follows its size. Brought in from a head of another size, it is first scaled to Spec's head (below) | built |
+| `pin` | accessories | child of one bone | built |
+
+For `spec-fit`, three more keys (FITTING.md §6):
+
+| Key | Values | Meaning |
+|---|---|---|
+| `class` | `top`, `bottom`, `skirt`, `dress` | which stations the item spans |
+| `ease` | `fitted`, `relaxed` | keep the same distance from the skin, or let it grow with the girth |
+| `hemAnchor` | `body`, `absolute` | hems follow the body's own landmarks, or stay a fixed distance |
+
+- **Hair from a head of another size** (W26). What a donor's head carries is moved from the donor's
+  head centre to Spec's and scaled by the ratio of the heads' sizes (mean radius over mean radius),
+  so short hair doesn't sink into a larger head or float off a smaller one. The bones are not
+  scaled and keep Spec's bind matrices. The item records the ratio as `origin.headScale` (§11).
+- **The model is never changed.** `model.glb` always holds the Spec-fitted shape, and the item's
+  fit rule is its own. Neither is altered by any character.
+- **Fit coordinates are computed, not stored** (W4): on first wear, then cached by the app.
+- **Hiding the skin under the item** (W29). An app that writes a character's `avatar.vrm` may hide the
+  skin under worn items (VRMX-A §5.2). It computes what an item covers from the item as fitted, at each
+  write; an item never carries a coverage mask, since what it covers depends on the body, its state and
+  what is worn with it. An item may say **`fit.hideSkin: false`** to forbid hiding under it: a sheer
+  fabric whose material isn't marked see-through, or a costume meant to show the body's shape. Absent,
+  or `true`, the app decides.
+- Shoes and socks move to `spec-fit` when FITTING.md is extended to the feet (its §1 lists this as
+  a later extension).
+
+### 7.1 Shoes raise the body
+
+VRoid lifts the whole figure by the height of the sole. The three sample avatars are built on the
+VRoid figure the first Spec was. Measured against it, they have exactly its skeleton, moved
+straight up:
+
+| Avatar | Every bone is higher than the first Spec's by |
+|---|---|
+| Elena | 31.3 mm |
+| Smoke | 20.4 mm |
+| Twist | 14.7 mm |
+
+So an item taken from a dressed avatar carries that lift, and the rule is:
+
+- **Every item is stored without lift**, at Spec's height. On import the donor's lift is
+  subtracted: the item's positions and its own bones move straight down by that amount, and its
+  shape doesn't change.
+- **Measuring a donor's lift** (W19), when the donor isn't simply the first Spec moved up: the lift
+  is the height of the donor's foot bones above where a body of its leg length has them,
+  `footY − SpecFootY × (donor leg ÷ Spec leg)`, averaged over the feet and toes. A donor without
+  heels measures 0. Elena measures 31.3 mm, the amount in the table above.
+- **Shoes record their lift**: `fit.lift`, in metres, the height the shoes raise the wearer; 0 when
+  they add none. Other items never have it. A reader may refuse a lift over 0.3 m.
+- **When shoes are worn, the app raises the character by `fit.lift`**, so the soles rest on Y = 0.
+  It is written into `avatar.vrm`.
+
+### 7.2 What is the item's, and what is the character's
+
+| | Where | What |
+|---|---|---|
+| The item's relationship to Spec | **in the `.vrmxw`** | the Spec-fitted model, the base it names, its rig, its fit rule (method, class, ease, hem anchor, lift), its attachment and states |
+| Fine-tuning on one body | **in the character's `.vrmxa`** | optional settings for how this item sits on this character: whether the automatic fit is on, overrides of the fit rule, and the hand adjustments of Outfit > Fit |
+
+- The fine-tuning is specific to one character's body, so it travels with that character. It is
+  the `fitting` block of the item's entry in the character's closet document (VRMX-A §7.5).
+- The item file is the same in every closet. The same item can be tuned differently on different
+  characters, and giving it away takes none of the tuning with it.
+
+## 8. Attachment and states
+
+`attach.bone` is the humanoid bone a pinned item follows, placed as authored in the node tree.
+
+**States** let one item be worn in more than one way: a sword held or stowed on the back, a hood up
+or down, a jacket open or closed, glasses on the nose or pushed up. Both kinds of item can have
+them (W3, W9). They are the item core's states ([item core §7](../shared/ITEM.md#7-states)), with
+`bone` and `matrix` added for pinned items; an item with a world form may add VRMX-I's world keys
+(§5.6).
+
+```json
+"states": [
+  { "name": "down", "tags": ["hood:down"], "show": ["Hood down"] },
+  { "name": "up",   "tags": ["hood:up"],   "show": ["Hood up"] }
+]
+```
+
+| Key | For | Meaning |
+|---|---|---|
+| `name`, `tags` | all | as the item core (§7): unique name; tags added while in this state |
+| `bone` | pinned | the bone it follows in this state |
+| `matrix` | pinned | the local transform, under that bone, of each of the item's nodes directly under its attach bone: 16 numbers, column-major as in glTF. Absent: they keep their authored local transforms under the state's bone |
+| `show`, `morphs` | all | as the item core (§7): the meshes shown in this state; morph target weights |
+
+- The first state is the default, for wearing and for the world form alike (item core §7). An item
+  with no `states` has one way of being worn.
+- **`show`.** A mesh listed in any state's `show` is visible only in the states that list it. A
+  mesh listed in none is always visible. So a hooded jacket is one body mesh, always shown, plus a
+  hood-up mesh and a hood-down mesh.
+- **Meshes are named, not numbered** (W24; item core §5). In an item with states, every node's `name`
+  is unique within the model, and `show` lists names. Tools that rewrite a glTF renumber its nodes without
+  knowing about `show`, but they keep names. A writer that splits a mesh in two gives the new part
+  a name of its own. A reader meeting an older item whose `show` holds node indices maps them to
+  those nodes' names and says so; it doesn't refuse the item.
+- **`morphs`.** For a change that is the same mesh reshaped (a zip opened, sleeves pushed up), the
+  state sets morph targets by name (`mesh.extras.targetNames`, as VRM names them). A target a state
+  doesn't name is at 0.
+- The character records which state each worn item is in, and an outfit records the state it puts
+  each of its items in (VRMX-A §7.3, §7.4).
+- The equipped state that picks animation sets is the item's tags plus its current state's tags.
+  So "sword drawn" and "hood up" can each play different motions.
+
+### 8.1 What is feasible, and what it costs
+
+| | |
+|---|---|
+| **Works now** | Placement states for pinned items, and `show` for both kinds. Each is a choice of what to attach or which meshes to include; every mesh is fitted by the item's one fit rule. |
+| **Works with care** | `morphs`. glTF carries morph targets, and wearing an item by its bones leaves them intact. Spec-fit moves vertices, so it must move each morph target's offsets with them, as the body's own fitting already does (EDITS.md §4). That step isn't built for items. |
+| **Parts must be separate meshes** | `show` works per mesh. Today's extractor writes a top as one mesh of seven parts, so a writer has to split out the parts that change. |
+| **States are steps** | There is no half-way. A transition is a motion, played from the `equip`, `unequip` or `use` slots. |
+| **Size** | A `show` state adds the geometry of its own meshes. A `morphs` state adds only offsets. |
+| **Changing state needs an app that can fit** | `avatar.vrm` holds the current state only: the meshes shown, with their morphs applied. A plain VRM viewer would otherwise draw every state at once. So switching state, like applying an outfit, takes a closet-compliant app (`CLOSET.md`). |
+| **Swinging parts** | A spring chain that belongs to a hidden mesh is left out with it. |
+
+## 9. Animations an item brings
+
+An item may carry the motions that go with it, so a character that picks up a sword also gets how
+to hold and swing it.
+
+- `animations.clips` and `animations.sets` have the same fields as a character's
+  `animations.json` (VRMX-A §8.4). Clips are `.vrma` files under `animations/`.
+- **Every set an item brings must require at least one of the item's own tags** (from `tags` or a
+  state's `tags`). An item's motions play only while it is equipped, and an item can never replace
+  a character's default set: a set an item brings has no `default`.
+- Sets have no `id` in the item. The character gives each one an id when it is transferred (§12).
+- Clips are retargeted like any `.vrma`, so they play on every character built from Spec.
+
+## 10. What apps add
+
+The format defines no game profile (W8, decided). It provides the basics: the item's shape, how
+it is worn, its states and its motions. Each app brings items to life in its own way. App data and
+`extensions` are as the item core ([item core §9](../shared/ITEM.md#9-extensions-and-app-data)):
+what an item means in one app (damage, weight, rarity, price, durability) is kept in that app's own
+data, keyed by the item's stable `id`; a copy keeps the id; extensions are named, kept by readers that
+don't know them, and data, never code. The character is linked the same way, by the `id` in its
+`vrmxa.json` (VRMX-A §10.2). A wearable adds:
+
+- **Extension data stays in the item.** It is not copied into the character, and it is kept, with
+  its files, when the item is transferred.
+- **An item may keep the editable source it was made from** in an extension (W14). The model in
+  the item is always the finished thing, so a reader that does not know the extension loses
+  nothing. Hair made from locks is the first case: its lock document is kept under
+  `extensions/x-xocialize.hair-locks/`, with every default written out and the version of the
+  code that wrote it. A rebuild from the source matches the model to within rounding, not byte
+  for byte, so an app whose code is of another version keeps the stored model until the person
+  edits it.
+
+## 11. Licence and origin
+
+An item states who made it and what they allow, as a VRM does (W11). `meta`, `listing`, `origin`'s
+`made`, `source` and `sha256`, `madeWith`, terms from two places (W23) and "stated and carried, not
+enforced" are the item core's ([item core §8](../shared/ITEM.md#8-licence-and-origin)). An item taken
+from another model carries that model's metadata as its own `meta`.
+
+`origin` adds what is about bringing an item onto Spec:
+
+| Key | Meaning |
+|---|---|
+| `fit` | how it was brought onto Spec: `spec-fit`, `bones` or `four-steps`. An item brought on by its `bones` is valid; a Spec-fit app may fit it again from its source (W20) |
+| `lift` | the donor's shoe lift taken out, in metres (§7.1) |
+| `headScale` | hair only: the ratio of Spec's head size to the donor's, applied when it was brought in (§7) |
+| `converted` | `true` when the source was a VRM 0.x, converted to 1.0 on a copy first |
+
+All are optional; writers may add keys of their own, which readers keep (§4) (W17).
+
+- Clips carry their own `source` and `licence`.
+- When items are merged, `avatar.vrm` keeps the character's own metadata and carries the pieces'
+  makers and terms with it (VRMX-A §5.3).
+
+## 12. Transfer into a character
+
+What each part of an item becomes in a `.vrmxa`:
+
+| In the item | In the character |
+|---|---|
+| the `.vrmxw` file | `closet/items/<slot>-<id>.vrmxw`, copied unchanged and stored uncompressed (hair: `appearance/hair/hair-<id>.vrmxw`). A closet item is always a `.vrmxw` |
+| `id`, `name`, `slot`, `type`, `kind`, `layer`, `tags`, `base`, `states` (names, bones and tags only), `meta`, `listing`, `origin` | one entry in `closet.json` → `items`, copied so the closet can be listed without opening items |
+| `attach` | the entry's `bone`: `attach.bone`, or `null` for a worn item (VRMX-A §7.4) |
+| nothing | the entry's optional `fitting` block starts empty: the character's own fine-tuning (VRMX-A §7.5) |
+| `thumbnail` | `closet/thumbs/<id>.png`, named in the entry's `thumbnail` |
+| the file the person added it from | the entry's `source`, a file name, shown only (VRMX-A §7.4). The file's hash is the item's `origin.sha256`; an app's own record of an import stays outside the character (W22) |
+| `animations.clips` | `animations/clips/<sha12>.vrma` and `animations.json` → `clips`, each marked `"from": "<item id>"` |
+| `animations.sets` | `animations.json` → `sets`, each given an `id` and marked `"from": "<item id>"` |
+| `extensions` | not copied; read from the item file |
+| `model.glb`, `rig`, `fit` | not copied; read from the item file when the item is fitted |
+| `world`, `world.glb` and the world sections (§5.6) | not copied, and never merged into `avatar.vrm`; they stay in the item file, which the closet keeps byte for byte |
+| `madeWith` | not copied; read from the item file (the closet document is unchanged) |
+
+### 12.1 The steps
+
+Adding an item, putting it on, taking it off, changing its state, removing it and copying it out
+are the **closet protocol**, in `CLOSET.md`. Its central rule: any app may add an item to a closet,
+and changing what a character wears takes an app that implements the fitting code.
+
+**This applies to game engines too, which is not typical of them.** An item a character finds and
+equips in a game is fitted like any closet item. It becomes part of the character's closet and
+travels with the character. What the item can do in that game (its damage, say) does not: that is
+the game's own data (§10).
+
+### 12.2 Taken from the world
+
+Decided 2026-12-02 (W32; VRMX-I §9, I24). A `.vrmxw` with a world form that lies in a scene is taken
+with its `take` verb. The engine adds the item file, byte for byte, to the taking character's closet
+(`CLOSET.md` §5.1), then puts it on in the state the verb's `to` names (§5.2), or adds it as a spare
+when it can't fit (`CLOSET.md` §6). An item with the same `id` already in the closet follows
+`CLOSET.md` §5.11. The scene removes the instance. Nothing else is copied or unwrapped: the file in the
+closet is the file that lay in the world.
+
+## 13. Checks
+
+A file is a valid VRMX-W when it passes the item core's checks
+([item core §10](../shared/ITEM.md#10-checks)): container, manifest, model, node names, tags, the
+core's state keys, licence. A `.vrmxw` adds:
+
+| Check | Pass when |
+|---|---|
+| Manifest | `format` is `vrmxw`; every equip key marked required in §4 is present |
+| Model | `model.glb` uses only §5's extensions and carries no physics extension |
+| Base | `base.sha256` is a published base, and `base.species` is that base's |
+| Rig | every name in `rig.humanBones` is a VRM 1.0 humanoid bone and every index is a node in the model |
+| Worn | every mesh has a skin; every weighted joint is a mapped humanoid bone or descends from one |
+| Pin | the item's nodes are under the node of `attach.bone`; no mesh is skinned to a humanoid bone, and a skinned mesh's joints are all bones of one of the item's own spring chains (§5.4) |
+| States | each `bone` is in `rig.humanBones` |
+| **No change on Spec** | worn on unedited Spec, no vertex moves more than 1e-6 m (FITTING.md §8). A reader without the fitting code checks the file instead: every humanoid joint's inverse bind matrix is Spec's to within 1e-5, and it says which check it ran |
+| Springs | VRMC_springBone's own rules hold (§5.5) |
+| Type | `type` is one of §6's, or an `x-<vendor>.<name>` that names a slot of §6 |
+| Animations | every clip file exists; every set requires at least one of the item's tags |
+| World form | only with `world`: `world.file` is an entry; `world.glb` passes VRMX-I's Model, Shapes, Bodies and node-name checks; `world.type`, when present, is a VRMX-I type; the world sections pass VRMX-I's Joints, States, Verbs and Seat, spawn rows against `world.glb`; each `show` and `morphs` name is in `model.glb` or `world.glb`. Without `world`, no world section is present |
+
+**The checker.** `tools/check` runs the rows above: the VRMX-W checker (`lib/check.js`, which the
+reference library mirrors, unchanged) and then the World form and `model.glb` rows
+(`lib/vrmxi.js`, codes `vrmxw.world`, `vrmxw.model`, and VRMX-I's codes for what is in `world.glb`).
+`schemas/vrmxw.schema.json` describes `world`, `madeWith` and the world sections. The `.vrmxw` fixtures
+in `fixtures/` are unchanged and pass both drafts; the world form's are in `fixtures-vrmxi/`, since the
+reference library regenerates `fixtures/` and doesn't know world forms yet.
+
+**Tried on real files.** I ran the model checks on Elena's top, shoes and hair (as extracted by
+VRM Developer), except the vertex test:
+
+| Check | Top | Shoes | Hair |
+|---|---|---|---|
+| Model, rig (54 bones mapped) | pass | pass | pass |
+| Every mesh skinned, every weighted joint humanoid or its descendant | pass (22 humanoid, 56 own) | pass (6 humanoid) | pass (5 humanoid, 50 own) |
+| Springs: one spring per node, joints are own bones, colliders on humanoid bones | pass (32 springs) | none | pass (21 springs) |
+| Humanoid joints bound where the first Spec binds them | off by 31.3 mm | off by 31.3 mm | off by 31.3 mm |
+
+Against the first Spec, the only failure is the shoe lift of §7.1, the same amount on every bone.
+Against the gender-neutral Spec adopted since, 36 of Elena's 54 bones also differ once the lift is
+removed, by up to 5.0 mm (the arms, carried outward by the broader shoulders). So items taken
+from these avatars meet §5 after two steps: take out the lift, then move the item onto Spec
+(FITTING.md §7).
+
+## 14. Bringing things in
+
+| What arrives | Path |
+|---|---|
+| A version 1 `.vrmxw` (starts with `PK`) | use as is |
+| A bare GLB from VRM Developer (`asset.extras.rig` + `provenance`) | read `rig` as `rig`, `provenance.sourceMeta` as `meta` and `origin`; guess `slot` and `type` from material names; ask the person to confirm; take out the shoe lift; pack as version 1 |
+| A bare GLB from item-studio (`asset.extras.itemStudio`) | read `licence` as `meta` and `source` as `origin`; take `type` from the closet record; pack as version 1 |
+| A dressed avatar (`.vrm`) | split into items (`extractItems.js`); take out its shoe lift and record it on the shoes (§7.1); then, if its body isn't Spec, the next row |
+| A garment fitted to another body | measure that body, move the garment onto Spec (FITTING.md §7), pack as Spec-fitted. Until Spec-fit exists, move each bone onto Spec's and record `origin.fit: "bones"` (§11): the item is valid but keeps the donor's girth (W20) |
+| A plain model (`.glb`, a TRELLIS mesh, a bought prop) | item-studio's four steps (`wearable.js`): Type, Place, Bind, Movement; pack as version 1. Movement may add spring chains (§5.5) |
+| A `.vrmxi` to be worn or held | a new `.vrmxw` made from it with the four steps, with a new `id`; its model, colliders, sensors and verbs may become the new item's world form (§5.6). The `.vrmxi` stays as it was |
+| A VRMX-I draft 0.2 pickup with an embedded `wearable.vrmxw` | the wearable, given a world form from the pickup (VRMX-I §10, I25) |
+
+A fit that an older character recorded for an item in `edits.json` → `items` is moved into that
+item's `fitting` in the character's closet document (`EDITS.md` §7).
+
+## 15. Decisions
+
+**Decided 2026-11-13**
+
+| | Decision | Outcome |
+|---|---|---|
+| **W1** | One GLB or a ZIP? | **A ZIP** (§3), so an item can grow: animations now, more later. |
+| **W2** | One metadata block? | Yes. With a ZIP it is the manifest, `vrmxw.json`; the old `asset.extras` blocks are read only when importing (§14). |
+| **W3** | Item states? | Yes (§8). |
+| **W9** | States for skinned items too (a hood up or down)? | Yes: a state can choose which meshes are shown and set morph targets, besides where a pinned item sits (§8). What is feasible now and what needs more work is in §8.1. |
+| | Animations in items? | Yes: an item may carry clips and sets that transfer to the character (§9, §12). An item holds only what it needs to transfer. |
+| **W4** | Store fit coordinates? | No: compute and cache. Adjust during app development if needed. |
+| **W5** | Should an item say which body regions it covers, so skin under it can be hidden? | Not in version 1. To be refined once items are in use. |
+| **W6** | Require pruning and texture caps? | No: recommended only. |
+| **W7** | Shoe lift? | Yes (§7.1). |
+| **W10** | What form do closet items take? | Always `.vrmxw` (decided 2026-11-14). An item is always based on Spec and what it holds is internal to that relationship. Optional fine-tuning of the item on a body is stored in the character's `.vrmxa`, since it is specific to that character (§7.2). Items are identified by `id` (§3). |
+| **W11** | What licence does an item carry? | A `meta` block in VRM's own terms, required, with the maker's `version`; and an optional `listing` showing where it was obtained (URL, marketplace, listing id; no price). Stated and carried; enforcing it is left to apps (decided 2026-11-14, §11). |
+| **W13** | Humanoid types other than human? | An item names the `species` of the base it is fitted to (decided 2026-11-14). `human` is the only value now. An item is for characters of its species; what differs per species is future work (VRMX-A §5.1, D24). |
+| **W12** | Can an item hold variants, such as colours? | No (decided 2026-11-14, closing open issue G8). One variant exists at a time. An item can be changed, red to black, and stays the same item; it doesn't carry the other variant. A second colour is a second item (§3). |
+| **W8** | A game profile? | None in the format. Apps link to items and characters by `id` and keep what they add in their own data (§10). The format provides a basic persona, a body and equipment; each app brings the character to life in its own way. An item equipped in a game is still fitted like any closet item and becomes part of the closet (§12.1). |
+| **W14** | Where does an item keep the editable source it was made from, such as the locks of a hairstyle? | **Inside the item, as an extension** (decided 2026-11-16; §10). The model stays the finished item. The source is the app's own data under a vendor name for now (`x-xocialize.hair-locks`); if its format is specified later it takes a name of this specification's. This closes the placement part of open issue G22. |
+| **W15** | May vendors add item types? | Yes (decided 2026-11-16): `x-<vendor>.<name>`, naming a slot of §6 and taking its defaults. A reader that doesn't know the type treats the item as one of its slot (§6). |
+| **W16** | Can a pinned item's dangling part be skinned? | Yes, to its own spring bones only (decided 2026-11-16). "No skin" means no skin to humanoid bones: a spring chain moves only geometry skinned to it (§5.4). |
+| **W17** | What does `origin` say about an item brought in? | `sha256` of the source as chosen, `fit` (how it was brought onto Spec), `lift` and `converted`, all optional (decided 2026-11-16, §11). |
+| **W18** | A type for an accessory that bends with the body? | `bodyAccessory`: slot `accessory`, worn, fitted by `bones` (decided 2026-11-16, §6). |
+| **W19** | How is a donor's shoe lift measured? | The foot bones' height above where a body of the donor's leg length has them, averaged over feet and toes (decided 2026-11-16, §7.1). |
+| **W20** | Is a garment brought onto Spec by its bones "fitted to Spec"? | Yes, valid, and it says so in `origin.fit: "bones"`; a Spec-fit app may fit it again from its source (decided 2026-11-16, §11, §14). |
+| **W21** | A donor's body bone that is a spring joint (VRoid's bust)? | Folded into its humanoid ancestor like any helper bone, never carried as the item's own chain (decided 2026-11-16, §5.3). |
+| **W22** | Where does a record of an import live? | Not in the character. A closet entry's `source` stays a file name; the item's `origin.sha256` identifies the file (decided 2026-11-16, §12). |
+| **W23** | A file's terms against its listing's? | The stricter value of each permission; a listing never widens the file's terms (decided 2026-11-16, §11). |
+| **W24** | How does a state name its meshes? | By node `name`, unique within an item that has states; older items' indices are mapped to names on reading (decided 2026-11-16, §8). |
+| **W25** | What spring chains may a writer invent? | Chains of the item's own bones, each descending from one humanoid bone (decided 2026-11-16, §5.5). |
+| **W26** | Hair brought in from a head of another size? | Moved centre to centre and scaled by the ratio of the heads' sizes; the bones keep Spec's bind matrices; the ratio is recorded as `origin.headScale` (decided 2026-11-16, §7). |
+| **W27** | Does a Spec-fitted garment keep its own weights in the character's model? | The item keeps them. In `avatar.vrm` a Spec-fitted garment may take the weights of the fitted body's skin under it, bust bones included (whole within 3 cm, blended to 8 cm, its own beyond), except vertices on its own spring bones, so it follows the body in any pose (decided 2026-11-17, §5.3 rule 3; FITTING.md 0.4 §5.6). |
+| **W28** | Details found by writing the schemas and fixtures | `revision` counts saves from 1 (§4). Shoes record their lift, 0 when they add none, and a reader may refuse one over 0.3 m (§7.1). A pinned item's `attach.bone` becomes the closet entry's `bone`, `null` for a worn item (§12). A set an item brings has no `default` (§9). Decided 2026-11-18 (SPEC-QUESTIONS #75, #80, #81, #84). |
+| **W29** | How an item file is identified, and whether an item says what it covers | A `.vrmxw` has the MIME type `application/vnd.xocialize.vrmxw+zip` and the type identifier `com.xocialize.vrmxw` (§3; VRMX-A §3.6). An app computes what an item covers each time it writes a character; an item may only forbid hiding the skin under it, `fit.hideSkin: false` (§7). Decided 2026-11-18 (SPEC-QUESTIONS #86, #99). |
+
+**Decided 2026-12-02, by the operator** (OPEN-ISSUES §6). Written into this draft in 0.18; the schema, the
+checker and the fixtures follow 0.18 (§13).
+
+| | Decision | Outcome |
+|---|---|---|
+| **W30** | What is a VRMX-W? | **A VRMX-I with an equip section** (VRMX-I I20, I21): base, slot, kind, fit, attachment, equip states and the sets it brings. Clothes, hair, shoes, hats and held things are all VRMX-W. It may carry VRMX-I's world sections too, so one file lies in a scene and goes into a closet (V2). |
+| **W31** | How is it written? | **On one item core** shared with VRMX-I; this draft keeps what is about equipping and fitting. The extension stays `.vrmxw`, and existing items keep reading (V3). |
+
+**Decided 2026-12-02, by the operator**, accepting how 0.18 carries out W30 and W31 (W32–W34). Each row keeps the alternative that was weighed.
+
+| | Question | Outcome | Alternative weighed |
+|---|---|---|---|
+| **W32** | How does one file serve both the closet and a scene, when the closet needs Spec's bind space and the world needs a floor origin and colliders? | **A second model**, `world.glb`, in VRMX-I's world frame with its physics, named by `world.file`; the world sections at the top level name its nodes; `world.type` (default `pickup`) says what it is in the world, so `type` keeps its equip meaning. `model.glb` never carries physics, wearing never reads the world form, and it is not merged into `avatar.vrm` (§5.6, §12, §12.2). Works for worn items too: a shirt is shown folded, not in a T-pose. | One model and a `rest` matrix placing a pinned item's own nodes in the world: no second model, but worn items get no world form, and physics would sit in the model that is merged into the character. |
+| **W33** | What does the item core change for files already written? | Nothing: a 0.17 `.vrmxw` is a valid version 1 item. The core adds `madeWith` (item core IC4) as an optional key; unique node names stay conditional (item core IC5); VRMX-I's `extensionsRequired` rule is not applied to `model.glb` (§5). One check is new, that `model.glb` carries no physics extension (§13 Model), which 0.17's list of extensions already implied. The other way round, a 0.17 reader accepts a 0.18 file: `vrmxw.schema.json` allows unknown top-level and state keys, and the inventory rule (VRMX-A §3.5) asks only that `world.glb` be listed in `files`; it ignores the world form. | Apply VRMX-I's stricter rules and raise the version to 2. |
+| **W34** | Where does the state an item is put on in when taken live? | In the `take` verb's `to` (§5.6; VRMX-I I24). | A `takeState` key in `world`. |
+
+**Open:** whether a `.vrmxw` may say it lies in a scene but never enters a closet (VRMX-I §16, Q10;
+OPEN-ISSUES §6).
+
+**Known gap.** The gender-neutral Spec replaced the first one on 2026-11-13 (VRMX-A D10). Garments
+from VRoid avatars are moved onto it when brought in (FITTING.md §7), which needs Spec-fit steps 2
+to 4. Until those exist, such items can only be anchored bone by bone, as today.
+
+## 16. What this means for the code
+
+1. **A new item writer and reader** for the ZIP form, shared by the item editor, the closet and the
+   Fitting room. It replaces `readStudioExtras` / `writeStudioExtras` and the `extras.rig` reader.
+2. **item-studio's model export has to change.** It writes through `GLTFExporter`, which is why
+   toon materials go out as unlit. `model.glb` must keep MToon and springs, so it should be written
+   by editing the glTF directly, as `extractItems.js` and `vrmMerge.js` already do.
+3. `vrmMerge.js` should merge an item's springs and colliders into the body's `VRMC_springBone`.
+   I didn't find that in it today.
+4. **Shoe lift**: take it out on import, apply it on wear.
+5. A validator for §13, run on every item saved to the closet, packed into a bundle or picked up.
+6. **States**: the item editor needs a way to split out the meshes that change and to name states;
+   the fitter includes only the current state's meshes; Spec-fit has to carry morph offsets (§8.1).
+7. **Fine-tuning**: Outfit > Fit reads and writes the item's `fitting` in the character's closet
+   document, not the item file. Everything that keyed items by file hash keys them by `id`.
+8. **The closet protocol** (`CLOSET.md`): the app's closet operations follow its steps and keep
+   its invariants.
+9. **One item-core reader and writer**, shared with VRMX-I: container, manifest basics, node names,
+   states, licence and origin.
+10. **The world form** (§5.6): keep `world.glb` and the world sections byte for byte through every
+    closet operation, never merge them into `avatar.vrm`; in the editor, make a world form from the
+    item (a pinned item's nodes at rest, a worn item folded) when the person wants it placed in a
+    scene.
