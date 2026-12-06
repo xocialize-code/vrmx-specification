@@ -2,7 +2,7 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.41 (2026-12-06). Proposed as **bundle version 5**. This is a base to build Avatar
+**Status:** draft 0.42 (2026-12-06). Proposed as **bundle version 5**. This is a base to build Avatar
 Studio against; details are expected to change as the app is developed.
 **Builds on:** `vrmx-a/OUTLINE.md` (the section outline), `reference/VRMXA_ref.md` (bundle version 3: body,
 edits, items), `EDITS.md` (the edit document, version 7) and `FITTING.md` (Spec-fit, version 0.6).
@@ -901,7 +901,7 @@ says.
 | `face.morphs` | the base's own face shapes to add, as shape → weight, named as in the edit document (as for an eye state, §6.1) |
 | `face.isBinary`, `face.overrideBlink`, `face.overrideLookAt`, `face.overrideMouth` | as VRM 1.0 defines them for an expression. Absent, they are `false` and `none` |
 | `eyes` | an eye state from `eyes.json`: its name, or `{ "kind": "<kind>" }` (§6.1). Or the state's own eyes: an eyes document in its folder, `{ "file": "appearance/states/<state>/eyes.json" }` (below, D43), or its finished art alone, `{ "baked": { <target>: <path> }, "hide": [ … ] }`, as an eye state holds it. Absent, the eye state of the table's kind if the character has one, else the default eyes |
-| `mouth` | a mouth state from `mouth.json`, by name (§6.2). Absent, none |
+| `mouth` | a mouth state from `mouth.json`, by name (§6.2). Or the state's own mouth: a mouth document in its folder, `{ "file": "appearance/states/<state>/mouth.json" }` (below, D44). Absent, none |
 | `blush` | how strongly the blush shows, 0 to 1, in the colour and place the edit document gives it (EDITS §3.7). Absent, as the character is |
 | `voice` | how lines are spoken in this state: the audio profile's emotion (`label`, `description`, `intensity`) and its `style` (the media engine's audio profile: [xocialize/media-engine-spec](https://github.com/xocialize/media-engine-spec), `spec/profiles/audio.md` §2.1). Absent, the table's label |
 | `slot` | the animation slot played when the state is set for a moment (§8.2). Absent, the table's |
@@ -921,6 +921,21 @@ another name in the same folder (`eyes-high.json`).
 - It is never written into `avatar.vrm`, and `eyes.json` doesn't list it: it belongs to the state.
 - A reader that doesn't know this form shows the eye state of the table's kind, as for an `eyes` that names an eye
   state the character doesn't have.
+
+**A state's own mouth document** (D44). In the same way, a state's mouth may be made with the same tools as the
+character's own mouth and kept in its folder: a mouth document (§6.2, format `vrmxa-mouth` version 1), which `mouth`
+(or a band's `mouth`) names as `{ "file": <path> }`; `appearance/states/<state>/mouth.json` for the state itself, another
+name for a band (`mouth-high.json`).
+
+- It holds **two mouth states: `default`, then the state's mouth.** §6.2 keeps the first state for the character's own
+  mouth, so the second is what the state shows, by whatever name it has (the editor uses the state's). It is a mouth
+  state as §6.2 defines one: face shapes held (`morphs`), a sculpted shape (`offsets`), layers and finished textures.
+- **Every file it names sits in the state's folder:** its offsets and its pictures.
+- **Showing it** is showing that mouth state (§6.2), with the rules of any mouth state named by a state: it switches
+  at 0.5, and it takes the mouth from the face (D42c, D42d). It is never written into `avatar.vrm`, and `mouth.json`
+  doesn't list it.
+- A reader that doesn't know this form shows no mouth state, as for a `mouth` that names one the character doesn't
+  have.
 
 - **Showing a state** means showing its face at its weight, its eye and mouth states, its blush and its slot, and
   passing its voice to whatever speaks. It needs no fitting, so any app can do it. Leaving it puts every part back.
@@ -1774,6 +1789,7 @@ bundles forward (§1), the closet entry's `origin`, `source` and `thumbnail` (§
 | **D42** | How does a character show a feeling, and what is it called? | Seven **expression states**: `default`, `happy`, `angry`, `sad`, `confused`, `love` and `scared`, each a folder in the bundle holding its config and textures (§6.4). Every other word is an **alias** of one state with an intensity (*furious* is angry at 1; *embarrassed* and *shy* are love; *surprised* is scared, *amazed* happy; *relaxed* and *calm* are the calm side of default); aliases live in this specification and in apps, not in bundles. **Extend VRM rather than invent:** each state's face is a VRM expression, `confused`, `love` and `scared` are written into `avatar.vrm` as custom expressions, and VRM's weight, override fields and 0.5 threshold are used as VRM defines them. Closes OPEN-ISSUES G12 for still faces and G20's one-look-for-several-parts. |
 
 | **D43** | Where does a state keep eyes made for it, so they stay editable? | In the state's folder, as an eyes document: the state's eyes made with the same tools as the character's (presets, colours, layers) are written to `appearance/states/<state>/eyes.json`, format `vrmxa-eyes`, with its pictures beside it, and the state names it as `eyes: { "file": … }` (§6.4). The editor sets a state, then uses its usual tools, and what they make is saved into that state's folder. Eye states in `eyes.json`, by name or by kind, and `{ baked, hide }` still read. Decided 2026-12-06 by the operator ("Yes, eyes.json there"). |
+| **D44** | Where does a state keep a mouth made for it? | As for the eyes (D43): in the state's folder, as a mouth document, `appearance/states/<state>/mouth.json` (`mouth-<band>.json` for a band), named as `mouth: { "file": … }` (§6.4). It holds `default` and then the state's mouth, since §6.2 keeps the first state for the character's own mouth. The editor's Mouth panel, with a state set, makes it with the same shapes as the character's mouth. Mouth states in `mouth.json`, by name, still read. Decided 2026-12-06 by the operator, choosing "mouth.json in its folder" for the Mouth panel's state context. |
 
 **Proposed for review** (how D42 is written; each has the alternative named)
 

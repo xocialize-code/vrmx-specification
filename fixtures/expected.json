@@ -14,8 +14,8 @@
     "characters/full.vrmxa": {
       "what": "\"Mira\", every section: the edit document (face, body, drawn hair), measurements of the edited body, eye states over the six eye targets (fill, mask, image layers; confused hiding the highlight; squint made from default; smitten, of kind love, given as a finished texture alone), skin layers (a tone on both skin textures, a mark on the body); avatar.vrm carries the default eye set and the layered skin, flattened (§6.0), mouth states (offsets with layers and a baked lip patch recording the skin it was flattened over; shapes), pictures in appearance/layers/ and appearance/baked/, a closet of eight items with a Spec-fitted top and trousers, boots with lift, a sword stowed, a hair piece, fine-tuning, two outfits, a staff that brought its set and clip, a restricted hat as a spare; animations with a corrected clip, its edit document and groundedFor; a designed voice with madeWith and its clip's word timings, and a real-person stand-in with recorded consent; expression states (angry with its mouth and bands, eye art of its own in its folder for the high band, love with the heart eyes, the blush and an eyes document of its own for the high band (D43), confused with a face of its own), written into avatar.vrm with scared as VRM custom expressions; persona in state names, examples, origin and a setting in character.sqlite; details and permissions in avatar.vrm, with every worn piece's licence in extras.vrmxaPieces",
       "covers": "VRMXA §3–§12, D37, D42; CLOSET.md C1–C8; EDITS v7; FITTING §4.5",
-      "size": 6212395,
-      "sha256": "2d009e3ad7f63e86967f085d7e5ce4e1fbcccf5c5923e8e346c3b09a4100af92"
+      "size": 6212755,
+      "sha256": "0fadc50b187698bf04b0584594f9af533ceda5af040c79417a9077f2e1ee816a"
     },
     "items/worn-skinned.vrmxw": {
       "what": "a worn, skinned top: MToon with a texture, a ribbon on three bones of its own with a spring and a collider, a thumbnail, a listing",
@@ -661,6 +661,21 @@
       ],
       "size": 11974,
       "sha256": "b28e27b5e34fd7414613b2e31d4279f769bab327b67f31363f10cf938b73e2e0"
+    },
+    "invalid/state-mouth-outside-folder.vrmxa": {
+      "rule": "a state's own mouth document is in its folder, a mouth document with two states, default and the state's mouth, and its files beside it",
+      "section": "VRMXA §6.4, D44",
+      "codes": [
+        "state.mouth"
+      ],
+      "spec": [
+        "state.mouth"
+      ],
+      "library": [
+        "state.mouth"
+      ],
+      "size": 2707,
+      "sha256": "f274d82f32f41e0332b9f9879f238352ea517289b709b0ca3fdf038ab98ec09e"
     },
     "invalid/database-extra-table.vrmxa": {
       "rule": "the database holds only the tables and columns of its schema (a memory table least of all)",
