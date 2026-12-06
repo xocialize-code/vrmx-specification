@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.18 (2026-12-02). Proposed as **item format version 1**. 0.18 rewrites the draft on the item
+**Status:** draft 0.19 (2026-12-05). Proposed as **item format version 1**. 0.19 has hair follow the head's shape as
+well as its size (§7, W35); no file changes. 0.18 rewrites the draft on the item
 core: a VRMX-W is a VRMX-I with an equip section (W30, W31, decided by the operator). What the core says is cited, not
 repeated, and a VRMX-W may now carry a world form so it can lie in a scene and be taken (§5.6, §12.2; W32). A
 `.vrmxw` written to 0.17 is still a valid version 1 item. Details are expected to change as VRMX Studio and VRMXA
@@ -396,7 +397,7 @@ into the table.
 |---|---|---|---|
 | `spec-fit` | tops, bottoms, one-pieces, coats | FITTING.md §5: keep each point's place around the body and its distance from the skin | built (FITTING.md 0.3) |
 | `bones` | socks, shoes, gloves, body accessories; until Spec-fit, any garment brought in (§14) | follow the bones' positions and size (`wearAnchor.js`) | built |
-| `head` | hair | anchored to the head bone; follows its size. Brought in from a head of another size, it is first scaled to Spec's head (below) | built |
+| `head` | hair | anchored to the head bone; follows its size **and its shape** (W35, below). Brought in from a head of another size, it is first scaled to Spec's head (below) | built |
 | `pin` | accessories | child of one bone | built |
 
 For `spec-fit`, three more keys (FITTING.md §6):
@@ -411,6 +412,16 @@ For `spec-fit`, three more keys (FITTING.md §6):
   head centre to Spec's and scaled by the ratio of the heads' sizes (mean radius over mean radius),
   so short hair doesn't sink into a larger head or float off a smaller one. The bones are not
   scaled and keep Spec's bind matrices. The item records the ratio as `origin.headScale` (§11).
+- **Hair on a reshaped head** (W35). Where the character's head differs from Spec's (Face Shape, EDITS.md
+  §3.5), the hair moves with the skin: every point of it, its own joints (the spring chains) and the colliders
+  its springs use, along its direction from the head's centre by the same ratio of the new head to Spec's that
+  moves the face and the head part of the body mesh. So it keeps the gap to the scalp it had on Spec. A joint
+  keeps its rotation and scale; the skin's inverse bind matrices are written again so the moved points are where
+  the skin puts them at rest; a collider's radius scales with the head around it. It is done in the character's
+  `avatar.vrm` and in the app's live view alike, never in the item. Without it, measured on two hairstyles over 13
+  head edits, up to 63 % of the hair within 10 mm of the scalp went under the skin, by up to 16 mm; with it, under
+  1 %. (The same ratio can be measured from a head scan rather than read from the edits, for a head not made
+  from Spec; that is not yet part of this draft.) The person's own fine-tuning (VRMX-A §7.5) applies after it.
 - **The model is never changed.** `model.glb` always holds the Spec-fitted shape, and the item's
   fit rule is its own. Neither is altered by any character.
 - **Fit coordinates are computed, not stored** (W4): on first wear, then cached by the app.
@@ -721,6 +732,13 @@ checker and the fixtures follow 0.18 (§13).
 | **W32** | How does one file serve both the closet and a scene, when the closet needs Spec's bind space and the world needs a floor origin and colliders? | **A second model**, `world.glb`, in VRMX-I's world frame with its physics, named by `world.file`; the world sections at the top level name its nodes; `world.type` (default `pickup`) says what it is in the world, so `type` keeps its equip meaning. `model.glb` never carries physics, wearing never reads the world form, and it is not merged into `avatar.vrm` (§5.6, §12, §12.2). Works for worn items too: a shirt is shown folded, not in a T-pose. | One model and a `rest` matrix placing a pinned item's own nodes in the world: no second model, but worn items get no world form, and physics would sit in the model that is merged into the character. |
 | **W33** | What does the item core change for files already written? | Nothing: a 0.17 `.vrmxw` is a valid version 1 item. The core adds `madeWith` (item core IC4) as an optional key; unique node names stay conditional (item core IC5); VRMX-I's `extensionsRequired` rule is not applied to `model.glb` (§5). One check is new, that `model.glb` carries no physics extension (§13 Model), which 0.17's list of extensions already implied. The other way round, a 0.17 reader accepts a 0.18 file: `vrmxw.schema.json` allows unknown top-level and state keys, and the inventory rule (VRMX-A §3.5) asks only that `world.glb` be listed in `files`; it ignores the world form. | Apply VRMX-I's stricter rules and raise the version to 2. |
 | **W34** | Where does the state an item is put on in when taken live? | In the `take` verb's `to` (§5.6; VRMX-I I24). | A `takeState` key in `world`. |
+
+**Decided 2026-12-05, by the operator**, from VRMX Studio Web's Avatar Editor (its spike 1, `vrmx-studio`
+`Docs/plans/AVATAR-EDITOR-SPIKE-1-HAIR-FIT.md`): the drafts follow what VRMX Studio and VRMX Studio Web need.
+
+| | Question | Outcome | Alternative weighed |
+|---|---|---|---|
+| **W35** | Does hair follow the head's shape, or only its size? | **Its shape too.** The `head` method moves the hair, its chains and its colliders by the ratio the head shape moves the skin by (§7), in `avatar.vrm` and the live view; the person's fine-tuning is applied after, in the character's editor. | Only the head bone's size, as before, leaving the person to fix each hairstyle by hand on a reshaped head. |
 
 **Open:** whether a `.vrmxw` may say it lies in a scene but never enters a closet (VRMX-I §16, Q10;
 OPEN-ISSUES §6).

@@ -2,7 +2,7 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 7, as the editor implements it today (2026-11-13; §5's key clarified, and §3.1, §3.2, §3.7 and §6 settled from building the reference library, 2026-11-16; §3.2 and §3.7 clarified for layered skin, 2026-11-18, without a version raise; §3.2, §3.4, §3.7, §4 and §6 restated on this format's own grounds, 2026-11-26 (VRMX-A D38), without a version raise). This is a description of a
+**Status:** version 7, as the editor implements it today (2026-11-13; §5's key clarified, and §3.1, §3.2, §3.7 and §6 settled from building the reference library, 2026-11-16; §3.2 and §3.7 clarified for layered skin, 2026-11-18, without a version raise; §3.2, §3.4, §3.7, §4 and §6 restated on this format's own grounds, 2026-11-26 (VRMX-A D38), without a version raise; §3.5 says a worn hair piece moves with the head, 2026-12-05 (VRMX-W W35), without a version raise: the document is unchanged). This is a description of a
 working format, brought into the repository so the VRMX-A draft no longer depends on a document
 outside it. §7 lists what changed on the way in; everything else is the wording of the bundle
 version 3 specification.
@@ -181,6 +181,10 @@ scanned from the centre into a radius map, the blank egg is fitted to it, and ev
 and the head part of the body mesh moves along its direction from the centre to the shape asked for
 (the amounts are the reference library's own, estimated); the nose and cheek shapes then apply on top. Unknown names
 are ignored (and reported).
+
+A worn hair piece moves with the head: its points, spring chains and colliders go along their directions from the
+same centre by the same ratio (VRMX-W §7, the `head` method, W35), so it keeps its gap to the scalp. The nose and
+cheek shapes don't move it.
 
 ### 3.6 Applying the shapes
 
