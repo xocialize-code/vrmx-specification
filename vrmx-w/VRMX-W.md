@@ -2,8 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.19 (2026-12-05). Proposed as **item format version 1**. 0.19 has hair follow the head's shape as
-well as its size (§7, W35); no file changes. 0.18 rewrites the draft on the item
+**Status:** draft 0.20 (2026-12-06). Proposed as **item format version 1**. 0.20 proposes `origin.withHair`, which
+links a head accessory item to the hair it was made with (§11, W36, for review); no file changes. 0.19 has hair follow
+the head's shape as well as its size (§7, W35); no file changes. 0.18 rewrites the draft on the item
 core: a VRMX-W is a VRMX-I with an equip section (W30, W31, decided by the operator). What the core says is cited, not
 repeated, and a VRMX-W may now carry a world form so it can lie in a scene and be taken (§5.6, §12.2; W32). A
 `.vrmxw` written to 0.17 is still a valid version 1 item. Details are expected to change as VRMX Studio and VRMXA
@@ -574,6 +575,7 @@ from another model carries that model's metadata as its own `meta`.
 | `lift` | the donor's shoe lift taken out, in metres (§7.1) |
 | `headScale` | hair only: the ratio of Spec's head size to the donor's, applied when it was brought in (§7) |
 | `converted` | `true` when the source was a VRM 0.x, converted to 1.0 on a copy first |
+| `withHair` | an accessory pinned to the head that was made with a hairstyle: the `id` of that hair item (W36, proposed). An editor that changes the hair can then change this item with it, and a closet that changes hair can take it off with the old one |
 
 All are optional; writers may add keys of their own, which readers keep (§4) (W17).
 
@@ -739,6 +741,14 @@ checker and the fixtures follow 0.18 (§13).
 | | Question | Outcome | Alternative weighed |
 |---|---|---|---|
 | **W35** | Does hair follow the head's shape, or only its size? | **Its shape too.** The `head` method moves the hair, its chains and its colliders by the ratio the head shape moves the skin by (§7), in `avatar.vrm` and the live view; the person's fine-tuning is applied after, in the character's editor. | Only the head bone's size, as before, leaving the person to fix each hairstyle by hand on a reshaped head. |
+
+**Proposed, for review** (2026-12-06), from VRMX Studio Web's Avatar Editor (phase 1 step 6): the operator decided
+that accessories come with the hair, those on locks inside the hair item and those on the head in an accessory item of
+their own, worn and changed with the hair. The draft proposes how that pair is recorded.
+
+| | Question | Proposed | Alternative |
+|---|---|---|---|
+| **W36** | How does a closet know which accessory item goes with a hair? | **`origin.withHair` on the accessory item**: the hair item's `id` (§11). The closet entry copies `origin`, so a closet reads the pair without opening either file; an accessory made apart from any hair has no key and is worn on its own | A list of accessory ids on the hair item, which would have to be written again each time an accessory changed |
 
 **Open:** whether a `.vrmxw` may say it lies in a scene but never enters a closet (VRMX-I §16, Q10;
 OPEN-ISSUES §6).

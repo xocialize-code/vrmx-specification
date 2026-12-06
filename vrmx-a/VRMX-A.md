@@ -2,7 +2,7 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.38 (2026-11-30). Proposed as **bundle version 5**. This is a base to build Avatar
+**Status:** draft 0.39 (2026-12-06). Proposed as **bundle version 5**. This is a base to build Avatar
 Studio against; details are expected to change as the app is developed.
 **Builds on:** `vrmx-a/OUTLINE.md` (the section outline), `reference/VRMXA_ref.md` (bundle version 3: body,
 edits, items), `EDITS.md` (the edit document, version 7) and `FITTING.md` (Spec-fit, version 0.6).
@@ -987,11 +987,23 @@ Optional. An item with no `fitting` is fitted by its own rule with nothing adjus
 | `auto` | whether the automatic fit is on for this item (default `true`). It steers Spec-fit only: an app fitting by `bones` keeps it and ignores it |
 | `method` | the method used, when it isn't the item's own (`bones` while Spec-fit isn't available, for instance) |
 | `rule` | this character's overrides of the item's `ease` and `hemAnchor` (FITTING.md §5.4); like `auto`, used by Spec-fit only |
-| `adjust` | hand adjustments, applied after the automatic fit: `loose`, `size`, `up`, `forward`, `right` |
+| `adjust` | hand adjustments, applied after the automatic fit: `loose`, `size`, `up`, `forward`, `right`, and the turn, `tilt`, `turn`, `lean` |
 | `fitted` | optional: where the item's fitted shape is stored, below |
 
-- **`adjust`** is Outfit > Fit. Its five controls, their ranges and how they are applied are those
-  of the edit document's `items` (EDITS.md §5), which this replaces.
+- **`adjust`** is Outfit > Fit. Its first five controls, their ranges and how they are applied are
+  those of the edit document's `items` (EDITS.md §5), which this replaces.
+- **The turn** (added in draft 0.39, D41) is three controls in degrees, each from −10 to 10, default 0:
+  `tilt` about the model's X axis, `turn` about its Y axis, `lean` about its Z axis, each right-handed
+  in VRM 1.0's space (+Y up, +Z forward, +X the character's left). So a positive `tilt` tips the top
+  forward, a positive `turn` turns the front toward the character's left, and a positive `lean` tips
+  the top toward the character's right. Together they are one rotation, R = Ry(`turn`) · Rx(`tilt`) ·
+  Rz(`lean`), about the same centre as `size`. With every control, a point is moved as
+  p′ = centre + R · ((p + normal · `loose` − centre) · `size`) + (−`right`, `up`, `forward`). R
+  also turns the normals and the morph targets' deltas (which `size` scales).
+- **Only the meshes move.** The item's own joints (its spring chains) and colliders stay where the
+  automatic fit put them, for the moves as for the turn. That is why the turn is kept small.
+- **After the automatic fit** means after all of it: for the hair piece, after it follows the head's
+  shape (VRMX-W §7 `head`), so a live view and `avatar.vrm` agree.
 - The fine-tuning applies in every state of the item, whenever it is worn and whichever outfit it
   came from.
 - **Its centre** (for `size`) is the middle of the bounding box of the meshes the item's current
@@ -1606,6 +1618,12 @@ The same review clarified, without changing the format: the key of the old edit 
 rules (§3.5), `author`, `database` and the object form of section documents (§4), bringing earlier
 bundles forward (§1), the closet entry's `origin`, `source` and `thumbnail` (§7.4), tag characters
 (§8.3), clips' unknown fields (§8.4), and the face mesh's vertex count in the mouth example (§6.2).
+
+**Decided 2026-12-06, from building the Avatar Editor's fit gizmo** (phase 1 plan, step 6)
+
+| | Decision | Outcome |
+|---|---|---|
+| **D41** | How is an item turned on this body? | Three more `adjust` controls, `tilt`, `turn` and `lean`, in degrees from −10 to 10: one rotation about the fine-tuning's centre, after `size` and before the moves, turning the normals and morph deltas too. The item's joints and colliders don't move with the hand adjustments, so the range stays small. The hand adjustments come after the whole automatic fit, the hair's head follow included (§7.5). |
 
 **Open:** none in this draft. The item format's open items are in `vrmx-w/VRMX-W.md` §15.
 
