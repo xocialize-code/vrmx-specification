@@ -86,6 +86,7 @@
       "type": "array",
       "items": {
         "enum": [
+          "default",
           "happy",
           "angry",
           "sad",
@@ -98,7 +99,7 @@
       },
       "uniqueItems": true,
       "x-section": "VRMXA §10.1 Emotion vocabulary, §6.4, D42",
-      "x-rule": "a reply's states are the seven less default; relaxed and surprised, the earlier names, still read"
+      "x-rule": "a reply's states are the seven (default is always allowed); relaxed and surprised, the earlier names, still read"
     },
     "voice_id": {
       "type": [

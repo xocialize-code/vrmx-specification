@@ -848,13 +848,13 @@ face/body seam and the body's island seams. A clean-skin patch kept its colour m
 A character shows how it feels through its face, its eyes, its mouth and its voice. An **expression state** names
 one feeling for all of them at once, so an app sets one word and every part follows (D42). There are seven:
 
-| State | Face (VRM expression) | Fallback face, as weights of VRM's presets | Eye state asked for, by kind | Voice (audio profile label) | Animation slot |
+| State | Face (VRM expression) | Fallback face: VRM's presets, and the base's shapes where named | Eye state asked for, by kind | Voice (audio profile label) | Animation slot |
 |---|---|---|---|---|---|
 | `default` | preset `neutral` | neutral 1 | `standard` | `neutral` | — |
 | `happy` | preset `happy` | happy 1 | — | `happy` | `emote.happy` |
 | `angry` | preset `angry` | angry 1 | `angry` | `angry` | `emote.angry` |
 | `sad` | preset `sad` | sad 1 | — | `sad` | `emote.sad` |
-| `confused` | custom `confused` | neutral 1 | `confused` | `confused` | `emote.confused` |
+| `confused` | custom `confused` | neutral 1; on Spec also `BRW_Sorrow` 0.5 and `MTH_Small` 0.3 | `confused` | `confused` | `emote.confused` |
 | `love` | custom `love` | happy 0.6 | `love` | none; style `warm` | `emote.love` |
 | `scared` | custom `scared` | surprised 0.7, sad 0.3 | `surprised` | `afraid` | `emote.scared` |
 
@@ -909,9 +909,10 @@ says.
 
 - **Showing a state** means showing its face at its weight, its eye and mouth states, its blush and its slot, and
   passing its voice to whatever speaks. It needs no fitting, so any app can do it. Leaving it puts every part back.
-- **Parts that can't blend switch at 0.5.** An eye state or a mouth state is either shown or not: from a weight
-  above 0.5, as VRM's own `isBinary` does, unless a band says otherwise. The blush scales with the weight.
-- **A mouth state takes the mouth.** While a state's mouth state is shown, its face holds only shapes that don't move
+- **Parts that can't blend switch at 0.5** (D42c, proposed). An eye state or a mouth state is either shown or not:
+  from a weight above 0.5, as VRM's own `isBinary` does, unless a band says otherwise. The blush scales with the
+  weight.
+- **A mouth state takes the mouth** (D42d, proposed). While a state's mouth state is shown, its face holds only shapes that don't move
   the mouth: on Spec, a whole-face shape `Fcl_ALL_<X>` is shown as its brow and eye parts, `Fcl_BRW_<X>` and
   `Fcl_EYE_<X>` (`neutral` as `Fcl_EYE_Natural`). Speech still returns the mouth to its default first (§6.2), and
   the face stays in that form while the character speaks.
@@ -927,7 +928,9 @@ says.
 
 **Aliases.** People use many more words than seven: *shy*, *furious*, *nervous*. Every such word maps to one state
 and an intensity, and may carry a voice label of its own (*disgusted* is angry on the face and "disgusted" in the
-voice). The shared table is `vrmx-a/state-aliases.json` (format `vrmxa-state-aliases`), part of this specification.
+voice), or an eye kind of its own (*embarrassed* is love with the standard eyes and the blush; *admiring* asks for
+the `admiration` eyes). An alias's eye kind is used when the character has an eye state of that kind; otherwise the
+state's own eyes are. The shared table is `vrmx-a/state-aliases.json` (format `vrmxa-state-aliases`), part of this specification.
 An app may add words of its own on top of it. Aliases are not stored in a bundle: a bundle holds only the seven
 states, so it means the same in every app.
 
@@ -947,7 +950,11 @@ voice's style and to speech cues and gesture slots.
 **Tried.** In a copy of `spec.vrm` I wrote `confused` (`Fcl_ALL_Neutral` 1, `Fcl_BRW_Sorrow` 0.5, `Fcl_MTH_Small`
 0.3), `love` (`Fcl_ALL_Joy` 0.6) and `scared` (`Fcl_ALL_Surprised` 0.7, `Fcl_ALL_Sorrow` 0.3) as custom expressions.
 A VRM inspector read 17 expressions, the three marked custom, and no problems; plain three-vrm loaded it with all 17.
-Spec's own presets each drive one shape at weight 1, with every override `none`.
+Shown on the stage, the three faces read as meant and the mesh held together, `scared`'s two whole-face shapes
+included. Spec's own presets each drive one shape at weight 1, with every override `none`. Each of Spec's
+whole-face shapes is exactly its brow, eye and mouth shapes added together (`Fcl_ALL_Joy` is `Fcl_BRW_Joy` +
+`Fcl_EYE_Joy` + `Fcl_MTH_Joy`, to within 0.001 mm on every vertex, for all six), so dropping the mouth part leaves
+the rest of the face exactly as the whole shape had it.
 
 ## 7. Closet
 
@@ -1489,13 +1496,16 @@ One `persona` row and its example exchanges:
 - **Text only.** The persona shapes what the language model writes. It is never sent to a speech
   model: the voice is the reference clip (§9). ML[X]-Audio-Studio already works this way.
 - **Emotion vocabulary.** A reply may carry one expression state from `allowed_expressions`, and
-  `rest_expression` is the mood at rest: the seven states of §6.4, which every compliant app can show
-  (`allowed_expressions` leaves out `default`). Each state names its voice label, so the same word goes
-  to the speech engine. Gestures are asked for by animation slot name (§8.2).
+  `rest_expression` is the mood at rest: the seven states of §6.4, which every compliant app can show.
+  `default` is always allowed, listed or not, since it is where a character returns. Each state names its
+  voice label, so the same word goes to the speech engine. Gestures are asked for by animation slot name
+  (§8.2).
 - **Earlier names still read.** Before D42 these fields held VRM's preset names. A reader takes
   `neutral` and `relaxed` as `default` and `surprised` as `scared`; `happy`, `angry` and `sad` are
-  unchanged. The database keeps its schema 1 defaults, `neutral` and the five presets (§12, D29), and
-  they read the same way. Writers write state names.
+  unchanged. The database keeps its schema 1 defaults (§12, D29): `rest_expression` `neutral` reads as
+  `default`, and an `allowed_expressions` that is exactly the old default list, the five presets, reads as
+  all seven states, since it meant everything a character could show when it was written (D42i, proposed).
+  Writers write state names.
 - **Exchange form.** The same fields written as one JSON object are how a core persona is imported,
   exported or handed to an app with no SQLite: `{ "format": "vrmxa-persona", "version": 1, …the
   persona row's fields…, "examples": [ { "user": "…", "character": "…" } ], "updated": "…" }`.
@@ -1757,8 +1767,9 @@ bundles forward (§1), the closet entry's `origin`, `source` and `thumbnail` (§
 | D42d | A mouth state takes the mouth: the face drops to its brow and eye shapes | the mouth state laid over the whole face, which §6.2 rules out |
 | D42e | The blush is not written into `avatar.vrm` yet. When it is: a small cheek mesh with its own MToon material, made visible by a VRM colour bind on `love` | leave it out of `avatar.vrm` for good; plain VRM apps show love without a blush |
 | D42f | `emote.confused`, `emote.love` and `emote.scared` enter the slot list directly, since the states are decided | `x-` names first, as D6 has new slots begin |
-| D42g | The alias table's intensities and voice labels as `vrmx-a/state-aliases.json` gives them | — (each row may be changed) |
+| D42g | The alias table's intensities, voice labels and eye kinds as `vrmx-a/state-aliases.json` gives them | — (each row may be changed) |
 | D42h | Eye states stay in `eyes.json` as the library a state picks from; a state's own eye art may also sit in its folder | every state's eye art moves into its folder |
+| D42i | The database's old default list of five presets reads as all seven states | read it literally: happy, angry, sad, default and scared, so `confused` and `love` must be listed to be used |
 
 **Open:** none in this draft. The item format's open items are in `vrmx-w/VRMX-W.md` §15.
 

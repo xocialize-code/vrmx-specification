@@ -57,6 +57,10 @@
           },
           "voice": {
             "type": "string"
+          },
+          "eyes": {
+            "type": "string",
+            "x-rule": "an eye kind (VRMXA §6.1) this word asks for, used when the character has one"
           }
         },
         "additionalProperties": false
