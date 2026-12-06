@@ -2,7 +2,7 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.40 (2026-12-06). Proposed as **bundle version 5**. This is a base to build Avatar
+**Status:** draft 0.41 (2026-12-06). Proposed as **bundle version 5**. This is a base to build Avatar
 Studio against; details are expected to change as the app is developed.
 **Builds on:** `vrmx-a/OUTLINE.md` (the section outline), `reference/VRMXA_ref.md` (bundle version 3: body,
 edits, items), `EDITS.md` (the edit document, version 7) and `FITTING.md` (Spec-fit, version 0.6).
@@ -900,12 +900,27 @@ says.
 | `face.expressions` | VRM expressions to show, as name → weight: the base's own, a preset (`neutral` for `default`) or a custom expression the base model itself has. Not another state's custom expression, which is itself written from a face |
 | `face.morphs` | the base's own face shapes to add, as shape → weight, named as in the edit document (as for an eye state, §6.1) |
 | `face.isBinary`, `face.overrideBlink`, `face.overrideLookAt`, `face.overrideMouth` | as VRM 1.0 defines them for an expression. Absent, they are `false` and `none` |
-| `eyes` | an eye state from `eyes.json`: its name, or `{ "kind": "<kind>" }` (§6.1). Or the state's own art, `{ "baked": { <target>: <path> }, "hide": [ … ] }`, as an eye state holds it. Absent, the eye state of the table's kind if the character has one, else the default eyes |
+| `eyes` | an eye state from `eyes.json`: its name, or `{ "kind": "<kind>" }` (§6.1). Or the state's own eyes: an eyes document in its folder, `{ "file": "appearance/states/<state>/eyes.json" }` (below, D43), or its finished art alone, `{ "baked": { <target>: <path> }, "hide": [ … ] }`, as an eye state holds it. Absent, the eye state of the table's kind if the character has one, else the default eyes |
 | `mouth` | a mouth state from `mouth.json`, by name (§6.2). Absent, none |
 | `blush` | how strongly the blush shows, 0 to 1, in the colour and place the edit document gives it (EDITS §3.7). Absent, as the character is |
 | `voice` | how lines are spoken in this state: the audio profile's emotion (`label`, `description`, `intensity`) and its `style` (the media engine's audio profile: [xocialize/media-engine-spec](https://github.com/xocialize/media-engine-spec), `spec/profiles/audio.md` §2.1). Absent, the table's label |
 | `slot` | the animation slot played when the state is set for a moment (§8.2). Absent, the table's |
 | `bands.low`, `bands.high` | the state below 0.4 and above 0.75: keys given here replace the state's own, and `null` removes one. *Annoyed* and *furious* can then look different |
+
+**A state's own eyes document** (D43). A state's eyes may be made with the same tools as the character's own, and kept
+editable: an eyes document (§6.1, format `vrmxa-eyes` version 1) in the state's folder, which `eyes` (or a band's
+`eyes`) names as `{ "file": <path> }`. The state itself usually uses `appearance/states/<state>/eyes.json`, a band
+another name in the same folder (`eyes-high.json`).
+
+- It holds **one eye state, `default`**, which is what the state shows: its layers, its finished textures in `baked`,
+  what it hides and its `morphs`, as §6.1 says for any eye state. Its `targets`, `size` and `eyes` are the base's, as
+  in `eyes.json`, and it has fills of its own.
+- **Every picture it names sits in the state's folder**, named by content (rule 2 of §2), so a state is one folder.
+- **Showing it** puts its finished textures on the materials its `targets` name. A target it leaves out shows the
+  character's own default eyes.
+- It is never written into `avatar.vrm`, and `eyes.json` doesn't list it: it belongs to the state.
+- A reader that doesn't know this form shows the eye state of the table's kind, as for an `eyes` that names an eye
+  state the character doesn't have.
 
 - **Showing a state** means showing its face at its weight, its eye and mouth states, its blush and its slot, and
   passing its voice to whatever speaks. It needs no fitting, so any app can do it. Leaving it puts every part back.
@@ -1758,6 +1773,8 @@ bundles forward (§1), the closet entry's `origin`, `source` and `thumbnail` (§
 |---|---|---|
 | **D42** | How does a character show a feeling, and what is it called? | Seven **expression states**: `default`, `happy`, `angry`, `sad`, `confused`, `love` and `scared`, each a folder in the bundle holding its config and textures (§6.4). Every other word is an **alias** of one state with an intensity (*furious* is angry at 1; *embarrassed* and *shy* are love; *surprised* is scared, *amazed* happy; *relaxed* and *calm* are the calm side of default); aliases live in this specification and in apps, not in bundles. **Extend VRM rather than invent:** each state's face is a VRM expression, `confused`, `love` and `scared` are written into `avatar.vrm` as custom expressions, and VRM's weight, override fields and 0.5 threshold are used as VRM defines them. Closes OPEN-ISSUES G12 for still faces and G20's one-look-for-several-parts. |
 
+| **D43** | Where does a state keep eyes made for it, so they stay editable? | In the state's folder, as an eyes document: the state's eyes made with the same tools as the character's (presets, colours, layers) are written to `appearance/states/<state>/eyes.json`, format `vrmxa-eyes`, with its pictures beside it, and the state names it as `eyes: { "file": … }` (§6.4). The editor sets a state, then uses its usual tools, and what they make is saved into that state's folder. Eye states in `eyes.json`, by name or by kind, and `{ baked, hide }` still read. Decided 2026-12-06 by the operator ("Yes, eyes.json there"). |
+
 **Proposed for review** (how D42 is written; each has the alternative named)
 
 | | Proposal | Alternative |
@@ -1769,7 +1786,7 @@ bundles forward (§1), the closet entry's `origin`, `source` and `thumbnail` (§
 | D42e | The blush is not written into `avatar.vrm` yet. When it is: a small cheek mesh with its own MToon material, made visible by a VRM colour bind on `love` | leave it out of `avatar.vrm` for good; plain VRM apps show love without a blush |
 | D42f | `emote.confused`, `emote.love` and `emote.scared` enter the slot list directly, since the states are decided | `x-` names first, as D6 has new slots begin |
 | D42g | The alias table's intensities, voice labels and eye kinds as `vrmx-a/state-aliases.json` gives them | — (each row may be changed) |
-| D42h | Eye states stay in `eyes.json` as the library a state picks from; a state's own eye art may also sit in its folder | every state's eye art moves into its folder |
+| D42h | Eye states stay in `eyes.json` as the library a state picks from; a state's own eye art may also sit in its folder | every state's eye art moves into its folder. *The operator settled how a state's own eyes are kept: D43* |
 | D42i | The database's old default list of five presets reads as all seven states | read it literally: happy, angry, sad, default and scared, so `confused` and `love` must be listed to be used |
 
 **Open:** none in this draft. The item format's open items are in `vrmx-w/VRMX-W.md` §15.
