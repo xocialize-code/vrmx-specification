@@ -13,6 +13,8 @@ written (VRMX-A D36, VRMX-W W28, FITTING §12.3) and the appearance editors' lay
 | [`vrmxa-eyes.schema.json`](vrmxa-eyes.schema.json) | eye states and their layers over the six eye targets, `appearance/eyes/eyes.json` | VRMX-A §6.0, §6.1 |
 | [`vrmxa-mouth.schema.json`](vrmxa-mouth.schema.json) | mouth states, `appearance/mouth/mouth.json` | VRMX-A §6.0, §6.2 |
 | [`vrmxa-skin.schema.json`](vrmxa-skin.schema.json) | the skin's layers, `appearance/skin/skin.json` | VRMX-A §6.0, §6.3 |
+| [`vrmxa-state.schema.json`](vrmxa-state.schema.json) | an expression state, `appearance/states/<state>/state.json` | VRMX-A §6.4, D42 |
+| [`vrmxa-state-aliases.schema.json`](vrmxa-state-aliases.schema.json) | the shared alias table of expression states, `vrmx-a/state-aliases.json` | VRMX-A §6.4, D42 |
 | [`vrmxa-closet.schema.json`](vrmxa-closet.schema.json) | the closet document, `closet/closet.json` | VRMX-A §7.3–§7.5 |
 | [`vrmxa-animations.schema.json`](vrmxa-animations.schema.json) | clips and sets, `animations/animations.json` | VRMX-A §8 |
 | [`vrmxa-motion-edit.schema.json`](vrmxa-motion-edit.schema.json) | a corrected clip's edit document: only its `format` and `version`, since its contents are the writing app's (OPEN-ISSUES G18) | VRMX-A §8.4, D34 |

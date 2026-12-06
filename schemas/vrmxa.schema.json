@@ -269,6 +269,25 @@
                 },
                 "skin": {
                   "$ref": "#/$defs/docRef"
+                },
+                "states": {
+                  "type": "object",
+                  "propertyNames": {
+                    "enum": [
+                      "default",
+                      "happy",
+                      "angry",
+                      "sad",
+                      "confused",
+                      "love",
+                      "scared"
+                    ]
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/docRef"
+                  },
+                  "x-section": "VRMXA §4, §6.4, D42",
+                  "x-rule": "states names each state's document, by the state's name"
                 }
               }
             }

@@ -68,14 +68,19 @@
     },
     "rest_expression": {
       "enum": [
-        "neutral",
+        "default",
         "happy",
         "angry",
         "sad",
+        "confused",
+        "love",
+        "scared",
+        "neutral",
         "relaxed",
         "surprised"
       ],
-      "x-rule": "the face at rest is neutral or one of VRM 1.0's five emotions"
+      "x-rule": "the mood at rest is one of the seven states; neutral, relaxed and surprised, the earlier names, still read",
+      "x-section": "VRMXA §10.1, §6.4, D42"
     },
     "allowed_expressions": {
       "type": "array",
@@ -84,13 +89,16 @@
           "happy",
           "angry",
           "sad",
+          "confused",
+          "love",
+          "scared",
           "relaxed",
           "surprised"
         ]
       },
       "uniqueItems": true,
-      "x-section": "VRMXA §10.1 Emotion vocabulary",
-      "x-rule": "a reply's emotions are VRM 1.0's five emotion presets"
+      "x-section": "VRMXA §10.1 Emotion vocabulary, §6.4, D42",
+      "x-rule": "a reply's states are the seven less default; relaxed and surprised, the earlier names, still read"
     },
     "voice_id": {
       "type": [

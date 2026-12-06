@@ -2,7 +2,7 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.39 (2026-12-06). Proposed as **bundle version 5**. This is a base to build Avatar
+**Status:** draft 0.40 (2026-12-06). Proposed as **bundle version 5**. This is a base to build Avatar
 Studio against; details are expected to change as the app is developed.
 **Builds on:** `vrmx-a/OUTLINE.md` (the section outline), `reference/VRMXA_ref.md` (bundle version 3: body,
 edits, items), `EDITS.md` (the edit document, version 7) and `FITTING.md` (Spec-fit, version 0.6).
@@ -50,7 +50,8 @@ the editing library settled how `avatar.vrm` is written without the closet and w
 appearance editors share one layer system that ends in the base's own textures, the skin is layered,
 skin under worn items may be hidden in `avatar.vrm`, and the files have their own identifiers (D37,
 2026-11-18). A missing version means version 1, and a few editing rules are restated on this format's own
-grounds (D38, 2026-11-26). Nothing is open in this draft.
+grounds (D38, 2026-11-26). A character has seven expression states, each built on a VRM expression and kept in a folder of its
+own, and the many words for feelings are aliases of them (D42, 2026-12-06). Nothing is open in this draft.
 
 ---
 
@@ -173,6 +174,8 @@ Name.vrmxa
 │   ├── mouth/mouth.json            mouth states (format vrmxa-mouth, §6.2)
 │   ├── mouth/shapes/<sha12>.bin    a state's shape, as offsets from the default face mesh
 │   ├── skin/skin.json              the skin's layers (format vrmxa-skin, §6.3)
+│   ├── states/<state>/state.json   an expression state: face, eyes, mouth, blush, voice (format vrmxa-state, §6.4)
+│   ├── states/<state>/<sha12>.png  textures that state brings
 │   ├── layers/<sha12>.png          the working pictures of every layered editor, named by content (§6.0)
 │   └── baked/<sha12>.png           finished textures: each state's, and each layered default (§6.0)
 ├── closet/
@@ -283,7 +286,8 @@ sheet needs both (D37, closing open issue G14).
                     "measurements": { "file": "appearance/measurements.json", "format": "vrm-body-measurements", "version": 1 },
                     "eyes": { "file": "appearance/eyes/eyes.json", "format": "vrmxa-eyes", "version": 1 },
                     "mouth": { "file": "appearance/mouth/mouth.json", "format": "vrmxa-mouth", "version": 1 },
-                    "skin": { "file": "appearance/skin/skin.json", "format": "vrmxa-skin", "version": 1 } },
+                    "skin": { "file": "appearance/skin/skin.json", "format": "vrmxa-skin", "version": 1 },
+                    "states": { "angry": { "file": "appearance/states/angry/state.json", "format": "vrmxa-state", "version": 1 } } },
     "closet":     { "version": 1, "file": "closet/closet.json", "vrmxw": 1 },
     "animations": { "version": 1, "file": "animations/animations.json" },
     "voice":      { "version": 1, "file": "voice/voices.json" },
@@ -483,6 +487,7 @@ closet items.*
 | **Eye art and eye states** | `appearance/eyes/eyes.json` | §6.1 |
 | **Mouth states** | `appearance/mouth/` | §6.2 |
 | **Skin layers** | `appearance/skin/skin.json` | new, §6.3 |
+| **Expression states** | `appearance/states/<state>/` | seven, each built on a VRM expression, §6.4 |
 | **Body measurements** | `appearance/measurements.json` | new, below |
 
 **Hair** (D4, decided). Hair is chosen once, in Appearance, and is fitted onto `avatar.vrm`. It
@@ -838,6 +843,112 @@ reached a darker, a lighter and a blue skin from Spec's art while keeping its li
 material factor could only darken. A stroke painted through both textures stayed continuous across the
 face/body seam and the body's island seams. A clean-skin patch kept its colour match only below the tone.
 
+### 6.4 Expression states
+
+A character shows how it feels through its face, its eyes, its mouth and its voice. An **expression state** names
+one feeling for all of them at once, so an app sets one word and every part follows (D42). There are seven:
+
+| State | Face (VRM expression) | Fallback face, as weights of VRM's presets | Eye state asked for, by kind | Voice (audio profile label) | Animation slot |
+|---|---|---|---|---|---|
+| `default` | preset `neutral` | neutral 1 | `standard` | `neutral` | — |
+| `happy` | preset `happy` | happy 1 | — | `happy` | `emote.happy` |
+| `angry` | preset `angry` | angry 1 | `angry` | `angry` | `emote.angry` |
+| `sad` | preset `sad` | sad 1 | — | `sad` | `emote.sad` |
+| `confused` | custom `confused` | neutral 1 | `confused` | `confused` | `emote.confused` |
+| `love` | custom `love` | happy 0.6 | `love` | none; style `warm` | `emote.love` |
+| `scared` | custom `scared` | surprised 0.7, sad 0.3 | `surprised` | `afraid` | `emote.scared` |
+
+**Built on VRM's expressions.** Each state is first a VRM 1.0 expression, and VRMX-A adds only what VRM has no
+place for:
+
+- **The face is a VRM expression.** `default`, `happy`, `angry` and `sad` are VRM presets (`default` is VRM's
+  `neutral`). `confused`, `love` and `scared` are written into `avatar.vrm` as VRM custom expressions with exactly
+  those names, so any VRM app can show all seven faces (rule 8 of §2). VRM's `relaxed` and `surprised` presets stay
+  in `avatar.vrm`; they are faces a state may use, not states.
+- **Intensity is the expression's weight**, 0 to 1. A state set at 0.3 shows its face at weight 0.3.
+- **Blinking, gaze and speech follow VRM.** A state's face carries VRM's `overrideBlink`, `overrideLookAt`,
+  `overrideMouth` and `isBinary`, with VRM's meaning (VRM 1.0, *expressions*, "Procedural override").
+- **What VRM has no place for** stays VRMX-A's own: the eye state, the mouth state, the blush, the voice and the
+  animation slot. A plain VRM app shows the face alone.
+
+**Stored as a folder per state.** `appearance/states/<state>/state.json`, format `vrmxa-state`, says what each part
+does in that state. Textures the state brings sit in the same folder, named by content (rule 2 of §2). Every
+folder is optional: a state without one shows its fallback face and asks for its eye state by kind, as the table
+says.
+
+```json
+{
+  "format": "vrmxa-state", "version": 1,
+  "state": "angry",
+  "face": { "expressions": { "angry": 1 }, "morphs": { "BRW_Angry": 0.2 },
+            "overrideBlink": "none", "overrideLookAt": "none", "overrideMouth": "blend" },
+  "eyes": "glare",
+  "mouth": "scowl",
+  "blush": 0,
+  "voice": { "label": "angry", "intensity": 0.7, "style": "serious" },
+  "slot": "emote.angry",
+  "bands": {
+    "low":  { "eyes": null, "mouth": null, "voice": { "label": "angry", "intensity": 0.3 } },
+    "high": { "eyes": { "baked": { "iris": "appearance/states/angry/7d1e0c94b2a6.png" }, "hide": ["highlight"] } }
+  }
+}
+```
+
+| Key | Meaning |
+|---|---|
+| `state` | one of the seven; the same as the folder's name |
+| `face.expressions` | VRM expressions in `avatar.vrm` to show, as name → weight. A preset or another state's custom expression |
+| `face.morphs` | the base's own face shapes to add, as shape → weight, named as in the edit document (as for an eye state, §6.1) |
+| `face.isBinary`, `face.overrideBlink`, `face.overrideLookAt`, `face.overrideMouth` | as VRM 1.0 defines them for an expression. Absent, they are `false` and `none` |
+| `eyes` | an eye state from `eyes.json`: its name, or `{ "kind": "<kind>" }` (§6.1). Or the state's own art, `{ "baked": { <target>: <path> }, "hide": [ … ] }`, as an eye state holds it. Absent, the eye state of the table's kind if the character has one, else the default eyes |
+| `mouth` | a mouth state from `mouth.json`, by name (§6.2). Absent, none |
+| `blush` | how strongly the blush shows, 0 to 1, in the colour and place the edit document gives it (EDITS §3.7). Absent, as the character is |
+| `voice` | how lines are spoken in this state: the audio profile's emotion (`label`, `description`, `intensity`) and its `style` (the media engine's audio profile: [xocialize/media-engine-spec](https://github.com/xocialize/media-engine-spec), `spec/profiles/audio.md` §2.1). Absent, the table's label |
+| `slot` | the animation slot played when the state is set for a moment (§8.2). Absent, the table's |
+| `bands.low`, `bands.high` | the state below 0.4 and above 0.75: keys given here replace the state's own, and `null` removes one. *Annoyed* and *furious* can then look different |
+
+- **Showing a state** means showing its face at its weight, its eye and mouth states, its blush and its slot, and
+  passing its voice to whatever speaks. It needs no fitting, so any app can do it. Leaving it puts every part back.
+- **Parts that can't blend switch at 0.5.** An eye state or a mouth state is either shown or not: from a weight
+  above 0.5, as VRM's own `isBinary` does, unless a band says otherwise. The blush scales with the weight.
+- **A mouth state takes the mouth.** While a state's mouth state is shown, its face holds only shapes that don't move
+  the mouth: on Spec, a whole-face shape `Fcl_ALL_<X>` is shown as its brow and eye parts, `Fcl_BRW_<X>` and
+  `Fcl_EYE_<X>` (`neutral` as `Fcl_EYE_Natural`). Speech still returns the mouth to its default first (§6.2), and
+  the face stays in that form while the character speaks.
+- **An eye state's `morphs` add to the face's**, as VRM adds the binds of expressions shown together.
+- **Held or for a moment** is the app's choice. A held state is the character's mood until another is set; the
+  persona's `rest_expression` is the mood at rest (§10.1). A state set for a moment plays its slot and returns to
+  the mood.
+- **Writing `avatar.vrm`.** Each state's face is written as its VRM expression: `face.expressions` resolved to the
+  presets' own binds times their weights, plus `face.morphs`, with the override fields as given. A writer replaces
+  `confused`, `love` and `scared` in `expressions.custom` and leaves other custom expressions alone. The blush is not
+  written yet (D42, proposed).
+- **A reader that doesn't know states** ignores the folders, and a writer keeps them byte for byte (rule 5 of §2).
+
+**Aliases.** People use many more words than seven: *shy*, *furious*, *nervous*. Every such word maps to one state
+and an intensity, and may carry a voice label of its own (*disgusted* is angry on the face and "disgusted" in the
+voice). The shared table is `vrmx-a/state-aliases.json` (format `vrmxa-state-aliases`), part of this specification.
+An app may add words of its own on top of it. Aliases are not stored in a bundle: a bundle holds only the seven
+states, so it means the same in every app.
+
+| State | Some aliases, with their default intensity |
+|---|---|
+| `default` | neutral 0, calm, relaxed, content, serene; bored, unimpressed (voice "cold"); sleepy, tired |
+| `happy` | glad 0.5, smiling 0.5, cheerful 0.6, beaming 0.8, ecstatic 1; excited (voice "excited"); amazed 0.7 (voice "surprised"); smug, proud |
+| `angry` | annoyed 0.3, irritated 0.3, frustrated 0.5, mad 0.6, fuming 0.9, furious 1; disgusted (voice "disgusted"); determined |
+| `sad` | wistful 0.3, melancholic 0.4 (voice "melancholic"), disappointed 0.4, tearful 0.8, depressed 0.9, heartbroken 1 |
+| `confused` | unsure 0.3, puzzled 0.5, zoned out 0.7, bewildered 0.8, dazed 1 |
+| `love` | fond 0.4, affectionate 0.5, adoring 0.7, smitten 0.9; admiring, impressed (voice "admiring"); embarrassed, shy 0.4, flustered 0.8, mortified 1 (voice "embarrassed") |
+| `scared` | uneasy 0.2, nervous 0.3, worried 0.3, afraid 0.6, terrified 1; surprised 0.6, startled 0.7, shocked 1 (voice "surprised") |
+
+Voice styles (*whisper*, *gently*, *warmly*) and cues (*laughs*, *sighs*, *gasps*) are not states. They go to the
+voice's style and to speech cues and gesture slots.
+
+**Tried.** In a copy of `spec.vrm` I wrote `confused` (`Fcl_ALL_Neutral` 1, `Fcl_BRW_Sorrow` 0.5, `Fcl_MTH_Small`
+0.3), `love` (`Fcl_ALL_Joy` 0.6) and `scared` (`Fcl_ALL_Surprised` 0.7, `Fcl_ALL_Sorrow` 0.3) as custom expressions.
+A VRM inspector read 17 expressions, the three marked custom, and no problems; plain three-vrm loaded it with all 17.
+Spec's own presets each drive one shape at weight 1, with every override `none`.
+
 ## 7. Closet
 
 *Outline: tops, bottoms, shoes and accessories fitted to the model, with metadata about the
@@ -1093,7 +1204,7 @@ at random).
 | Posture | `sit`, `sitIdle`, `stand` |
 | Conversation | `talk`, `listen`, `think` |
 | Gestures | `greet`, `nod`, `shake`, `shrug`, `point`, `laugh`, `bow`, `clap` |
-| Emotion | `emote.happy`, `emote.angry`, `emote.sad`, `emote.relaxed`, `emote.surprised` |
+| Emotion | `emote.happy`, `emote.angry`, `emote.sad`, `emote.relaxed`, `emote.surprised`, `emote.confused`, `emote.love`, `emote.scared` |
 | Item use | `equip`, `unequip`, `use` |
 | App's own | `x-<vendor>.<name>` |
 
@@ -1101,7 +1212,8 @@ at random).
   character whose only sets were brought by items has no default set until it makes one, and the
   brought sets play over the player's own idle. A reader warns about it rather than refusing.
 - This list is the starting vocabulary (D6, decided). New slots begin as `x-` names, and the ones
-  that stick are promoted into it.
+  that stick are promoted into it. `emote.confused`, `emote.love` and `emote.scared` came in with the expression
+  states (§6.4, D42).
 - **A reader ignores a slot it doesn't know** (neither in this list nor an `x-` name), and may warn.
 
 ### 8.3 Choosing a set from what is equipped
@@ -1371,15 +1483,19 @@ One `persona` row and its example exchanges:
 | `personality`, `traits` | how they behave, in prose and as a short list |
 | `speech_style`, `languages` | how they talk |
 | `persona_example` rows | short exchanges that show the voice on the page |
-| `rest_expression`, `allowed_expressions` | the face at rest and the emotions a reply may carry |
+| `rest_expression`, `allowed_expressions` | the mood at rest and the states a reply may carry (§6.4) |
 | `voice_id` | the voice in `voices.json` this persona speaks with |
 
 - **Text only.** The persona shapes what the language model writes. It is never sent to a speech
   model: the voice is the reference clip (§9). ML[X]-Audio-Studio already works this way.
-- **Emotion vocabulary.** A reply may carry one emotion from `allowed_expressions`. These are VRM
-  1.0's five emotion presets, which Spec has, so every compliant app can show them. Gestures are
-  asked for by animation slot name (§8.2). The same word can go to the speech engine: IndexTTS and
-  Qwen3-TTS take `happy`, `angry`, `sad` and `surprised` as they are, and `relaxed` is their `calm`.
+- **Emotion vocabulary.** A reply may carry one expression state from `allowed_expressions`, and
+  `rest_expression` is the mood at rest: the seven states of §6.4, which every compliant app can show
+  (`allowed_expressions` leaves out `default`). Each state names its voice label, so the same word goes
+  to the speech engine. Gestures are asked for by animation slot name (§8.2).
+- **Earlier names still read.** Before D42 these fields held VRM's preset names. A reader takes
+  `neutral` and `relaxed` as `default` and `surprised` as `scared`; `happy`, `angry` and `sad` are
+  unchanged. The database keeps its schema 1 defaults, `neutral` and the five presets (§12, D29), and
+  they read the same way. Writers write state names.
 - **Exchange form.** The same fields written as one JSON object are how a core persona is imported,
   exported or handed to an app with no SQLite: `{ "format": "vrmxa-persona", "version": 1, …the
   persona row's fields…, "examples": [ { "user": "…", "character": "…" } ], "updated": "…" }`.
@@ -1624,6 +1740,25 @@ bundles forward (§1), the closet entry's `origin`, `source` and `thumbnail` (§
 | | Decision | Outcome |
 |---|---|---|
 | **D41** | How is an item turned on this body? | Three more `adjust` controls, `tilt`, `turn` and `lean`, in degrees from −10 to 10: one rotation about the fine-tuning's centre, after `size` and before the moves, turning the normals and morph deltas too. The item's joints and colliders don't move with the hand adjustments, so the range stays small. The hand adjustments come after the whole automatic fit, the hair's head follow included (§7.5). |
+
+**Decided 2026-12-06 by the operator, from the expressions proposal** (VRMX Studio's Avatar Editor work)
+
+| | Decision | Outcome |
+|---|---|---|
+| **D42** | How does a character show a feeling, and what is it called? | Seven **expression states**: `default`, `happy`, `angry`, `sad`, `confused`, `love` and `scared`, each a folder in the bundle holding its config and textures (§6.4). Every other word is an **alias** of one state with an intensity (*furious* is angry at 1; *embarrassed* and *shy* are love; *surprised* is scared, *amazed* happy; *relaxed* and *calm* are the calm side of default); aliases live in this specification and in apps, not in bundles. **Extend VRM rather than invent:** each state's face is a VRM expression, `confused`, `love` and `scared` are written into `avatar.vrm` as custom expressions, and VRM's weight, override fields and 0.5 threshold are used as VRM defines them. Closes OPEN-ISSUES G12 for still faces and G20's one-look-for-several-parts. |
+
+**Proposed for review** (how D42 is written; each has the alternative named)
+
+| | Proposal | Alternative |
+|---|---|---|
+| D42a | The path `appearance/states/<state>/state.json`, listed in the manifest as `appearance.states.<state>` | one `appearance/states/states.json` for all seven, with only textures in the folders |
+| D42b | `state.json`'s face names VRM expressions and face shapes by name, with VRM's override fields; the writer resolves them to `avatar.vrm`'s binds | VRM's own `morphTargetBinds` (node and morph indices), which change whenever `avatar.vrm` is written again |
+| D42c | Two bands, below 0.4 and above 0.75, that replace keys | a list of thresholds of the author's choosing |
+| D42d | A mouth state takes the mouth: the face drops to its brow and eye shapes | the mouth state laid over the whole face, which §6.2 rules out |
+| D42e | The blush is not written into `avatar.vrm` yet. When it is: a small cheek mesh with its own MToon material, made visible by a VRM colour bind on `love` | leave it out of `avatar.vrm` for good; plain VRM apps show love without a blush |
+| D42f | `emote.confused`, `emote.love` and `emote.scared` enter the slot list directly, since the states are decided | `x-` names first, as D6 has new slots begin |
+| D42g | The alias table's intensities and voice labels as `vrmx-a/state-aliases.json` gives them | — (each row may be changed) |
+| D42h | Eye states stay in `eyes.json` as the library a state picks from; a state's own eye art may also sit in its folder | every state's eye art moves into its folder |
 
 **Open:** none in this draft. The item format's open items are in `vrmx-w/VRMX-W.md` §15.
 

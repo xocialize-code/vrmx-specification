@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xocialize-code/vrmxa-spec/raw/main/schemas/vrmxa-state-aliases.schema.json",
+  "title": "The shared alias table of expression states (vrmx-a/state-aliases.json), format vrmxa-state-aliases version 1",
+  "description": "VRMXA §6.4, D42. Each word maps to one of the seven states, with a default intensity and, optionally, a voice label of its own.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "aliases"
+  ],
+  "properties": {
+    "format": {
+      "const": "vrmxa-state-aliases"
+    },
+    "version": {
+      "const": 1
+    },
+    "aliases": {
+      "type": "object",
+      "propertyNames": {
+        "not": {
+          "enum": [
+            "default",
+            "happy",
+            "angry",
+            "sad",
+            "confused",
+            "love",
+            "scared"
+          ]
+        },
+        "x-rule": "a state's own name is not an alias"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "state",
+          "intensity"
+        ],
+        "properties": {
+          "state": {
+            "enum": [
+              "default",
+              "happy",
+              "angry",
+              "sad",
+              "confused",
+              "love",
+              "scared"
+            ]
+          },
+          "intensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "voice": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

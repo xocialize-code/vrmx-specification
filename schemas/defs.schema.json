@@ -216,6 +216,9 @@
             "emote.sad",
             "emote.relaxed",
             "emote.surprised",
+            "emote.confused",
+            "emote.love",
+            "emote.scared",
             "equip",
             "unequip",
             "use"
