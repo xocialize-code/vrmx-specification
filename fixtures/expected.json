@@ -12,10 +12,10 @@
       "sha256": "97e7e0fa86ac3b32aadbe3d6e22bc07c0c0151feff763b48b6781b7e4a1efb8b"
     },
     "characters/full.vrmxa": {
-      "what": "\"Mira\", every section: the edit document (face, body, drawn hair), measurements of the edited body, eye states over the six eye targets (fill, mask, image layers; confused hiding the highlight; squint made from default; smitten, of kind love, given as a finished texture alone), skin layers (a tone on both skin textures, a mark on the body); avatar.vrm carries the default eye set and the layered skin, flattened (§6.0), mouth states (offsets with layers and a baked lip patch recording the skin it was flattened over; shapes), pictures in appearance/layers/ and appearance/baked/, a closet of eight items with a Spec-fitted top and trousers, boots with lift, a sword stowed, a hair piece, fine-tuning, two outfits, a staff that brought its set and clip, a restricted hat as a spare; animations with a corrected clip, its edit document and groundedFor; a designed voice with madeWith and its clip's word timings, and a real-person stand-in with recorded consent; persona, examples, origin and a setting in character.sqlite; details and permissions in avatar.vrm, with every worn piece's licence in extras.vrmxaPieces",
-      "covers": "VRMXA §3–§12, D37; CLOSET.md C1–C8; EDITS v7; FITTING §4.5",
-      "size": 6197057,
-      "sha256": "355634ede403a27983d1c67d2255d4ed34542b7ca6ae9787c22bfda4945353ac"
+      "what": "\"Mira\", every section: the edit document (face, body, drawn hair), measurements of the edited body, eye states over the six eye targets (fill, mask, image layers; confused hiding the highlight; squint made from default; smitten, of kind love, given as a finished texture alone), skin layers (a tone on both skin textures, a mark on the body); avatar.vrm carries the default eye set and the layered skin, flattened (§6.0), mouth states (offsets with layers and a baked lip patch recording the skin it was flattened over; shapes), pictures in appearance/layers/ and appearance/baked/, a closet of eight items with a Spec-fitted top and trousers, boots with lift, a sword stowed, a hair piece, fine-tuning, two outfits, a staff that brought its set and clip, a restricted hat as a spare; animations with a corrected clip, its edit document and groundedFor; a designed voice with madeWith and its clip's word timings, and a real-person stand-in with recorded consent; expression states (angry with its mouth and bands, eye art of its own in its folder for the high band, love with the heart eyes and the blush, confused with a face of its own), written into avatar.vrm with scared as VRM custom expressions; persona in state names, examples, origin and a setting in character.sqlite; details and permissions in avatar.vrm, with every worn piece's licence in extras.vrmxaPieces",
+      "covers": "VRMXA §3–§12, D37, D42; CLOSET.md C1–C8; EDITS v7; FITTING §4.5",
+      "size": 6202742,
+      "sha256": "d8cff97b820d064d169da331e2a8cd3520acba94ab46ef3ef0fa32035e8f5d2b"
     },
     "items/worn-skinned.vrmxw": {
       "what": "a worn, skinned top: MToon with a texture, a ribbon on three bones of its own with a spring and a collider, a thumbnail, a listing",
@@ -617,6 +617,36 @@
       "size": 2599,
       "sha256": "9c4b1e8b5c61d64d0f23b37d27b8f342da031563debab32a892bcd4b407f730d"
     },
+    "invalid/state-names-unknown-eyes.vrmxa": {
+      "rule": "the eye and mouth states a state names are in eyes.json and mouth.json",
+      "section": "VRMXA §6.4",
+      "codes": [
+        "state.part"
+      ],
+      "spec": [
+        "state.part"
+      ],
+      "library": [
+        "state.part"
+      ],
+      "size": 2370,
+      "sha256": "f8be65104f12285794dc769ee0d2a7b5f75da76e53ce1c33ae9533106dc5cac2"
+    },
+    "invalid/state-under-other-name.vrmxa": {
+      "rule": "a state document is listed, and kept, under its own state's name",
+      "section": "VRMXA §6.4",
+      "codes": [
+        "state.name"
+      ],
+      "spec": [
+        "state.name"
+      ],
+      "library": [
+        "state.name"
+      ],
+      "size": 2352,
+      "sha256": "1a59b0afc4265959356e565e122c1a1e7e7c86eedd5b71ea7df8eace5b81c4d1"
+    },
     "invalid/database-extra-table.vrmxa": {
       "rule": "the database holds only the tables and columns of its schema (a memory table least of all)",
       "section": "VRMXA §3.5 The database, §12, §11",
@@ -628,8 +658,8 @@
       "library": [
         "db.extra-object"
       ],
-      "size": 3508,
-      "sha256": "a304152d43858497026cceea215f512b833582677aa304b9a570d87f053f2385"
+      "size": 3521,
+      "sha256": "a1892b286c65b02a674f752f0d7771fd8a06e415fc5208d16a3cd84b7d3fe06c"
     },
     "invalid/item-manifest-not-first.vrmxw": {
       "rule": "vrmxw.json is the first entry",

@@ -49,6 +49,8 @@
  "invalid/persona-without-database.vrmxa": "refused",
  "invalid/skin-layer-unknown-target.vrmxa": "refused",
  "invalid/skin-picture-missing.vrmxa": "refused",
+ "invalid/state-names-unknown-eyes.vrmxa": "refused",
+ "invalid/state-under-other-name.vrmxa": "refused",
  "invalid/unknown-base.vrmxa": "refused",
  "invalid/version-newer.vrmxa": "refused",
  "invalid/voice-clip-without-sha256.vrmxa": "refused",

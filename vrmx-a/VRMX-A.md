@@ -897,7 +897,7 @@ says.
 | Key | Meaning |
 |---|---|
 | `state` | one of the seven; the same as the folder's name |
-| `face.expressions` | VRM expressions in `avatar.vrm` to show, as name → weight. A preset or another state's custom expression |
+| `face.expressions` | VRM expressions to show, as name → weight: the base's own, a preset (`neutral` for `default`) or a custom expression the base model itself has. Not another state's custom expression, which is itself written from a face |
 | `face.morphs` | the base's own face shapes to add, as shape → weight, named as in the edit document (as for an eye state, §6.1) |
 | `face.isBinary`, `face.overrideBlink`, `face.overrideLookAt`, `face.overrideMouth` | as VRM 1.0 defines them for an expression. Absent, they are `false` and `none` |
 | `eyes` | an eye state from `eyes.json`: its name, or `{ "kind": "<kind>" }` (§6.1). Or the state's own art, `{ "baked": { <target>: <path> }, "hide": [ … ] }`, as an eye state holds it. Absent, the eye state of the table's kind if the character has one, else the default eyes |
@@ -921,7 +921,7 @@ says.
   persona's `rest_expression` is the mood at rest (§10.1). A state set for a moment plays its slot and returns to
   the mood.
 - **Writing `avatar.vrm`.** Each state's face is written as its VRM expression: `face.expressions` resolved to the
-  presets' own binds times their weights, plus `face.morphs`, with the override fields as given. A writer replaces
+  base's own binds times their weights, plus `face.morphs`, with the override fields as given. A writer replaces
   `confused`, `love` and `scared` in `expressions.custom` and leaves other custom expressions alone. The blush is not
   written yet (D42, proposed).
 - **A reader that doesn't know states** ignores the folders, and a writer keeps them byte for byte (rule 5 of §2).
@@ -931,7 +931,8 @@ and an intensity, and may carry a voice label of its own (*disgusted* is angry o
 voice), or an eye kind of its own (*embarrassed* is love with the standard eyes and the blush; *admiring* asks for
 the `admiration` eyes). An alias's eye kind is used when the character has an eye state of that kind; otherwise the
 state's own eyes are. The shared table is `vrmx-a/state-aliases.json` (format `vrmxa-state-aliases`), part of this specification.
-An app may add words of its own on top of it. Aliases are not stored in a bundle: a bundle holds only the seven
+An app may add words of its own on top of it. A state's own name, and a word that gives no intensity, mean 0.6
+(`default` means 0). Aliases are not stored in a bundle: a bundle holds only the seven
 states, so it means the same in every app.
 
 | State | Some aliases, with their default intensity |
