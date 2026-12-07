@@ -2,7 +2,7 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.44 (2026-12-06). Proposed as **bundle version 5**. This is a base to build Avatar
+**Status:** draft 0.45 (2026-12-06). Proposed as **bundle version 5**. This is a base to build Avatar
 Studio against; details are expected to change as the app is developed.
 **Builds on:** `vrmx-a/OUTLINE.md` (the section outline), `reference/VRMXA_ref.md` (bundle version 3: body,
 edits, items), `EDITS.md` (the edit document, version 7) and `FITTING.md` (Spec-fit, version 0.6).
@@ -1872,7 +1872,7 @@ bundles forward (§1), the closet entry's `origin`, `source` and `thumbnail` (§
 
 | | Decision | Outcome |
 |---|---|---|
-| **D46** | Where does a fine-tuned texture live, so it stays editable? | As a layer target with a layer document of its own (§6.0), not as a finished picture with its layers kept beside it. The document is §6.5's; how it is written is proposed as D46a–e below |
+| **D46** | Where does a fine-tuned texture live, so it stays editable? | As a layer target with a layer document of its own (§6.0), not as a finished picture with its layers kept beside it. The document is §6.5's; how it is written is D46a–e below, proposed and then accepted by the operator the same day |
 
 **Proposed for review** (how D42 is written; each has the alternative named)
 
@@ -1888,9 +1888,10 @@ bundles forward (§1), the closet entry's `origin`, `source` and `thumbnail` (§
 | D42h | Eye states stay in `eyes.json` as the library a state picks from; a state's own eye art may also sit in its folder | every state's eye art moves into its folder. *The operator settled how a state's own eyes are kept: D43* |
 | D42i | The database's old default list of five presets reads as all seven states | read it literally: happy, angry, sad, default and scared, so `confused` and `love` must be listed to be used |
 
-**Proposed for review** (how D46 is written; each has the alternative named)
+**Accepted by the operator, 2026-12-06** (how D46 is written: proposed for review, then accepted as written; the
+last column names what was not taken)
 
-| | Proposal | Alternative |
+| | Decision | Not taken |
 |---|---|---|
 | D46a | The document `appearance/tuned/textures.json`, format `vrmxa-textures`, listed as `appearance.textures`; its pictures go in `appearance/layers/` and `appearance/baked/` with every other layered document's | `appearance/textures/`, the folder earlier drafts reserved for painted skin and withdrew (§3.3), which would need that note rewritten |
 | D46b | Its targets are worn items' textures only; fine-tuning an eye, mouth or skin texture adds layers to that document | one document that may target any texture, laid over the other documents' finished textures, so a skin texture would have two stacks |

@@ -122,7 +122,7 @@ texture's alpha kept (decided 2026-11-26, #104). `[1,1,1]` or absent leaves the 
 are those of the worn hair piece and of drawn hair (§6), and no others: not a material that merely
 has "hair" in its name. In a written `avatar.vrm` each is marked with `extras.vrmxaHair: true`, so a
 reader can find them again. A worn hair piece's fine-tuned textures (VRMX-A §6.5) are flattened first, and the
-overlay goes over them (D46e, proposed).
+overlay goes over them (VRMX-A D46e).
 
 **`face.colors.hairEmission`** — the hair's glow colour:
 the emissive colour of the hair's materials (as for `hair` above). `[0,0,0]` or absent is none. While it is set,
