@@ -2,7 +2,7 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 7, as the editor implements it today (2026-11-13; §5's key clarified, and §3.1, §3.2, §3.7 and §6 settled from building the reference library, 2026-11-16; §3.2 and §3.7 clarified for layered skin, 2026-11-18, without a version raise; §3.2, §3.4, §3.7, §4 and §6 restated on this format's own grounds, 2026-11-26 (VRMX-A D38), without a version raise; §3.5 says a worn hair piece moves with the head, 2026-12-05 (VRMX-W W35), without a version raise: the document is unchanged). This is a description of a
+**Status:** version 7, as the editor implements it today (2026-11-13; §5's key clarified, and §3.1, §3.2, §3.7 and §6 settled from building the reference library, 2026-11-16; §3.2 and §3.7 clarified for layered skin, 2026-11-18, without a version raise; §3.2, §3.4, §3.7, §4 and §6 restated on this format's own grounds, 2026-11-26 (VRMX-A D38), without a version raise; §3.5 says a worn hair piece moves with the head, 2026-12-05 (VRMX-W W35), without a version raise: the document is unchanged; §3.7 says how the blush is written into a VRM, 2026-12-06 (VRMX-A D45), likewise). This is a description of a
 working format, brought into the repository so the VRMX-A draft no longer depends on a document
 outside it. §7 lists what changed on the way in; everything else is the wording of the bundle
 version 3 specification.
@@ -213,7 +213,9 @@ layer (a neutral 0.5 grey here, so the result is the chosen colour) and `b` the 
 layer is laid over the skin with opacity `blush` at the centre, 0.6 × that halfway out and 0 at the
 edge, linear between those three points in the distance from the centre measured in the ellipse's
 own units (1 at its edge), and computed per pixel rather than with a canvas gradient, so every app
-paints the same pixels. When written into a VRM, the face skin image is replaced by the painted PNG.
+paints the same pixels. When written into a VRM, the blush isn't painted into the face skin image: it is a primitive
+of the face mesh with a material of its own, whose alpha is `blush` (VRMX-A §6.4, D45), so the expression states can
+change it.
 With layered skin (VRMX-A §6.3; clarified 2026-11-18) the blush's colour and strength stay here, and it
 is drawn as the first layer of the skin's band 3: above the tone, below make-up and marks.
 

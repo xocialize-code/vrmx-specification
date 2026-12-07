@@ -14,8 +14,8 @@
     "characters/full.vrmxa": {
       "what": "\"Mira\", every section: the edit document (face, body, drawn hair), measurements of the edited body, eye states over the six eye targets (fill, mask, image layers; confused hiding the highlight; squint made from default; smitten, of kind love, given as a finished texture alone), skin layers (a tone on both skin textures, a mark on the body); avatar.vrm carries the default eye set and the layered skin, flattened (§6.0), mouth states (offsets with layers and a baked lip patch recording the skin it was flattened over; shapes), pictures in appearance/layers/ and appearance/baked/, a closet of eight items with a Spec-fitted top and trousers, boots with lift, a sword stowed, a hair piece, fine-tuning, two outfits, a staff that brought its set and clip, a restricted hat as a spare; animations with a corrected clip, its edit document and groundedFor; a designed voice with madeWith and its clip's word timings, and a real-person stand-in with recorded consent; expression states (angry with its mouth and bands, eye art of its own in its folder for the high band, love with the heart eyes, the blush and an eyes document of its own for the high band (D43), confused with a face of its own), written into avatar.vrm with scared as VRM custom expressions; persona in state names, examples, origin and a setting in character.sqlite; details and permissions in avatar.vrm, with every worn piece's licence in extras.vrmxaPieces",
       "covers": "VRMXA §3–§12, D37, D42; CLOSET.md C1–C8; EDITS v7; FITTING §4.5",
-      "size": 6212755,
-      "sha256": "0fadc50b187698bf04b0584594f9af533ceda5af040c79417a9077f2e1ee816a"
+      "size": 6110712,
+      "sha256": "ad31b97927932ca966b44883f08457392b24d9428ea9fde99531e920e936b4c5"
     },
     "items/worn-skinned.vrmxw": {
       "what": "a worn, skinned top: MToon with a texture, a ribbon on three bones of its own with a spring and a collider, a thumbnail, a listing",

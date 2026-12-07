@@ -2,7 +2,7 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.42 (2026-12-06). Proposed as **bundle version 5**. This is a base to build Avatar
+**Status:** draft 0.43 (2026-12-06). Proposed as **bundle version 5**. This is a base to build Avatar
 Studio against; details are expected to change as the app is developed.
 **Builds on:** `vrmx-a/OUTLINE.md` (the section outline), `reference/VRMXA_ref.md` (bundle version 3: body,
 edits, items), `EDITS.md` (the edit document, version 7) and `FITTING.md` (Spec-fit, version 0.6).
@@ -902,7 +902,7 @@ says.
 | `face.isBinary`, `face.overrideBlink`, `face.overrideLookAt`, `face.overrideMouth` | as VRM 1.0 defines them for an expression. Absent, they are `false` and `none` |
 | `eyes` | an eye state from `eyes.json`: its name, or `{ "kind": "<kind>" }` (§6.1). Or the state's own eyes: an eyes document in its folder, `{ "file": "appearance/states/<state>/eyes.json" }` (below, D43), or its finished art alone, `{ "baked": { <target>: <path> }, "hide": [ … ] }`, as an eye state holds it. Absent, the eye state of the table's kind if the character has one, else the default eyes |
 | `mouth` | a mouth state from `mouth.json`, by name (§6.2). Or the state's own mouth: a mouth document in its folder, `{ "file": "appearance/states/<state>/mouth.json" }` (below, D44). Absent, none |
-| `blush` | how strongly the blush shows, 0 to 1, in the colour and place the edit document gives it (EDITS §3.7). Absent, as the character is |
+| `blush` | how strongly the blush shows, 0 to 1, in the colour and place the edit document gives it (EDITS §3.7; a soft pink, `[1, 0.6, 0.7]`, when it gives none). Absent, as the character is. In `avatar.vrm` a band's own blush isn't written: the state's own is (D45) |
 | `voice` | how lines are spoken in this state: the audio profile's emotion (`label`, `description`, `intensity`) and its `style` (the media engine's audio profile: [xocialize/media-engine-spec](https://github.com/xocialize/media-engine-spec), `spec/profiles/audio.md` §2.1). Absent, the table's label |
 | `slot` | the animation slot played when the state is set for a moment (§8.2). Absent, the table's |
 | `bands.low`, `bands.high` | the state below 0.4 and above 0.75: keys given here replace the state's own, and `null` removes one. *Annoyed* and *furious* can then look different |
@@ -940,8 +940,9 @@ name for a band (`mouth-high.json`).
 - **Showing a state** means showing its face at its weight, its eye and mouth states, its blush and its slot, and
   passing its voice to whatever speaks. It needs no fitting, so any app can do it. Leaving it puts every part back.
 - **Parts that can't blend switch at 0.5** (D42c, proposed). An eye state or a mouth state is either shown or not:
-  from a weight above 0.5, as VRM's own `isBinary` does, unless a band says otherwise. The blush scales with the
-  weight.
+  from a weight above 0.5, as VRM's own `isBinary` does, unless a band says otherwise. The blush goes from the
+  character's own to the state's with the weight (D45), as a VRM colour bind does: at weight `w` it is
+  `r + (s − r) × w`, with `s` the state's blush and `r` the character's own strength (0 when it has no blush).
 - **A mouth state takes the mouth** (D42d, proposed). While a state's mouth state is shown, its face holds only shapes that don't move
   the mouth: on Spec, a whole-face shape `Fcl_ALL_<X>` is shown as its brow and eye parts, `Fcl_BRW_<X>` and
   `Fcl_EYE_<X>` (`neutral` as `Fcl_EYE_Natural`). Speech still returns the mouth to its default first (§6.2), and
@@ -952,8 +953,22 @@ name for a band (`mouth-high.json`).
   the mood.
 - **Writing `avatar.vrm`.** Each state's face is written as its VRM expression: `face.expressions` resolved to the
   base's own binds times their weights, plus `face.morphs`, with the override fields as given. A writer replaces
-  `confused`, `love` and `scared` in `expressions.custom` and leaves other custom expressions alone. The blush is not
-  written yet (D42, proposed).
+  `confused`, `love` and `scared` in `expressions.custom` and leaves other custom expressions alone.
+- **The blush in `avatar.vrm`** (D45). When the character has a blush or a state gives one, the writer adds it to the
+  face mesh as a primitive of its own, so it follows the face's shapes, its edits and its skin:
+  - **The primitive** uses the face skin primitive's own attributes and morph targets, with an index list of only the
+    triangles under the blush (those whose texture coordinates meet the box of either ellipse of EDITS §3.7).
+  - **Its texture** is the blush colour everywhere, with EDITS §3.7's opacity at strength 1 as its alpha (256 × 256
+    texels are enough: the blush is soft).
+  - **Its material** takes the face skin's toon settings, so it is lit and shaded as the skin is. It is `BLEND`, has
+    no outline, and has render queue offset −9, so lashes, brows and blended hair draw over it. Its base colour's
+    alpha is the character's own strength (0 when it has none), and its `extras` has `"vrmxaBlush": true`, so an app
+    that draws the blush itself can find it.
+  - **Each state that gives a blush** has a `materialColorBinds` entry of type `color` on its expression, with target
+    `[1, 1, 1, s]`, so the blush goes from the character's own to the state's with the weight. A preset is written
+    for it if the file has none.
+  - The blush is not painted into the face skin image as well, so the two never add. A reader that doesn't apply
+    colour binds shows the character's own blush and no state's.
 - **A reader that doesn't know states** ignores the folders, and a writer keeps them byte for byte (rule 5 of §2).
 
 **Aliases.** People use many more words than seven: *shy*, *furious*, *nervous*. Every such word maps to one state
@@ -1790,6 +1805,7 @@ bundles forward (§1), the closet entry's `origin`, `source` and `thumbnail` (§
 
 | **D43** | Where does a state keep eyes made for it, so they stay editable? | In the state's folder, as an eyes document: the state's eyes made with the same tools as the character's (presets, colours, layers) are written to `appearance/states/<state>/eyes.json`, format `vrmxa-eyes`, with its pictures beside it, and the state names it as `eyes: { "file": … }` (§6.4). The editor sets a state, then uses its usual tools, and what they make is saved into that state's folder. Eye states in `eyes.json`, by name or by kind, and `{ baked, hide }` still read. Decided 2026-12-06 by the operator ("Yes, eyes.json there"). |
 | **D44** | Where does a state keep a mouth made for it? | As for the eyes (D43): in the state's folder, as a mouth document, `appearance/states/<state>/mouth.json` (`mouth-<band>.json` for a band), named as `mouth: { "file": … }` (§6.4). It holds `default` and then the state's mouth, since §6.2 keeps the first state for the character's own mouth. The editor's Mouth panel, with a state set, makes it with the same shapes as the character's mouth. Mouth states in `mouth.json`, by name, still read. Decided 2026-12-06 by the operator, choosing "mouth.json in its folder" for the Mouth panel's state context. |
+| **D45** | How is a state's blush written into `avatar.vrm`, so that plain VRM apps show it? | As a primitive of the face mesh with a blended material of its own, turned on by a VRM colour bind on each state's expression that raises its alpha to the state's blush (§6.4). The character's own blush is that material's own alpha, no longer painted into the face skin image, so a state's blush replaces it rather than adding to it. Between weights 0 and 1 the blush goes from the character's own to the state's, as the bind does. Tried first in three-vrm (VRMX Studio's blush spike: within one colour level of the painted blush). Decided 2026-12-06 by the operator ("Yes, build it"), accepting D42e with these three points. |
 
 **Proposed for review** (how D42 is written; each has the alternative named)
 
@@ -1799,7 +1815,7 @@ bundles forward (§1), the closet entry's `origin`, `source` and `thumbnail` (§
 | D42b | `state.json`'s face names VRM expressions and face shapes by name, with VRM's override fields; the writer resolves them to `avatar.vrm`'s binds | VRM's own `morphTargetBinds` (node and morph indices), which change whenever `avatar.vrm` is written again |
 | D42c | Two bands, below 0.4 and above 0.75, that replace keys | a list of thresholds of the author's choosing |
 | D42d | A mouth state takes the mouth: the face drops to its brow and eye shapes | the mouth state laid over the whole face, which §6.2 rules out |
-| D42e | The blush is not written into `avatar.vrm` yet. When it is: a small cheek mesh with its own MToon material, made visible by a VRM colour bind on `love` | leave it out of `avatar.vrm` for good; plain VRM apps show love without a blush |
+| D42e | The blush is not written into `avatar.vrm` yet. When it is: a small cheek mesh with its own MToon material, made visible by a VRM colour bind on `love` | leave it out of `avatar.vrm` for good; plain VRM apps show love without a blush. *The operator settled it: D45* |
 | D42f | `emote.confused`, `emote.love` and `emote.scared` enter the slot list directly, since the states are decided | `x-` names first, as D6 has new slots begin |
 | D42g | The alias table's intensities, voice labels and eye kinds as `vrmx-a/state-aliases.json` gives them | — (each row may be changed) |
 | D42h | Eye states stay in `eyes.json` as the library a state picks from; a state's own eye art may also sit in its folder | every state's eye art moves into its folder. *The operator settled how a state's own eyes are kept: D43* |
