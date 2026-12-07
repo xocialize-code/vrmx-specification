@@ -270,6 +270,9 @@
                 "skin": {
                   "$ref": "#/$defs/docRef"
                 },
+                "textures": {
+                  "$ref": "#/$defs/docRef"
+                },
                 "states": {
                   "type": "object",
                   "propertyNames": {

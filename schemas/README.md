@@ -13,6 +13,7 @@ written (VRMX-A D36, VRMX-W W28, FITTING §12.3) and the appearance editors' lay
 | [`vrmxa-eyes.schema.json`](vrmxa-eyes.schema.json) | eye states and their layers over the six eye targets, `appearance/eyes/eyes.json` | VRMX-A §6.0, §6.1 |
 | [`vrmxa-mouth.schema.json`](vrmxa-mouth.schema.json) | mouth states, `appearance/mouth/mouth.json` | VRMX-A §6.0, §6.2 |
 | [`vrmxa-skin.schema.json`](vrmxa-skin.schema.json) | the skin's layers, `appearance/skin/skin.json` | VRMX-A §6.0, §6.3 |
+| [`vrmxa-textures.schema.json`](vrmxa-textures.schema.json) | a worn item's fine-tuned textures, `appearance/tuned/textures.json` | VRMX-A §6.0, §6.5, D46 |
 | [`vrmxa-state.schema.json`](vrmxa-state.schema.json) | an expression state, `appearance/states/<state>/state.json` | VRMX-A §6.4, D42 |
 | [`vrmxa-state-aliases.schema.json`](vrmxa-state-aliases.schema.json) | the shared alias table of expression states, `vrmx-a/state-aliases.json` | VRMX-A §6.4, D42 |
 | [`vrmxa-closet.schema.json`](vrmxa-closet.schema.json) | the closet document, `closet/closet.json` | VRMX-A §7.3–§7.5 |

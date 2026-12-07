@@ -2,7 +2,7 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.43 (2026-12-06). Proposed as **bundle version 5**. This is a base to build Avatar
+**Status:** draft 0.44 (2026-12-06). Proposed as **bundle version 5**. This is a base to build Avatar
 Studio against; details are expected to change as the app is developed.
 **Builds on:** `vrmx-a/OUTLINE.md` (the section outline), `reference/VRMXA_ref.md` (bundle version 3: body,
 edits, items), `EDITS.md` (the edit document, version 7) and `FITTING.md` (Spec-fit, version 0.6).
@@ -174,6 +174,7 @@ Name.vrmxa
 │   ├── mouth/mouth.json            mouth states (format vrmxa-mouth, §6.2)
 │   ├── mouth/shapes/<sha12>.bin    a state's shape, as offsets from the default face mesh
 │   ├── skin/skin.json              the skin's layers (format vrmxa-skin, §6.3)
+│   ├── tuned/textures.json         fine-tuned item textures (format vrmxa-textures, §6.5)
 │   ├── states/<state>/state.json   an expression state: face, eyes, mouth, blush, voice (format vrmxa-state, §6.4)
 │   ├── states/<state>/<sha12>.png  textures that state brings
 │   ├── layers/<sha12>.png          the working pictures of every layered editor, named by content (§6.0)
@@ -287,6 +288,7 @@ sheet needs both (D37, closing open issue G14).
                     "eyes": { "file": "appearance/eyes/eyes.json", "format": "vrmxa-eyes", "version": 1 },
                     "mouth": { "file": "appearance/mouth/mouth.json", "format": "vrmxa-mouth", "version": 1 },
                     "skin": { "file": "appearance/skin/skin.json", "format": "vrmxa-skin", "version": 1 },
+                    "textures": { "file": "appearance/tuned/textures.json", "format": "vrmxa-textures", "version": 1 },
                     "states": { "angry": { "file": "appearance/states/angry/state.json", "format": "vrmxa-state", "version": 1 } } },
     "closet":     { "version": 1, "file": "closet/closet.json", "vrmxw": 1 },
     "animations": { "version": 1, "file": "animations/animations.json" },
@@ -483,10 +485,11 @@ closet items.*
 | Body shape | `appearance/edits.json` → `body` | the 17 Body page sliders |
 | Drawn hair | `appearance/edits.json` → `hairDesign` | strokes in head space |
 | Hair pieces | `appearance/hair/hair-<id>.vrmxw` | listed in `closet.json`; the one worn is its `hair` key (§7.4) |
-| **Layers** | the documents below; pictures in `appearance/layers/` and `appearance/baked/` | one definition for the three layered editors, §6.0 |
+| **Layers** | the documents below; pictures in `appearance/layers/` and `appearance/baked/` | one definition for every layered document, §6.0 |
 | **Eye art and eye states** | `appearance/eyes/eyes.json` | §6.1 |
 | **Mouth states** | `appearance/mouth/` | §6.2 |
 | **Skin layers** | `appearance/skin/skin.json` | new, §6.3 |
+| **Fine-tuned textures** | `appearance/tuned/textures.json` | a worn item's textures, fine-tuned on this character, §6.5 (D46) |
 | **Expression states** | `appearance/states/<state>/` | seven, each built on a VRM expression, §6.4 |
 | **Body measurements** | `appearance/measurements.json` | new, below |
 
@@ -507,13 +510,15 @@ them to be stored, so this draft keeps the `vrm-body-measurements` document (FIT
 
 ### 6.0 Layers
 
-The eye, mouth and skin editors share one layer system (D37). Every layer ends up in one of the base's own
-textures, a **target**, which keeps its name, size, layout and material slots in `avatar.vrm`: the eye
-art in the eye textures, the mouth in the mouth's, the skin in the two skin textures. Each editor has a
-document of its own (§6.1, §6.2, §6.3), built from the layers defined here.
+The eye, mouth and skin editors share one layer system (D37), and so does the fine-tuning of a worn item's
+textures (§6.5, D46). Every layer ends up in a texture, a **target**, which keeps its name, size, layout and
+material slots in `avatar.vrm`: the eye art in the eye textures, the mouth in the mouth's, the skin in the two skin
+textures, and a fine-tuned item texture in that item's. Each has a document of its own (§6.1, §6.2, §6.3, §6.5),
+built from the layers defined here.
 
-**Targets** belong to the base, like the eyes' `size` and `eyes` (§5.1). A target is a texture by role,
-with the material(s) whose base colour uses it and its size in pixels. On Spec:
+**The eye, mouth and skin targets** belong to the base, like the eyes' `size` and `eyes` (§5.1). A target is a
+texture by role, with the material(s) whose base colour uses it and its size in pixels. (§6.5's targets belong to
+worn items instead, and are named by the item.) On Spec:
 
 | Editor | Targets | Size |
 |---|---|---|
@@ -1001,6 +1006,62 @@ included. Spec's own presets each drive one shape at weight 1, with every overri
 whole-face shapes is exactly its brow, eye and mouth shapes added together (`Fcl_ALL_Joy` is `Fcl_BRW_Joy` +
 `Fcl_EYE_Joy` + `Fcl_MTH_Joy`, to within 0.001 mm on every vertex, for all six), so dropping the mouth part leaves
 the rest of the face exactly as the whole shape had it.
+
+### 6.5 Fine-tuned textures
+
+A single texture of the character can be fine-tuned with the layers of §6.0: picked in a texture viewer, worked on
+with a pixel editor's layers, and written back flattened. The operator decided that such a texture is a **target with
+a layer document of its own** (D46), so the work stays editable, not a finished picture with its layers kept beside it.
+
+**What it covers.** On Spec every base-colour texture is already a target of the eye, mouth or skin document (§6.0's
+table), and fine-tuning one of them adds layers to that document, never to this one. This document holds the
+textures that arrive with **worn items**: the hair piece now, clothes later. (A base with textures that no document
+owns would add a way to list them here when there is one.)
+
+```json
+{
+  "format": "vrmxa-textures", "version": 1,
+  "targets": {
+    "hair": { "item": "5d0c9a1e-…", "of": "9b41c07e…", "image": { "index": 2, "name": "Hair_Base" },
+              "material": "Hair_Front", "size": [1024, 1024] }
+  },
+  "layers": [
+    { "id": "t1", "name": "Streak", "kind": "image", "target": "hair", "image": "appearance/layers/8e1f02c4a7b9.png" },
+    { "id": "t2", "name": "Ends darker", "kind": "adjust", "target": "hair", "brightness": -12,
+      "mask": "appearance/layers/c07d5e19b2f4.png" }
+  ],
+  "baked": { "hair": "appearance/baked/41c9d7e0b2a5.png" }
+}
+```
+
+| Key | Meaning |
+|---|---|
+| `targets` | each fine-tuned texture, under a name of the document's choosing: `item`, the closet item it belongs to (its `id`); `of`, that item's `model` hash (§7.4) when the layers were last flattened; `image`, the picture in the item's `model.glb` by `index` and `name`; `material`, a material whose base colour uses it; `size` in pixels |
+| `fills` | named fills that layers share, as for the eyes |
+| `layers` | the stack, bottom first, as §6.0 defines; `eye` and `band` don't apply |
+| `baked` | the flattened textures, by target, as written into `avatar.vrm` |
+
+- **The item's own texture is the bottom layer,** implied and never stored here: the item's file is kept exactly as it
+  arrived (§7.1). The fine-tuning belongs to this character, as the fit on this body does (§7.5).
+- **Writing into `avatar.vrm`.** When the item is merged into `avatar.vrm` (§5.2), a target's `baked` picture replaces
+  the image it names, as §6.0 says for every target. Applying `baked` needs no pixel work, so a writer that can't
+  flatten layers can still apply it. A writer that applies none of it writes the item's own texture and keeps this
+  document and its pictures unchanged, so the next writer that applies it puts the fine-tuning back.
+- **With the hair colour.** The layers flatten on the item's own texture, and the edit document's hair colour (EDITS
+  §3.2, the overlay) goes over the result when `avatar.vrm` is written, so `baked` doesn't change when the colour does.
+- **A changed item.** Targets follow the item's `id`, as its fit does (CLOSET §5.11). When a new revision's `model`
+  differs from `of`, a target whose picture is still there (by `name`, else `index`) at the same size is applied, and
+  the next writer that flattens brings `of` up to date. Any other target is kept, not applied, and a reader reports
+  it. A writer that makes a recoloured copy of an item (a new `id`) may carry its targets over to the copy.
+- **Spares and removal.** A spare item's targets are kept and applied when it is worn. An item taken out of the
+  closet takes its targets and their layers with it.
+- **Terms.** An item whose licence prohibits modification (`meta.modification` in its closet entry) can't be
+  fine-tuned: a target on it is an error. Imported layers follow §6.0's `source` rule.
+- **The default is the only state.** Fine-tuned textures have no states; `baked` is what `avatar.vrm` carries (rule 8
+  of §2).
+
+**Not built yet.** No app writes this document yet: it is for VRMX Studio's texture fine-tuning editor on the Mac (the
+Avatar Editor Mac plan, §0). The reference library reads it, checks it and keeps it when it saves a character.
 
 ## 7. Closet
 
@@ -1807,6 +1868,12 @@ bundles forward (§1), the closet entry's `origin`, `source` and `thumbnail` (§
 | **D44** | Where does a state keep a mouth made for it? | As for the eyes (D43): in the state's folder, as a mouth document, `appearance/states/<state>/mouth.json` (`mouth-<band>.json` for a band), named as `mouth: { "file": … }` (§6.4). It holds `default` and then the state's mouth, since §6.2 keeps the first state for the character's own mouth. The editor's Mouth panel, with a state set, makes it with the same shapes as the character's mouth. Mouth states in `mouth.json`, by name, still read. Decided 2026-12-06 by the operator, choosing "mouth.json in its folder" for the Mouth panel's state context. |
 | **D45** | How is a state's blush written into `avatar.vrm`, so that plain VRM apps show it? | As a primitive of the face mesh with a blended material of its own, turned on by a VRM colour bind on each state's expression that raises its alpha to the state's blush (§6.4). The character's own blush is that material's own alpha, no longer painted into the face skin image, so a state's blush replaces it rather than adding to it. Between weights 0 and 1 the blush goes from the character's own to the state's, as the bind does. Tried first in three-vrm (VRMX Studio's blush spike: within one colour level of the painted blush). Decided 2026-12-06 by the operator ("Yes, build it"), accepting D42e with these three points. |
 
+**Decided 2026-12-06 by the operator, from the Avatar Editor Mac plan** (its question 6)
+
+| | Decision | Outcome |
+|---|---|---|
+| **D46** | Where does a fine-tuned texture live, so it stays editable? | As a layer target with a layer document of its own (§6.0), not as a finished picture with its layers kept beside it. The document is §6.5's; how it is written is proposed as D46a–e below |
+
 **Proposed for review** (how D42 is written; each has the alternative named)
 
 | | Proposal | Alternative |
@@ -1820,6 +1887,16 @@ bundles forward (§1), the closet entry's `origin`, `source` and `thumbnail` (§
 | D42g | The alias table's intensities, voice labels and eye kinds as `vrmx-a/state-aliases.json` gives them | — (each row may be changed) |
 | D42h | Eye states stay in `eyes.json` as the library a state picks from; a state's own eye art may also sit in its folder | every state's eye art moves into its folder. *The operator settled how a state's own eyes are kept: D43* |
 | D42i | The database's old default list of five presets reads as all seven states | read it literally: happy, angry, sad, default and scared, so `confused` and `love` must be listed to be used |
+
+**Proposed for review** (how D46 is written; each has the alternative named)
+
+| | Proposal | Alternative |
+|---|---|---|
+| D46a | The document `appearance/tuned/textures.json`, format `vrmxa-textures`, listed as `appearance.textures`; its pictures go in `appearance/layers/` and `appearance/baked/` with every other layered document's | `appearance/textures/`, the folder earlier drafts reserved for painted skin and withdrew (§3.3), which would need that note rewritten |
+| D46b | Its targets are worn items' textures only; fine-tuning an eye, mouth or skin texture adds layers to that document | one document that may target any texture, laid over the other documents' finished textures, so a skin texture would have two stacks |
+| D46c | A target follows the item's `id`, with the item's `model` hash in `of`; a new revision keeps it, applied while the picture's name and size match | follow the `model` hash, so any change to the item (an edit in the hair designer, a recolour) drops the fine-tuning |
+| D46d | An item whose terms prohibit modification can't be fine-tuned | allow it on this character only, since the item's own file never changes |
+| D46e | The layers flatten on the item's own texture, and the hair colour's overlay goes over the result | the hair colour under the layers, so a painted streak keeps its exact colour but `baked` changes with every colour change |
 
 **Open:** none in this draft. The item format's open items are in `vrmx-w/VRMX-W.md` §15.
 
