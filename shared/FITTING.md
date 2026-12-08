@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.6 (2026-11-18; notes on other tools' internals removed, 2026-11-26, VRMX-A D38). All five steps are built in the reference library
+**Status:** version 0.7 (2026-12-08): an item built again from its source on the body, in place of Spec-fit (§5.8,
+VRMX-W W37); §12.5. Version 0.6 (2026-11-18; notes on other tools' internals removed, 2026-11-26, VRMX-A D38). All five steps are built in the reference library
 (`vrmxa-core/src/fit/`) and checked (§8). Version 0.3 settled the choices that building steps 2 to 5 found
 inside §5 (SPEC-QUESTIONS #47 to #60), so two apps compute the same fit; §12.1 lists them. Version 0.4 says
 which skin a fitted garment's weights come from and how the measurer finds a shoe lift (#62, #63); §12.2. Version 0.5 lists a station's `axis` values (#82); §12.3. Version 0.6 adds a check on the character's model as written, now that skin under worn items may be hidden (#100); §12.4. Version 0.2 brought the proposal into the specification repository; §12 lists what changed from 0.1.
@@ -400,6 +401,31 @@ In this order (smoothing after the clearance would pull pushed cloth back into t
   computed against, so a stale one is recognised.
 - **Outfit > Fit** hand adjustments are applied after the automatic fit, as small corrections.
 
+### 5.8 Built again from its source
+
+Spec-fit moves a garment it knows only as a model. A garment that keeps the source it was made from (VRMX-W §10) can
+instead be made again on the body, which keeps its layers clear where moving them point by point lets them cross:
+a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, went 14.6 % through it by Spec-fit
+(up to 1.4 mm) and not at all built again. So, where Spec-fit would fit an item (VRMX-W §7):
+
+1. **Only the same tool.** The source names the version of the tool that wrote it; an app with another version
+   Spec-fits the item.
+2. **It must build the item.** Built on Spec, the source gives the item's model, part for part and vertex for
+   vertex (a lined part's lining is the same vertices with its normals turned). If not, Spec-fit.
+3. **Cut on Spec, grown on the body.** The tool decides where the cloth begins and ends (hems, necklines, cuffs) on
+   Spec, and builds the cloth out from the body's own surface, reshaped by the same skinning the body takes (§5.2).
+   So the garment keeps the item's vertices, triangles, UVs and textures, and the character's hand adjustments
+   (VRMX-A §7.5) apply after it as after Spec-fit. If the body gives another mesh, Spec-fit.
+4. **Over what it was built over.** A garment built to clear others (an outer layer) is built again over the same
+   ones, as its source records, on the same body. Layers fitted by Spec-fit over it clear it as they clear any inner
+   garment (§5.5).
+5. **Back into Spec's space** as Spec-fit's result is (§5.6): each point through the skinning of the weights it is
+   written with, which are the body's under it, as the tool built them.
+
+It is computed like Spec-fit, at each write and in the live view, never stored in the item; it needs no measuring of
+the body. The reference library calls it the `recipe` method in its fit reports (vrmx-core `fitWorn`, `specModel`);
+VRMX Studio's outfit builder is the tool.
+
 ## 6. File changes
 
 - **Garment (`.vrmxw`):** the item's manifest, `vrmxw.json`, names the base and the fit rule
@@ -543,6 +569,14 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.5 Changes from version 0.6
+
+Decided 2026-12-08 by the operator, from VRMX Studio's outfit plan (VRMX-W W37).
+
+| | Where | 0.6 | 0.7 |
+|---|---|---|---|
+| W37 | §5.8 | every Spec-fit item moved point by point | an item that keeps its source, with the same tool, is built again on the body (cut on Spec, grown on the body); otherwise as before |
 
 ## 12.4 Changes from version 0.5
 

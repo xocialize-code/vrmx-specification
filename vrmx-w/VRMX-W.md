@@ -2,7 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.20 (2026-12-06). Proposed as **item format version 1**. 0.20 proposes `origin.withHair`, which
+**Status:** draft 0.21 (2026-12-08). Proposed as **item format version 1**. 0.21 lets an app that holds the tool an
+item was made with build the item again on the character's body instead of Spec-fitting it (§7, W37; FITTING.md
+§5.8); no file changes. 0.20 proposes `origin.withHair`, which
 links a head accessory item to the hair it was made with (§11, W36, for review); no file changes. 0.19 has hair follow
 the head's shape as well as its size (§7, W35); no file changes. 0.18 rewrites the draft on the item
 core: a VRMX-W is a VRMX-I with an equip section (W30, W31, decided by the operator). What the core says is cited, not
@@ -423,6 +425,15 @@ For `spec-fit`, three more keys (FITTING.md §6):
   head edits, up to 63 % of the hair within 10 mm of the scalp went under the skin, by up to 16 mm; with it, under
   1 %. (The same ratio can be measured from a head scan rather than read from the edits, for a head not made
   from Spec; that is not yet part of this draft.) The person's own fine-tuning (VRMX-A §7.5) applies after it.
+- **Built again from its source** (W37; FITTING.md §5.8). An item that keeps the editable source it was made from
+  (§10), when the app holds the same version of the tool that made it, may be built again from that source on the
+  character's body, in place of its `fit.method`. The source must build the item's own model on Spec, vertex for
+  vertex, and on another body it must build the same vertices, triangles and UVs, so the item's textures and the
+  character's fine-tuning still apply. Anything else (another version, a model the source doesn't build, a reader
+  without the tool) takes the item's `fit.method` as written. Garments from VRMX Studio's outfit builder are the
+  first case: their recipe is kept under `extensions/x-xocialize.outfit-recipe/`. Measured on a T-shirt under a
+  skirt at Slender +1 and Waist Size −1, Spec-fit put 14.6 % of the shirt under the skirt through it; built again,
+  none.
 - **The model is never changed.** `model.glb` always holds the Spec-fitted shape, and the item's
   fit rule is its own. Neither is altered by any character.
 - **Fit coordinates are computed, not stored** (W4): on first wear, then cached by the app.
@@ -749,6 +760,14 @@ their own, worn and changed with the hair. The draft proposes how that pair is r
 | | Question | Proposed | Alternative |
 |---|---|---|---|
 | **W36** | How does a closet know which accessory item goes with a hair? | **`origin.withHair` on the accessory item**: the hair item's `id` (§11). The closet entry copies `origin`, so a closet reads the pair without opening either file; an accessory made apart from any hair has no key and is worn on its own | A list of accessory ids on the hair item, which would have to be written again each time an accessory changed |
+
+**Decided 2026-12-08** by the operator ("build it"), from VRMX Studio's outfit plan (slice 8, clipping measured):
+garments that keep their recipe are built again on the character's body. How it is written, as built in vrmx-core, is
+for review.
+
+| | Question | Decided | Alternative |
+|---|---|---|---|
+| **W37** | How does an item made from a source fit a body Spec-fit fits poorly? | **Built again from its source** (§7, FITTING.md §5.8), cut as on Spec and grown on the body, when the app holds the same version of the tool and the source builds the item's own model on Spec; otherwise `fit.method` as written. Nothing is added to the item: the source it already keeps (§10, W14) is enough | A new `fit.method` value naming the source, which a reader without the tool could not honour, and which would have to be written into every such item |
 
 **Open:** whether a `.vrmxw` may say it lies in a scene but never enters a closet (VRMX-I §16, Q10;
 OPEN-ISSUES §6).
