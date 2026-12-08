@@ -572,7 +572,8 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 
 ## 12.5 Changes from version 0.6
 
-Decided 2026-12-08 by the operator, from VRMX Studio's outfit plan (VRMX-W W37).
+Decided 2026-12-08 by the operator, from VRMX Studio's outfit plan (VRMX-W W37); the rules of §5.8 (cut on Spec,
+grown on the body; the same tool's version; the fallbacks) are proposed, for review.
 
 | | Where | 0.6 | 0.7 |
 |---|---|---|---|

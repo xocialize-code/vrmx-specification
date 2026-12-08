@@ -763,9 +763,10 @@ their own, worn and changed with the hair. The draft proposes how that pair is r
 
 **Decided 2026-12-08** by the operator ("build it"), from VRMX Studio's outfit plan (slice 8, clipping measured):
 garments that keep their recipe are built again on the character's body. How it is written, as built in vrmx-core, is
-for review.
+proposed, for review: cutting on Spec and growing on the body, writing nothing new into the item (no `fit.method`
+value), and the fallback rules (another version, a model the source doesn't build, another mesh on the body).
 
-| | Question | Decided | Alternative |
+| | Question | Decided (the details proposed) | Alternative |
 |---|---|---|---|
 | **W37** | How does an item made from a source fit a body Spec-fit fits poorly? | **Built again from its source** (§7, FITTING.md §5.8), cut as on Spec and grown on the body, when the app holds the same version of the tool and the source builds the item's own model on Spec; otherwise `fit.method` as written. Nothing is added to the item: the source it already keeps (§10, W14) is enough | A new `fit.method` value naming the source, which a reader without the tool could not honour, and which would have to be written into every such item |
 
