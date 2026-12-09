@@ -2,7 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.9 (2026-12-08): what lies over other clothes is built over the worn items under it, where
+**Status:** version 0.10 (2026-12-08): an outer garment is built over the worn items under it too, and while a
+worn garment that keeps no source could lie under an item, that item stays as it was made (§5.8 rule 7, VRMX-W W40,
+for review); §12.8. Version 0.9 (2026-12-08): what lies over other clothes is built over the worn items under it, where
 they are not the ones it was made over (§5.8 rule 7, VRMX-W W39, for review); §12.7. Version 0.8 (2026-12-08): an accessory worn over other clothes is built again from its source too,
 in place of following its bones (§5.8 rule 6, VRMX-W W38); §12.6. Version 0.7 (2026-12-08): an item built again from
 its source on the body, in place of Spec-fit (§5.8, VRMX-W W37); §12.5. Version 0.6 (2026-11-18; notes on other tools' internals removed, 2026-11-26, VRMX-A D38). All five steps are built in the reference library
@@ -418,9 +420,10 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    Spec, and builds the cloth out from the body's own surface, reshaped by the same skinning the body takes (§5.2).
    So the garment keeps the item's vertices, triangles, UVs and textures, and the character's hand adjustments
    (VRMX-A §7.5) apply after it as after Spec-fit. If the body gives another mesh, Spec-fit.
-4. **Over what it was built over.** A garment built to clear others (an outer layer) is built again over the same
-   ones, as its source records, on the same body. Layers fitted by Spec-fit over it clear it as they clear any inner
-   garment (§5.5). What lies over other clothes takes the worn ones instead (rule 7).
+4. **Over what it was built over.** A garment built to clear others (a skirt over a top, a dress over leggings) is
+   built again over the same ones, as its source records, on the same body. Layers fitted by Spec-fit over it clear
+   it as they clear any inner garment (§5.5). An outer garment, an accessory and a tail take the worn ones instead
+   (rule 7).
 5. **Back into Spec's space** as Spec-fit's result is (§5.6): each point through the skinning of the weights it is
    written with, which are the body's under it, as the tool built them.
 6. **Also what is worn over other clothes.** A body accessory that follows its bones (an apron, a tie, a bow, a
@@ -435,27 +438,42 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
 7. **Over what is worn.** What lies over other clothes clears the clothes it was built over, and no others. Worn
    with another outfit's, it is under them: a tail made alone had 94 of the 145 vertices past its root under a skirt
    on Spec, a tie made alone 144 of its 165 behind a sweatshirt's cloth, a belt made over a T-shirt all 175 inside
-   a sweatshirt. So an accessory of rule 6, and a pinned item whose source says it lies over clothes (a tail, which
-   comes out through the cloth on the hips), is built over **the worn items under it, each as its own source builds
-   it there**, in place of the ones its source records, on every body, Spec's included:
+   a sweatshirt, a jacket made over a T-shirt 212 of its 2006 inside a sweatshirt, a robe made alone 282 of its 7410
+   inside a wide dress. So an accessory of rule 6, a pinned item whose source says it lies over clothes (a tail,
+   which comes out through the cloth on the hips), and an outer garment (a jacket, a coat, a robe) is built over
+   **the worn items under it, each as its own source builds it there**, in place of the ones its source records, on
+   every body, Spec's included:
    - **Which they are is read from the sources**: the tool's layers, and among items of one layer the one put on
-     later is over the other (so one taken off and put on again is then on top). A worn item with no source of
-     this tool's version is not counted, since nothing is known of it but its model. Each item under it is taken
+     later is over the other (so one taken off and put on again is then on top). Each item under it is taken
      as its own source builds it on that body by these rules: a hand adjustment of it, or its automatic fit
      switched off, is not seen.
+   - **Not while a garment without a source could lie under it.** Of a worn garment with no source of this tool's
+     version nothing is known but its model, so nothing is built over it. What could lie over it is not built over
+     the other worn items either: that would build it as though the garment were not there (measured: an apron made
+     over a dress, worn with that dress without its source, went from none to 1621 of its 2177 vertices inside the
+     dress; a tail from 25 to 126 of 207 under its skirt). The item is then as rules 2 to 6 give it. Which garment
+     could lie under what is read from its slot: socks, bottoms and tops under everything this rule covers; a
+     one-piece under all of it but a band on the leg; an outer garment under another outer garment and under a
+     tail. Hair, shoes, gloves, accessories and pinned items are under nothing.
    - **Only where it differs.** Where the worn items under it are the builds its source records (the same sources,
      over the same builds, in any order), it is the item as rules 2 to 6 give it: on Spec, the model as written.
    - **The same mesh.** Built over what is worn it must give the item's vertices and triangles (rule 2; their
      places differ). If it does not, or cannot be built, the item is as it was made, by rule 6 or as pinned.
    - **A pinned item is built on Spec**, over the worn items as they are on Spec, and follows its bone from there
      with the bone's size, like any pinned item (VRMX-W §5.4).
-   - **Not** when the character switched the automatic fit off for it or adjusted it by hand.
+   - **Not** when the character switched the automatic fit off for it; nor, for an accessory or a pinned item,
+     when it was adjusted by hand. An outer garment adjusted by hand is still built so: it is Spec-fitted, and its
+     adjustment applies after, as rule 3 says.
 
-   Built over what is worn, none of the vertices above is behind the cloth, on Spec and on thin, heavy, tall and
-   short bodies (the belt 0 to 7 of 175, in a sweatshirt's loose hem: it is then the belt made with those clothes,
-   vertex for vertex). Taken off again, the clothes leave the item as it was made. Nothing is stored in the item
-   or the character. An outer garment is not covered and keeps rule 4: a coat made over a T-shirt, worn over
-   another outfit's sweatshirt, has 209 to 222 of its 2006 vertices behind it (to 18.9 mm).
+   Built over what is worn, none of the accessory's or the tail's vertices above is behind the cloth, on Spec and
+   on thin, heavy, tall and short bodies (the belt 0 to 7 of 175, in a sweatshirt's loose hem: it is then the belt
+   made with those clothes, vertex for vertex). An outer garment built so is the garment made with those clothes,
+   vertex for vertex, on the same five bodies: the jacket then has 11 to 22 of its 2006 vertices inside the
+   sweatshirt (at the cuffs and the hem, as it has when the two are made together), the robe none inside the dress.
+   Taken off again, the clothes leave the item as it was made. Nothing is stored in the item or the character.
+   Not covered, and kept by rule 4: a skirt, a dress or a top worn with another outfit's clothes (a skirt made
+   alone has 388 to 518 of its 1950 vertices under another outfit's sweatshirt, where that sweatshirt's hem hangs
+   over its waist).
 
 It is computed like Spec-fit, at each write and in the live view, never stored in the item; it needs no measuring of
 the body. The reference library calls it the `recipe` method in its fit reports (vrmx-core `fitWorn`, `specModel`);
@@ -604,6 +622,15 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.8 Changes from version 0.9
+
+Proposed 2026-12-08, for review, from wearing one outfit's jacket or robe over another's clothes, and from wearing
+either with a garment that keeps no source (VRMX-W W40).
+
+| | Where | 0.9 | 0.10 |
+|---|---|---|---|
+| W40 | §5.8 rule 7; rule 4 | an outer garment was built over the garments its source records, whatever was worn; a worn garment with no source was left out, and what lay over it was built over the rest | an outer garment that keeps its source is built over the worn items under it too, and its hand adjustment applies after; while a garment with no source could lie under an item (by its slot), that item stays as it was made |
 
 ## 12.7 Changes from version 0.8
 
