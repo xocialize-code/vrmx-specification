@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.8 (2026-12-08): an accessory worn over other clothes is built again from its source too,
+**Status:** version 0.9 (2026-12-08): what lies over other clothes is built over the worn items under it, where
+they are not the ones it was made over (§5.8 rule 7, VRMX-W W39, for review); §12.7. Version 0.8 (2026-12-08): an accessory worn over other clothes is built again from its source too,
 in place of following its bones (§5.8 rule 6, VRMX-W W38); §12.6. Version 0.7 (2026-12-08): an item built again from
 its source on the body, in place of Spec-fit (§5.8, VRMX-W W37); §12.5. Version 0.6 (2026-11-18; notes on other tools' internals removed, 2026-11-26, VRMX-A D38). All five steps are built in the reference library
 (`vrmxa-core/src/fit/`) and checked (§8). Version 0.3 settled the choices that building steps 2 to 5 found
@@ -419,7 +420,7 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    (VRMX-A §7.5) apply after it as after Spec-fit. If the body gives another mesh, Spec-fit.
 4. **Over what it was built over.** A garment built to clear others (an outer layer) is built again over the same
    ones, as its source records, on the same body. Layers fitted by Spec-fit over it clear it as they clear any inner
-   garment (§5.5).
+   garment (§5.5). What lies over other clothes takes the worn ones instead (rule 7).
 5. **Back into Spec's space** as Spec-fit's result is (§5.6): each point through the skinning of the weights it is
    written with, which are the body's under it, as the tool built them.
 6. **Also what is worn over other clothes.** A body accessory that follows its bones (an apron, a tie, a bow, a
@@ -429,8 +430,32 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    74 at Bust Size +1 (up to 9.7 mm), and none built again; a belt over a shirt and a skirt 20 of 175 at the first
    (up to 3.1 mm), and none. Where it cannot be built again (rules 1 to 3), it follows its bones as written, never
    Spec-fit. It is not built again when the character switched the automatic fit off for it, or adjusted it by hand
-   (VRMX-A §7.5: an accessory's adjustment is made on the item as written and stays with it); a pinned item never
-   is.
+   (VRMX-A §7.5: an accessory's adjustment is made on the item as written and stays with it); a pinned item is
+   only by rule 7.
+7. **Over what is worn.** What lies over other clothes clears the clothes it was built over, and no others. Worn
+   with another outfit's, it is under them: a tail made alone had 94 of the 145 vertices past its root under a skirt
+   on Spec, a tie made alone 144 of its 165 behind a sweatshirt's cloth, a belt made over a T-shirt all 175 inside
+   a sweatshirt. So an accessory of rule 6, and a pinned item whose source says it lies over clothes (a tail, which
+   comes out through the cloth on the hips), is built over **the worn items under it, each as its own source builds
+   it there**, in place of the ones its source records, on every body, Spec's included:
+   - **Which they are is read from the sources**: the tool's layers, and among items of one layer the one put on
+     later is over the other (so one taken off and put on again is then on top). A worn item with no source of
+     this tool's version is not counted, since nothing is known of it but its model. Each item under it is taken
+     as its own source builds it on that body by these rules: a hand adjustment of it, or its automatic fit
+     switched off, is not seen.
+   - **Only where it differs.** Where the worn items under it are the builds its source records (the same sources,
+     over the same builds, in any order), it is the item as rules 2 to 6 give it: on Spec, the model as written.
+   - **The same mesh.** Built over what is worn it must give the item's vertices and triangles (rule 2; their
+     places differ). If it does not, or cannot be built, the item is as it was made, by rule 6 or as pinned.
+   - **A pinned item is built on Spec**, over the worn items as they are on Spec, and follows its bone from there
+     with the bone's size, like any pinned item (VRMX-W §5.4).
+   - **Not** when the character switched the automatic fit off for it or adjusted it by hand.
+
+   Built over what is worn, none of the vertices above is behind the cloth, on Spec and on thin, heavy, tall and
+   short bodies (the belt 0 to 7 of 175, in a sweatshirt's loose hem: it is then the belt made with those clothes,
+   vertex for vertex). Taken off again, the clothes leave the item as it was made. Nothing is stored in the item
+   or the character. An outer garment is not covered and keeps rule 4: a coat made over a T-shirt, worn over
+   another outfit's sweatshirt, has 209 to 222 of its 2006 vertices behind it (to 18.9 mm).
 
 It is computed like Spec-fit, at each write and in the live view, never stored in the item; it needs no measuring of
 the body. The reference library calls it the `recipe` method in its fit reports (vrmx-core `fitWorn`, `specModel`);
@@ -579,6 +604,15 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.7 Changes from version 0.8
+
+Proposed 2026-12-08, for review, from VRMX Studio's first tails and from wearing one outfit's accessories with
+another's clothes (VRMX-W W39).
+
+| | Where | 0.8 | 0.9 |
+|---|---|---|---|
+| W39 | §5.8 rule 7; rules 4 and 6 | what lies over other clothes was built over the garments its source records, whatever was worn; a pinned item was never built again | an accessory or a tail that keeps its source is built over the worn items under it where they are not the ones its source records, on Spec's body too; a pinned one is built on Spec and follows its bone |
 
 ## 12.6 Changes from version 0.7
 
