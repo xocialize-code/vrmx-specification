@@ -2,8 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.7 (2026-12-08): an item built again from its source on the body, in place of Spec-fit (§5.8,
-VRMX-W W37); §12.5. Version 0.6 (2026-11-18; notes on other tools' internals removed, 2026-11-26, VRMX-A D38). All five steps are built in the reference library
+**Status:** version 0.8 (2026-12-08): an accessory worn over other clothes is built again from its source too,
+in place of following its bones (§5.8 rule 6, VRMX-W W38); §12.6. Version 0.7 (2026-12-08): an item built again from
+its source on the body, in place of Spec-fit (§5.8, VRMX-W W37); §12.5. Version 0.6 (2026-11-18; notes on other tools' internals removed, 2026-11-26, VRMX-A D38). All five steps are built in the reference library
 (`vrmxa-core/src/fit/`) and checked (§8). Version 0.3 settled the choices that building steps 2 to 5 found
 inside §5 (SPEC-QUESTIONS #47 to #60), so two apps compute the same fit; §12.1 lists them. Version 0.4 says
 which skin a fitted garment's weights come from and how the measurer finds a shoe lift (#62, #63); §12.2. Version 0.5 lists a station's `axis` values (#82); §12.3. Version 0.6 adds a check on the character's model as written, now that skin under worn items may be hidden (#100); §12.4. Version 0.2 brought the proposal into the specification repository; §12 lists what changed from 0.1.
@@ -421,6 +422,15 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    garment (§5.5).
 5. **Back into Spec's space** as Spec-fit's result is (§5.6): each point through the skinning of the weights it is
    written with, which are the body's under it, as the tool built them.
+6. **Also what is worn over other clothes.** A body accessory that follows its bones (an apron, a tie, a bow, a
+   belt: slot `accessory`, VRMX-W §6) and keeps its source is built again by rules 1 to 5. The cloth under it is
+   fitted to the body and moves otherwise than the accessory's bones, so carried by them it sinks into that cloth: a
+   bow on a long-sleeved top had 72 of its 259 vertices behind the top's cloth at Slender +1 with Waist Size −1 and
+   74 at Bust Size +1 (up to 9.7 mm), and none built again; a belt over a shirt and a skirt 20 of 175 at the first
+   (up to 3.1 mm), and none. Where it cannot be built again (rules 1 to 3), it follows its bones as written, never
+   Spec-fit. It is not built again when the character switched the automatic fit off for it, or adjusted it by hand
+   (VRMX-A §7.5: an accessory's adjustment is made on the item as written and stays with it); a pinned item never
+   is.
 
 It is computed like Spec-fit, at each write and in the live view, never stored in the item; it needs no measuring of
 the body. The reference library calls it the `recipe` method in its fit reports (vrmx-core `fitWorn`, `specModel`);
@@ -569,6 +579,14 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.6 Changes from version 0.7
+
+Proposed 2026-12-08, for review, from VRMX Studio's first ties, bows and belts (VRMX-W W38).
+
+| | Where | 0.7 | 0.8 |
+|---|---|---|---|
+| W38 | §5.8 rule 6 | an accessory with a source followed its bones on every body | a body accessory worn over other clothes that keeps its source is built again on the body; where it cannot be, it follows its bones as before |
 
 ## 12.5 Changes from version 0.6
 

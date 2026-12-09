@@ -2,7 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.21 (2026-12-08). Proposed as **item format version 1**. 0.21 lets an app that holds the tool an
+**Status:** draft 0.22 (2026-12-08). Proposed as **item format version 1**. 0.22 has a body accessory worn over
+other clothes built again from its source too, in place of following its bones (§7, W38, for review; FITTING.md §5.8
+rule 6); no file changes. 0.21 lets an app that holds the tool an
 item was made with build the item again on the character's body instead of Spec-fitting it (§7, W37; FITTING.md
 §5.8); no file changes. 0.20 proposes `origin.withHair`, which
 links a head accessory item to the hair it was made with (§11, W36, for review); no file changes. 0.19 has hair follow
@@ -433,7 +435,10 @@ For `spec-fit`, three more keys (FITTING.md §6):
   without the tool) takes the item's `fit.method` as written. Garments from VRMX Studio's outfit builder are the
   first case: their recipe is kept under `extensions/x-xocialize.outfit-recipe/`. Measured on a T-shirt under a
   skirt at Slender +1 and Waist Size −1, Spec-fit put 14.6 % of the shirt under the skirt through it; built again,
-  none.
+  none. A body accessory worn over other clothes (an apron, a tie, a bow, a belt) is built again the same way in
+  place of `bones` (W38; FITTING.md §5.8 rule 6): the cloth under it is fitted to the body, and carried by its bones
+  it sinks into that cloth (a bow on a top: 74 of its 259 vertices at Bust Size +1, none built again). Where it
+  cannot be built again it follows its bones as written.
 - **The model is never changed.** `model.glb` always holds the Spec-fitted shape, and the item's
   fit rule is its own. Neither is altered by any character.
 - **Fit coordinates are computed, not stored** (W4): on first wear, then cached by the app.
@@ -769,6 +774,7 @@ value), and the fallback rules (another version, a model the source doesn't buil
 | | Question | Decided (the details proposed) | Alternative |
 |---|---|---|---|
 | **W37** | How does an item made from a source fit a body Spec-fit fits poorly? | **Built again from its source** (§7, FITTING.md §5.8), cut as on Spec and grown on the body, when the app holds the same version of the tool and the source builds the item's own model on Spec; otherwise `fit.method` as written. Nothing is added to the item: the source it already keeps (§10, W14) is enough | A new `fit.method` value naming the source, which a reader without the tool could not honour, and which would have to be written into every such item |
+| **W38** | How does an accessory worn over other clothes fit a changed body? Its bones do not move as the fitted cloth under it does (for review) | **Built again from its source** as W37's garments are (§7, FITTING.md §5.8 rule 6), when it keeps one and the app holds the tool; otherwise `bones` as written, never Spec-fit. Not when the character switched its automatic fit off or adjusted it by hand; a pinned item never is. Nothing is added to the item | Spec-fit for accessories (it knows a garment only as a model, and has no class for a tie or a belt); a wider gap from the cloth, which shows on Spec |
 
 **Open:** whether a `.vrmxw` may say it lies in a scene but never enters a closet (VRMX-I §16, Q10;
 OPEN-ISSUES §6).
