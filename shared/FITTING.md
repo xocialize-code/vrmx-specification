@@ -2,7 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.10 (2026-12-08): an outer garment is built over the worn items under it too, and while a
+**Status:** version 0.11 (2026-12-10): a garment built again keeps its own bones, with the springs, colliders and
+constraints on them, each placed as its source places it on the body (§5.8 rule 8, VRMX-W W41, for review); §12.9.
+Version 0.10 (2026-12-08): an outer garment is built over the worn items under it too, and while a
 worn garment that keeps no source could lie under an item, that item stays as it was made (§5.8 rule 7, VRMX-W W40,
 for review); §12.8. Version 0.9 (2026-12-08): what lies over other clothes is built over the worn items under it, where
 they are not the ones it was made over (§5.8 rule 7, VRMX-W W39, for review); §12.7. Version 0.8 (2026-12-08): an accessory worn over other clothes is built again from its source too,
@@ -474,6 +476,18 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    Not covered, and kept by rule 4: a skirt, a dress or a top worn with another outfit's clothes (a skirt made
    alone has 388 to 518 of its 1950 vertices under another outfit's sweatshirt, where that sweatshirt's hem hangs
    over its waist).
+8. **With its own bones.** A garment whose source gives it bones of its own (the chains a skirt's cloth hangs from,
+   and the nodes their roots follow the legs by: VRMX-W §5.5, W41) is built again with them. They must be the
+   item's: the same bones by name, each within 0.1 mm of where the source puts it on Spec, and the same following
+   nodes, to the same humanoid bones by the same weights. If they are not, or the source gives other bones on this
+   body than on Spec, Spec-fit. Built again, the cloth's weights to those bones are the source's on this body, and
+   the item's springs, colliders and constraints are carried as they are. Each bone is seated where the source
+   puts it on this body; a node that turns with a humanoid bone about that bone's own joint goes on standing at
+   that joint, since carried by its parent alone it would be left where the joint was on Spec and turn the cloth
+   about the wrong place. At rest nothing moves: on Spec and on thin, heavy, tall and short bodies the cloth of
+   eight swinging garments stays where it was built (0.00 mm, springs running). An outer garment or an accessory
+   built over a dress or a skirt (rule 7) keeps the bones it was made with: where the cloth now under it swings
+   otherwise than the cloth it was made over, the two part in a walk, and the fit report says so.
 
 It is computed like Spec-fit, at each write and in the live view, never stored in the item; it needs no measuring of
 the body. The reference library calls it the `recipe` method in its fit reports (vrmx-core `fitWorn`, `specModel`);
@@ -622,6 +636,15 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.9 Changes from version 0.10
+
+Proposed 2026-12-10, for review, from building skirts whose cloth hangs from chains that follow both legs
+(VRMX-W W41).
+
+| | Where | 0.10 | 0.11 |
+|---|---|---|---|
+| W41 | §5.8 rule 8 | a garment built again was skinned to humanoid bones only | a garment whose source gives it bones of its own is built again with them, when they are the item's; a node that turns with a humanoid bone about its joint stays at that joint on the body; else Spec-fit |
 
 ## 12.8 Changes from version 0.9
 

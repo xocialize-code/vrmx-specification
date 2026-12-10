@@ -2,7 +2,10 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.24 (2026-12-08). Proposed as **item format version 1**. 0.24 has an outer garment built over
+**Status:** draft 0.25 (2026-12-10). Proposed as **item format version 1**. 0.25 lets a worn item's own nodes
+follow humanoid bones by `VRMC_node_constraint`, so a skirt's chains hang from both legs, and keeps the weight of a
+bone under such a node (§5, §5.3, §5.5, §13, W41, for review; FITTING.md §5.8 rule 8): **a model may now carry that
+extension**. 0.24 has an outer garment built over
 the worn items under it too, and keeps an item as it was made while a worn garment with no source could lie under
 it (§7, W40, for review; FITTING.md §5.8 rule 7); no file changes. 0.23 has what lies over other clothes
 (such an accessory, and a pinned tail) built over the worn items under it where they are not the ones it was made
@@ -259,13 +262,15 @@ self-contained glTF 2.0 binary with no `VRMC_vrm`, so a VRM runtime treats it as
 glTF viewer can preview it; embedded PNG or JPEG textures; morph targets named in
 `mesh.extras.targetNames`. A `.vrmxw` adds:
 
-- Extensions it may use, the same ones a VRM 1.0 may use: the core's, and `VRMC_springBone`:
+- Extensions it may use, the same ones a VRM 1.0 may use: the core's, `VRMC_springBone` and
+  `VRMC_node_constraint`:
 
   | Extension | For |
   |---|---|
   | `VRMC_materials_mtoon` | the toon look, kept exactly as authored |
   | `KHR_materials_unlit` | MToon's fallback, as in a VRM |
   | `VRMC_springBone` (and its `extended_collider` and `limit` extensions) | parts that swing |
+  | `VRMC_node_constraint` | the item's own nodes that follow humanoid bones (§5.5, W41) |
   | `KHR_texture_transform`, `KHR_materials_emissive_strength` | as in a VRM |
 
 - No physics extensions. Colliders and sensors are the world form's (§5.6).
@@ -287,7 +292,8 @@ lift is taken out when the item is brought in (§7.1).
 ### 5.3 Rules for `worn` items
 
 1. Every mesh has a skin. Its joints are either **humanoid bones** or the item's **own bones**
-   (spring chains), which descend from a humanoid bone.
+   (spring chains, and bones under a node that follows humanoid bones, §5.5), which descend from a
+   humanoid bone.
 2. `rig.humanBones` maps each humanoid bone name the item uses to its node index in `model.glb`.
    Readers match bones through this map, never through node names.
 3. Weights on any other bone (a donor's helper bones) are moved to the nearest humanoid ancestor
@@ -298,7 +304,9 @@ lift is taken out when the item is brought in (§7.1).
    A body bone stays a helper bone even when the donor makes it a spring joint, as VRoid does with
    the bust: it is folded in like any other, never carried as the item's own chain, since a chain
    of the garment's own would sway apart from the body under it (W21). A garment's own chains
-   (a skirt, ribbons, sleeves) are kept.
+   (a skirt, ribbons, sleeves) are kept. So is the weight of a bone that hangs from a node with a
+   constraint to a humanoid bone (§5.5): it moves otherwise than its humanoid ancestor does, so
+   folding it in would move the cloth (W41).
 4. For humanoid joints, the inverse bind matrices are **Spec's**. This is what "fitted to Spec"
    means, and it makes wearing the item on Spec a no-op (§13, "No change on Spec").
 5. At most 4 influences per vertex (`JOINTS_0` / `WEIGHTS_0`).
@@ -324,6 +332,25 @@ lift is taken out when the item is brought in (§7.1).
   (VRMC_springBone's own rules).
 - A writer may add spring chains to an item that has none (the four steps' Movement step, §14):
   each is a chain of the item's own bones and descends from one humanoid bone (W25).
+- **A node that follows humanoid bones** (W41, for review). One of the item's own nodes may carry a
+  `VRMC_node_constraint` (VRM 1.0) whose source is a humanoid bone in `rig.humanBones`. It descends
+  from a humanoid bone as a chain does, and it is never a humanoid bone itself: those constraints
+  are the character's. What hangs from it (a chain's root, a bone that carries cloth) then moves
+  with more than one bone of the body.
+  - *What it is for.* A skirt's cloth lies on both legs. A chain hung from the hips alone leaves
+    them when the character sits: on the reference skirt, seated, 35.4 % of the covered skin came
+    through the cloth (up to 162 mm), against 0.27 % for the same skirt carried by the legs' own
+    weights. With each chain's root under two nodes, one turned by a rotation constraint to the left
+    upper leg and one to the right, by shares that add to 1 round the body, it is 0.27 % again, and
+    the chain still swings.
+  - *At wear time* the node is re-seated with its chain, and its source becomes the character's
+    matching bone. Where the source's joint is the place the node stands (a node that turns with a
+    leg about the leg's joint), it goes on standing at that joint on a reshaped body
+    (FITTING.md §5.8 rule 8).
+  - *A reader runs them.* Constraints are resolved before the springs in each step, as VRM 1.0
+    runtimes do. An app that carries the chains into a character's model without their constraints
+    gets the chains hung from the hips: the failure above. What an app that cannot run constraints
+    should do with such an item is not settled here (open with W41).
 
 ### 5.6 The world form (`world.glb`)
 
@@ -665,6 +692,7 @@ core's state keys, licence. A `.vrmxw` adds:
 | States | each `bone` is in `rig.humanBones` |
 | **No change on Spec** | worn on unedited Spec, no vertex moves more than 1e-6 m (FITTING.md §8). A reader without the fitting code checks the file instead: every humanoid joint's inverse bind matrix is Spec's to within 1e-5, and it says which check it ran |
 | Springs | VRMC_springBone's own rules hold (§5.5) |
+| Constraints | each `VRMC_node_constraint` is on one of the item's own nodes, never on a humanoid bone; it has one of `rotation`, `roll` or `aim`, whose `source` is a humanoid bone in `rig.humanBones` and whose `weight`, when given, is from 0 to 1 (§5.5). A warning when the node does not descend from a humanoid bone |
 | Type | `type` is one of §6's, or an `x-<vendor>.<name>` that names a slot of §6 |
 | Animations | every clip file exists; every set requires at least one of the item's tags |
 | World form | only with `world`: `world.file` is an entry; `world.glb` passes VRMX-I's Model, Shapes, Bodies and node-name checks; `world.type`, when present, is a VRMX-I type; the world sections pass VRMX-I's Joints, States, Verbs and Seat, spawn rows against `world.glb`; each `show` and `morphs` name is in `model.glb` or `world.glb`. Without `world`, no world section is present |
@@ -787,6 +815,7 @@ value), and the fallback rules (another version, a model the source doesn't buil
 | **W38** | How does an accessory worn over other clothes fit a changed body? Its bones do not move as the fitted cloth under it does (for review) | **Built again from its source** as W37's garments are (§7, FITTING.md §5.8 rule 6), when it keeps one and the app holds the tool; otherwise `bones` as written, never Spec-fit. Not when the character switched its automatic fit off or adjusted it by hand; a pinned item never is. Nothing is added to the item | Spec-fit for accessories (it knows a garment only as a model, and has no class for a tie or a belt); a wider gap from the cloth, which shows on Spec |
 | **W39** | An accessory or a tail clears the clothes it was made over. What when it is worn with another outfit's? (for review) | **Built over the worn items under it**, each as its own source builds it on that body, where they are not the ones its source records (§7, FITTING.md §5.8 rule 7): on every body, Spec's included, at each write and in the live view. Which they are is read from the sources (the tool's layers; in one layer the one put on later is over the other); a worn item with no source is not counted (W40 changes this: while one could lie under the item, the item stays as it was made), and a hand adjustment of the item under is not seen. A pinned item whose source lies over clothes (a tail) is built on Spec and follows its bone from there, so W38's "a pinned item never is" now holds only for one worn with what it was made with. It must give the item's own mesh, else the item is as it was made. Not when the automatic fit is off or the item was adjusted by hand. Nothing is added to the item or the character | Clearing every worn model point by point, as Spec-fit clears inner layers (it moves a tie's or a tail's shape instead of making it for what it lies on); keeping in the character what an item was last built over (it is read from what is worn); outer garments too (a coat over another outfit's top: measured, 209 to 222 of 2006 vertices behind it; taken since, W40) |
 | **W40** | Should an outer garment be built over what is worn too? And what of an item worn over a garment that keeps no source? (for review) | **Yes**: a jacket, a coat or a robe that keeps its source is built over the worn items under it where they are not the ones its source records, as W39 has an accessory and a tail (FITTING.md §5.8 rule 7). It is then the garment made with those clothes, vertex for vertex. A hand adjustment does not keep it as made: it is Spec-fitted, and the adjustment applies after its fit (VRMX-A §7.5); switching its automatic fit off does. **And while a worn garment with no source of this tool's version could lie under an item**, that item stays as it was made, in place of W39's "is not counted": built over the rest it was built as though that garment were not there (an apron made over a dress, worn with that dress without its source, went from none to 1621 of its 2177 vertices inside it). Which garment could lie under what is read from its slot: socks, bottoms and tops under all such items; a one-piece under all but a band on the leg; an outer garment under another and under a tail; hair, shoes, gloves, accessories and pinned items under nothing. Nothing is added to the item or the character | Every garment built over what is worn (a skirt, a dress and a top keep what they were made over: a skirt made alone has 388 to 518 of its 1950 vertices under another outfit's untucked sweatshirt, which is how a skirt under a loose top is worn; the operator's call); reading an unreadable garment's layer from its model; holding only the items whose region the unreadable garment covers (its slot is all that is known without measuring it) |
+| **W41** | May an item's own nodes follow humanoid bones? (for review) | **Yes**, by `VRMC_node_constraint` on the item's own nodes, each to a humanoid bone in `rig.humanBones` (§5.5), and a bone under such a node keeps its weight (§5.3 rule 3). Proposed 2026-12-10 from building skirts that swing: W25 has a chain descend from one humanoid bone, and a skirt's chain hung from the hips alone leaves the legs when the character sits (35.4 % of the covered skin through the cloth, seated; 0.27 % carried by the legs). Roots that follow both upper legs give 0.27 % again. A rebuilt garment keeps these bones (FITTING.md §5.8 rule 8). **It is a file change**: a model may carry `VRMC_node_constraint`, and a reader that carries the chains without their constraints gets the failure above. The alternative, not taken: keep W25 as it is and carry such cloth by the legs' weights alone, with no swing (what an item with no chains does today). Not settled by this row: whether such a skirt is good enough to ship is the app's question (its stretch in a walk is a little wider than the still skirt's). |
 
 **Open:** whether a `.vrmxw` may say it lies in a scene but never enters a closet (VRMX-I §16, Q10;
 OPEN-ISSUES §6).

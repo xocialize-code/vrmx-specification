@@ -53,6 +53,7 @@ A `.vrmxw` is a small ZIP: `vrmxw.json`, then `model.glb`, fitted to Spec
 - `id` is the item, kept through every edit; `revision` counts saves, from 1 ([§3](vrmx-w/VRMX-W.md#3-container)).
 - `slot`, `type` and `kind` (`worn`, skinned; or `pin`, on one bone) say how it is worn ([§5.2](vrmx-w/VRMX-W.md#52-two-kinds-of-item), [§6](vrmx-w/VRMX-W.md#6-slots-and-types)).
 - Match bones through `rig.humanBones`, never by node name ([§5.3](vrmx-w/VRMX-W.md#53-rules-for-worn-items)).
+- A worn item's own nodes may carry `VRMC_node_constraint`, each to a humanoid bone, so that cloth hangs from a leg's turn: run the constraints before the springs ([§5.5](vrmx-w/VRMX-W.md#55-parts-that-swing), W41, for review).
 - `fit` says how to move it onto a body; shoes carry `fit.lift`, which raises the wearer (0 to 0.3 m, 0 when they add none; [§7](vrmx-w/VRMX-W.md#7-fit), [§7.1](vrmx-w/VRMX-W.md#71-shoes-raise-the-body)).
 - Copied into a closet, a pinned item's `attach.bone` becomes the entry's `bone` ([§12](vrmx-w/VRMX-W.md#12-transfer-into-a-character), W28).
 - `states` name the ways it can be worn; the first is the default ([§8](vrmx-w/VRMX-W.md#8-attachment-and-states)).
