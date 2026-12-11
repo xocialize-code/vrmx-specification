@@ -2,10 +2,11 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.12 (2026-12-10): whether an item's own bones are its source's is read at every draw and never
-kept between draws; and a proposal, not in force, for an item whose mesh is its source's and whose own bones are not
-(one made before its source's bones changed): worn as its source builds it now, in its own look, and so still built
-again (§5.8 rule 8, for review); §12.10. Version 0.11 (2026-12-10): a garment built again keeps its own bones, with the springs, colliders and
+**Status:** version 0.13 (2026-12-10): an item whose mesh is its source's and whose own bones are not (one made
+before its source's bones changed) is worn as its source builds it now, in its own look, and so is still built
+again: in force by the operator's decision of the same day to turn it on in the reference library, its wording for
+review (§5.8 rule 8); §12.11. Version 0.12 (2026-12-10): whether an item's own bones are its source's is read at
+every draw and never kept between draws; the rule above as a proposal (§5.8 rule 8, for review); §12.10. Version 0.11 (2026-12-10): a garment built again keeps its own bones, with the springs, colliders and
 constraints on them, each placed as its source places it on the body (§5.8 rule 8, VRMX-W W41, for review); §12.9.
 Version 0.10 (2026-12-08): an outer garment is built over the worn items under it too, and while a
 worn garment that keeps no source could lie under an item, that item stays as it was made (§5.8 rule 7, VRMX-W W40,
@@ -482,8 +483,9 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
 8. **With its own bones.** A garment whose source gives it bones of its own (the chains a skirt's cloth hangs from,
    and the nodes their roots follow the legs by: VRMX-W §5.5, W41) is built again with them. They must be the
    item's: the same bones by name, each within 0.1 mm of where the source puts it on Spec, and the same following
-   nodes, to the same humanoid bones by the same weights. If they are not, or the source gives other bones on this
-   body than on Spec, Spec-fit. Built again, the cloth's weights to those bones are the source's on this body, and
+   nodes, to the same humanoid bones by the same weights. If they are not (after an item whose mesh is its
+   source's has been given its source's bones, below), or the source gives other bones on this body than on Spec,
+   Spec-fit. Built again, the cloth's weights to those bones are the source's on this body, and
    the item's springs, colliders and constraints are carried as they are. Each bone is seated where the source
    puts it on this body; a node that turns with a humanoid bone about that bone's own joint goes on standing at
    that joint, since carried by its parent alone it would be left where the joint was on Spec and turn the cloth
@@ -499,23 +501,24 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    until 2026-12-10: with one cache kept across draws a swinging garment drawn alone and then with another item
    merged before it failed at a write and was hung one node off in a live view.)
 
-   *An item whose bones are not its source's* (proposed, **not in force**; for review, 2026-12-10). A source's
-   bones can change while its mesh does not: a chain rooted elsewhere, or with other joints, under the same cloth.
-   An item made before such a change has the mesh its source builds, vertex for vertex, and bones its source no
-   longer builds; by the rule above it is Spec-fitted, or follows its bones, as it was made. Proposed: the wearer
-   wears the garment as its source builds it now (the source's mesh, bones, weights, springs, colliders and
-   constraints) in the item's own look (its materials, textures, pictures and UVs, as they are in the item), and
-   builds it again from there as any other item, for the body and over what is worn. The item's file is not
-   changed, and the fit report names the item and says its own bones were set aside. It would be done wherever
-   the worn pieces are put together, in the live view as at a write, so both show the same bones; and not where
-   the mesh is not the source's (rule 1 fails), for an item whose source was written by another builder version,
-   or for a pinned piece. Measured in the reference library, where it is built and switched off: eight tails
-   made on a chain rooted at the tail's root, and six swept garments made on chains planned otherwise (a skirt, a
-   long skirt, a dress, a robe, and a dress with its apron), are, so prepared, byte for byte the models of the
-   same items made now; worn on Spec and on thin, heavy, tall and short bodies, alone and with other clothes (170
-   cases), each gives the avatar the item made now gives (drawn without hiding skin; with skin hidden the two
-   differ only in the closet's own hash, since the closet still holds the item as it was made). It is off there
-   because one bar of its measure, a cost, was not met: turning it on is the operator's decision.
+   *An item whose bones are not its source's* (in force by the operator's decision of 2026-12-10; the wording for
+   review). A source's bones can change while its mesh does not: a chain rooted elsewhere, or with other joints,
+   under the same cloth. An item made before such a change has the mesh its source builds, vertex for vertex, and
+   bones its source no longer builds; by the rule above alone it would be Spec-fitted, or follow its bones, as it
+   was made. The wearer wears the garment as its source builds it now (the source's mesh, bones, weights, springs,
+   colliders and constraints) in the item's own look (its materials, textures, pictures and UVs, as they are in
+   the item), and builds it again from there as any other item, for the body and over what is worn. The item's
+   file is not changed, and the fit report names the item and says its own bones were set aside. It is done
+   wherever the worn pieces are put together, in the live view as at a write, so both show the same bones; and
+   not where the mesh is not the source's (rule 1 fails), for an item whose source was written by another builder
+   version, or for a pinned piece. Measured in the reference library: eight tails made on a chain rooted at the
+   tail's root, and six swept garments made on chains planned otherwise (a skirt, a long skirt, a dress, a robe,
+   and a dress with its apron), are, so prepared, byte for byte the models of the same items made now; worn on
+   Spec and on thin, heavy, tall and short bodies, alone and with other clothes (170 cases), each gives the avatar
+   the item made now gives (drawn without hiding skin; with skin hidden the two differ only in the closet's own
+   hash, since the closet still holds the item as it was made). One bar of its measure, a cost, was not met
+   (preparing the worn pieces of five garments that need nothing takes 0.23 ms where it took 0.20), and the
+   operator turned it on with that known.
 
 It is computed like Spec-fit, at each write and in the live view, never stored in the item; it needs no measuring of
 the body. The reference library calls it the `recipe` method in its fit reports (vrmx-core `fitWorn`, `specModel`);
@@ -664,6 +667,15 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.11 Changes from version 0.12
+
+2026-12-10: the operator's decision to turn on, in the reference library, what 0.12 wrote as a proposal. The
+wording is ours, for review.
+
+| | Where | 0.12 | 0.13 |
+|---|---|---|---|
+| (rule 8) | §5.8 rule 8 | an item whose own bones are not its source's: Spec-fit; where its mesh is its source's, worn as its source builds it now, as a proposal not in force | in force: where its mesh is its source's, the item is worn as its source builds it now, in its own look, and built again; its file is not changed; the fit report says so. Otherwise Spec-fit, as before |
 
 ## 12.10 Changes from version 0.11
 
