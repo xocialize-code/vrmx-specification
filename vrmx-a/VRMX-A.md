@@ -2,8 +2,10 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.45 (2026-12-06). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed.
+**Status:** draft 0.46 (2026-12-11). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.46 says what an outfit
+holds: clothes, and not what is worn with the hair (§7.3; D47 decided by the operator, D47a to D47e
+proposed for review); no file changes.
 **Builds on:** `vrmx-a/OUTLINE.md` (the section outline), `reference/VRMXA_ref.md` (bundle version 3: body,
 edits, items), `EDITS.md` (the edit document, version 7) and `FITTING.md` (Spec-fit, version 0.6).
 The `reference/` folder is working material and is not part of this repository.
@@ -1134,14 +1136,23 @@ of §8.3 something to be the state of. Items not worn are spares.
 **An outfit is a preset** (D23): a named group of items, with the state each is in, saved so the
 whole group can be put on in one step.
 
-- **Applying an outfit** takes off everything that is worn and puts the outfit's items on, in the
-  states it records. It replaces the whole of what is worn, not only the slots the outfit covers.
-  Hair is not part of it (D4).
+- **An outfit holds clothes** (D47). The hair is not part of it (D4), and neither is an item that
+  goes with a hair: one whose `origin.withHair` names a hair item (D47a; VRMX-W §11, W36, itself
+  still for review). Such an item is worn with its hair, whatever the clothes. Below, "the clothes"
+  are the worn items an outfit can hold.
+- **Applying an outfit** takes off the clothes that are worn and puts the outfit's items on, in the
+  states it records. It replaces all the clothes, not only the slots the outfit covers. What is
+  worn with the hair stays on, in the state it has (D47b). It is an accessory, which the slot rules
+  let be worn beside anything; one that sits in a slot the outfit fills comes off (D47e).
 - **An outfit is a shortcut, not a lock.** After one is applied, items can be put on and taken off
   freely, by the person or by an engine. That changes what is worn. It does not change the outfit.
-- **Saving what is worn as an outfit** makes a new preset, or updates one.
+- **Saving what is worn as an outfit** makes a new preset, or updates one, from the clothes worn.
 - `worn.outfit` names the outfit last applied, as a hint for showing which preset a look came from.
-  An app can tell whether the look still matches it by comparing the two.
+  An app can tell whether the look still matches it by comparing the clothes worn, and their
+  states, with the outfit's (D47c). Changing the hair, or what is worn with it, changes no outfit.
+- **An outfit that lists an item that goes with a hair** is still a valid file: files written
+  before D47 may. An app reads it and ignores that item, and any state the outfit records for it
+  (D47b). An app that makes an outfit from a list leaves such an item out, and says so (D47d).
 
 ### 7.4 The closet document (`closet/closet.json`)
 
@@ -1196,7 +1207,7 @@ whole group can be put on in one step.
 | `worn.states` | item `id` → state name, for worn items not in their default (first) state |
 | `worn.outfit` | the outfit last applied, or `null`; a hint only |
 | `outfits[].id` | a UUID, unique among the closet's outfits; `worn.outfit` names one |
-| `outfits[].items` | the `id` of each item in the preset |
+| `outfits[].items` | the `id` of each item in the preset: clothes (§7.3, D47) |
 | `outfits[].states` | item `id` → state name the preset puts each item in, where it isn't the default |
 
 The item fields are copies of the item's own manifest (VRMX-W §4), kept here so a closet can be
@@ -1821,7 +1832,7 @@ at whichever level it implements. One that writes bundles writes them to this sp
 | **D26** | Does a plain VRM export stay viable as features are added? | Yes, by rule (decided 2026-11-16): every addition to VRMX-A defines a default that can be written into `avatar.vrm` (§2, rule 8). The reference implementations will most likely vendor and extend the VRM libraries to support the additions, on a three.js that is used as provided and not modified (§13.1). |
 | **D25** | How are a character's eyes made more expressive? | Eye states and layered art (decided 2026-11-16). A character has a `default` eye set and named states (dazed, zoned out, squint and others). Each is built from transparent layers kept in the bundle, on a fill base that can be recoloured. The default set is written into `avatar.vrm` for VRM compatibility; the states are VRMX-A's own (§6.1). |
 | **D24** | How will other humanoid types be supported? | A `species` key on every base, character and item, for the specification to key off when it is extended (decided 2026-11-14). `human` is the only value now and the default. Each type will have a base of its own; what differs per type is future work (§5.1). |
-| **D23** | How are groups of items swapped quickly? | Outfits are presets (decided 2026-11-14): a named group of items and their states that can be put on in one step. What is worn is recorded separately, so after an outfit is applied items can still be put on and taken off, by a person or an engine, without changing the preset. Applying an outfit replaces everything worn, not only the slots it covers (§7.3). |
+| **D23** | How are groups of items swapped quickly? | Outfits are presets (decided 2026-11-14): a named group of items and their states that can be put on in one step. What is worn is recorded separately, so after an outfit is applied items can still be put on and taken off, by a person or an engine, without changing the preset. Applying an outfit replaces everything worn, not only the slots it covers (§7.3). *Narrowed by D47 (2026-12-11): all the clothes worn; what is worn with the hair stays.* |
 | **D22** | Which version number? | 5 (decided 2026-11-14, closing open issue G17). The tools that came before already write version 4, as version 3 plus animations, so the new layout takes the next number. Versions 2 to 4 are read as earlier forms (§1). |
 | **D21** | How is a character moved to a changed base? | Out of scope for the specification (decided 2026-11-14, closing open issue G9). The app accommodates and corrects for a changed base, and fine-tuning will probably need revisiting. To be noted in the reference app (§5.1). |
 | **D20** | How is a bundle from elsewhere treated? | As untrusted input (decided 2026-11-14, closing open issue G5): entry names and sizes are checked, the database is opened defensively and may hold only the specified tables, models are self-contained, nothing is run, links aren't followed, and text is content, not instruction (§3.5). |
@@ -1873,6 +1884,24 @@ bundles forward (§1), the closet entry's `origin`, `source` and `thumbnail` (§
 | | Decision | Outcome |
 |---|---|---|
 | **D46** | Where does a fine-tuned texture live, so it stays editable? | As a layer target with a layer document of its own (§6.0), not as a finished picture with its layers kept beside it. The document is §6.5's; how it is written is D46a–e below, proposed and then accepted by the operator the same day |
+
+**Decided 2026-12-11 by the operator, from the clothing plan's open questions** (what a saved outfit holds:
+"Clothes only", put to them as: the hair and what goes with it are left out, and changing the hair never marks an
+outfit as changed)
+
+| | Decision | Outcome |
+|---|---|---|
+| **D47** | What does an outfit hold? | Clothes only: not the hair (apart already, D4) and not what is worn with it. Changing the hair, or what is worn with it, never marks an outfit as changed (§7.3). No file changes; the closet protocol's §5.5 and §5.12 say the same (CLOSET.md 0.7) |
+
+**Proposed for review** (how D47 is written; each has the alternative named)
+
+| | Proposal | Alternative |
+|---|---|---|
+| D47a | "What is worn with the hair" is an item whose `origin.withHair` names a hair item (VRMX-W §11, W36, itself still for review) | a list on the hair's own closet entry |
+| D47b | Applying an outfit leaves such an item on, in the state it has. An outfit written earlier that lists one stays valid, and the item is ignored along with any state the outfit records for it | put on what the earlier outfit lists, in its state, as before D47; an outfit would then wear differently from one written now |
+| D47c | Whether a look still matches an outfit is read from the clothes and their states | from the clothes alone, so that a garment moved to another state does not mark the outfit changed |
+| D47d | Making an outfit from a list leaves such an item out, and the app says so | refuse the list, as a hair piece in it is refused |
+| D47e | Such an item that sits in a slot the outfit fills comes off when the outfit is applied, so the slot rules hold (W36 describes an accessory, which no outfit's item displaces) | refuse to apply the outfit |
 
 **Proposed for review** (how D42 is written; each has the alternative named)
 

@@ -2,7 +2,7 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.6 (2026-11-16). Revised after the first use cases; C6's one exception added (VRMX-A D32); details settled from building the closet (§4, §5.1, §5.11).
+**Status:** draft 0.7 (2026-12-11). Revised after the first use cases; C6's one exception added (VRMX-A D32); details settled from building the closet (§4, §5.1, §5.11). 0.7: an outfit holds clothes only (§5.5, §5.12; VRMX-A D47, decided by the operator; how it is written is D47a to D47e, proposed for review).
 **Builds on:** `vrmx-a/VRMX-A.md` §7 (the closet in a character), `vrmx-w/VRMX-W.md` (items),
 `FITTING.md` (the fitting code) and `EDITS.md` (the body).
 
@@ -148,9 +148,16 @@ active (VRMX-A §8.3).
 
 ### 5.5 Apply an outfit — closet-compliant
 
-An outfit is a shortcut for a quick change.
+An outfit is a shortcut for a quick change. It holds clothes: not the hair, and not an item that
+goes with a hair (VRMX-A §7.3, D47).
 
-1. Take off what is worn and put on the outfit's items, each in the state the outfit records.
+1. Take off the clothes that are worn and put on the outfit's items, each in the state the outfit
+   records. What is worn with the hair stays on, in the state it has. An item the outfit lists that
+   goes with a hair (an outfit written before D47) is not put on, and a state recorded for it is not
+   used.
+   An item that goes with a hair is an accessory, so the slot rules (C4) never set it against the
+   outfit's items. An app that meets one in a slot the outfit fills takes it off: the outfit's
+   clothes win.
 2. Record the outfit's `id` in `worn.outfit`, as a hint of where the look came from.
 3. Fit every item, in layer order.
 4. Rewrite `avatar.vrm`, the thumbnail and `avatar.of`.
@@ -211,9 +218,10 @@ two items.
 
 Outfits are presets, so none of this changes the saved look:
 
-- **Save what is worn as an outfit:** copy the worn items and their states into a new outfit, or
-  over an existing one.
+- **Save what is worn as an outfit:** copy the clothes worn and their states into a new outfit, or
+  over an existing one. What is worn with the hair is not copied (VRMX-A §7.3, D47).
 - **Make or change an outfit** by listing items and states directly. It must obey the slot rules.
+  An item that goes with a hair is left out of it, and the app says so.
 - **Rename or delete an outfit.** Deleting the one named in `worn.outfit` clears that hint and
   leaves what is worn alone.
 
