@@ -2,7 +2,10 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.11 (2026-12-10): a garment built again keeps its own bones, with the springs, colliders and
+**Status:** version 0.12 (2026-12-10): whether an item's own bones are its source's is read at every draw and never
+kept between draws; and a proposal, not in force, for an item whose mesh is its source's and whose own bones are not
+(one made before its source's bones changed): worn as its source builds it now, in its own look, and so still built
+again (§5.8 rule 8, for review); §12.10. Version 0.11 (2026-12-10): a garment built again keeps its own bones, with the springs, colliders and
 constraints on them, each placed as its source places it on the body (§5.8 rule 8, VRMX-W W41, for review); §12.9.
 Version 0.10 (2026-12-08): an outer garment is built over the worn items under it too, and while a
 worn garment that keeps no source could lie under an item, that item stays as it was made (§5.8 rule 7, VRMX-W W40,
@@ -489,6 +492,31 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    built over a dress or a skirt (rule 7) keeps the bones it was made with: where the cloth now under it swings
    otherwise than the cloth it was made over, the two part in a walk, and the fit report says so.
 
+   *What may be kept between draws.* Whether an item's bones are its source's, and which of the character's
+   nodes they are, is read at every draw. Only the build and the pairing of parts may be kept under the item's
+   id, mesh and source: an item of the same id, mesh and source can come with other bones, and the nodes of an
+   item's bones in the character's model are numbered by what else is worn. (The reference library kept both
+   until 2026-12-10: with one cache kept across draws a swinging garment drawn alone and then with another item
+   merged before it failed at a write and was hung one node off in a live view.)
+
+   *An item whose bones are not its source's* (proposed, **not in force**; for review, 2026-12-10). A source's
+   bones can change while its mesh does not: a chain rooted elsewhere, or with other joints, under the same cloth.
+   An item made before such a change has the mesh its source builds, vertex for vertex, and bones its source no
+   longer builds; by the rule above it is Spec-fitted, or follows its bones, as it was made. Proposed: the wearer
+   wears the garment as its source builds it now (the source's mesh, bones, weights, springs, colliders and
+   constraints) in the item's own look (its materials, textures, pictures and UVs, as they are in the item), and
+   builds it again from there as any other item, for the body and over what is worn. The item's file is not
+   changed, and the fit report names the item and says its own bones were set aside. It would be done wherever
+   the worn pieces are put together, in the live view as at a write, so both show the same bones; and not where
+   the mesh is not the source's (rule 1 fails), for an item whose source was written by another builder version,
+   or for a pinned piece. Measured in the reference library, where it is built and switched off: eight tails
+   made on a chain rooted at the tail's root, and six swept garments made on chains planned otherwise (a skirt, a
+   long skirt, a dress, a robe, and a dress with its apron), are, so prepared, byte for byte the models of the
+   same items made now; worn on Spec and on thin, heavy, tall and short bodies, alone and with other clothes (170
+   cases), each gives the avatar the item made now gives (drawn without hiding skin; with skin hidden the two
+   differ only in the closet's own hash, since the closet still holds the item as it was made). It is off there
+   because one bar of its measure, a cost, was not met: turning it on is the operator's decision.
+
 It is computed like Spec-fit, at each write and in the live view, never stored in the item; it needs no measuring of
 the body. The reference library calls it the `recipe` method in its fit reports (vrmx-core `fitWorn`, `specModel`);
 VRMX Studio's outfit builder is the tool.
@@ -636,6 +664,16 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.10 Changes from version 0.11
+
+2026-12-10, for review, from finding that a change to where a tail's chain is rooted left every tail made before it
+worn as made on a reshaped body, and, on the way, that the reference library kept an item's bones between draws.
+
+| | Where | 0.11 | 0.12 |
+|---|---|---|---|
+| (rule 8) | §5.8 rule 8 | not said | whether an item's bones are its source's, and their nodes, is read at every draw and never kept between draws |
+| (rule 8) | §5.8 rule 8 | an item whose own bones are not its source's: Spec-fit | unchanged. **Proposed, not in force:** where its mesh is its source's, it is worn as its source builds it now, in its own look, and built again; its file is not changed; the fit report says so |
 
 ## 12.9 Changes from version 0.10
 
