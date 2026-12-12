@@ -2,7 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.13 (2026-12-10): an item whose mesh is its source's and whose own bones are not (one made
+**Status:** version 0.14 (2026-12-11): a skirt, and a top whose source says it is worn out, are built over the worn
+items under them too, so a top and a skirt made apart are the garments made together (§5.8 rule 7, VRMX-W W43, for
+review); §12.12. Version 0.13 (2026-12-10): an item whose mesh is its source's and whose own bones are not (one made
 before its source's bones changed) is worn as its source builds it now, in its own look, and so is still built
 again: in force by the operator's decision of the same day to turn it on in the reference library, its wording for
 review (§5.8 rule 8); §12.11. Version 0.12 (2026-12-10): whether an item's own bones are its source's is read at
@@ -446,7 +448,9 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    on Spec, a tie made alone 144 of its 165 behind a sweatshirt's cloth, a belt made over a T-shirt all 175 inside
    a sweatshirt, a jacket made over a T-shirt 212 of its 2006 inside a sweatshirt, a robe made alone 282 of its 7410
    inside a wide dress. So an accessory of rule 6, a pinned item whose source says it lies over clothes (a tail,
-   which comes out through the cloth on the hips), and an outer garment (a jacket, a coat, a robe) is built over
+   which comes out through the cloth on the hips), an outer garment (a jacket, a coat, a robe), a skirt (over the
+   top worn into it) and a top whose source says it is worn out (over the skirt or the trousers under it; W43) is
+   built over
    **the worn items under it, each as its own source builds it there**, in place of the ones its source records, on
    every body, Spec's included:
    - **Which they are is read from the sources**: the tool's layers, and among items of one layer the one put on
@@ -468,8 +472,8 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    - **A pinned item is built on Spec**, over the worn items as they are on Spec, and follows its bone from there
      with the bone's size, like any pinned item (VRMX-W §5.4).
    - **Not** when the character switched the automatic fit off for it; nor, for an accessory or a pinned item,
-     when it was adjusted by hand. An outer garment adjusted by hand is still built so: it is Spec-fitted, and its
-     adjustment applies after, as rule 3 says.
+     when it was adjusted by hand. An outer garment, a skirt or a top adjusted by hand is still built so: it is
+     Spec-fitted, and its adjustment applies after, as rule 3 says.
 
    Built over what is worn, none of the accessory's or the tail's vertices above is behind the cloth, on Spec and
    on thin, heavy, tall and short bodies (the belt 0 to 7 of 175, in a sweatshirt's loose hem: it is then the belt
@@ -477,9 +481,14 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    vertex for vertex, on the same five bodies: the jacket then has 11 to 22 of its 2006 vertices inside the
    sweatshirt (at the cuffs and the hem, as it has when the two are made together), the robe none inside the dress.
    Taken off again, the clothes leave the item as it was made. Nothing is stored in the item or the character.
-   Not covered, and kept by rule 4: a skirt, a dress or a top worn with another outfit's clothes (a skirt made
-   alone has 388 to 518 of its 1950 vertices under another outfit's sweatshirt, where that sweatshirt's hem hangs
-   over its waist).
+   A skirt built over the top worn into it, and a top worn out built over the skirt or the trousers under it
+   (W43), are the garments made together, vertex for vertex: 21 outfits on the same five bodies (105 rows), and no
+   vertex of the garment under comes through the one over, where a top and a skirt made apart had up to 7.95 % of
+   one through the other. A skirt is then built over whatever top is worn into it: under a loose top made alone it
+   stands out over that top's hem (on Spec up to 52 mm from where it was made).
+   Not covered, and kept by rule 4: trousers worn over a top tucked into them (made apart, up to 2.03 % of one
+   comes through the other on a reshaped body); a dress worn over another outfit's clothes; a top over another
+   top.
 8. **With its own bones.** A garment whose source gives it bones of its own (the chains a skirt's cloth hangs from,
    and the nodes their roots follow the legs by: VRMX-W §5.5, W41) is built again with them. They must be the
    item's: the same bones by name, each within 0.1 mm of where the source puts it on Spec, and the same following
@@ -667,6 +676,19 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.12 Changes from version 0.13
+
+Proposed 2026-12-11, for review, from the operator's decision of that day that a top is worn tucked in or worn out,
+for garments made together and made apart (VRMX-W W43).
+
+| | Where | 0.13 | 0.14 |
+|---|---|---|---|
+| W43 | §5.8 rule 7 | a skirt, a dress or a top worn with another outfit's clothes was as rule 4 gives it: a skirt made alone lay under another outfit's top wherever the two crossed | a skirt that keeps its source is built over the worn items under it (a top worn into it), and a top whose source says it is worn out over those under it (a skirt, trousers); each is then the garment made with those clothes, vertex for vertex. Not with its automatic fit off; while a garment with no source could lie under it, it stays as it was made. Trousers over a tucked top, a dress, and a top over a top stay by rule 4 |
+
+A character made before this draws differently: a skirt made in an outfit and worn without that outfit's top, or
+with another top, was as it was made and is now built over what is worn (on Spec, a skirt alone up to 24 mm from
+where it was made; under a loose top made alone up to 52 mm).
 
 ## 12.11 Changes from version 0.12
 
