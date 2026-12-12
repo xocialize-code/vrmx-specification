@@ -2,9 +2,10 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.31 (2026-12-12). Proposed as **item format version 1**. 0.31 has a shoe or a boot that keeps its
-source built again on a reshaped body where the trousers or leggings worn with it come down to it, in place of
-following its bones (§7, W45, for review; FITTING.md §5.8 rule 9); no file changes. 0.30 brings the worn type
+**Status:** draft 0.31 (2026-12-12). Proposed as **item format version 1**. 0.31 puts footwear, socks and the trousers
+or leggings worn with them in an order, and builds footwear worn with such a leg garment, and the socks under it,
+again on a reshaped body in place of following its bones (§7, W45, for review; FITTING.md §5.8 rule 9); no file
+changes. 0.30 brings the worn type
 `legwear`
 into force (§6; W44, accepted by the operator as written; VRMX-A §7.2, D48a to D48e): an item may name the type and
 its slot, and items made before are unchanged. 0.29 proposed it. 0.28 records that the operator accepted,
@@ -501,11 +502,12 @@ For `spec-fit`, three more keys (FITTING.md §6):
   145 vertices past its root under another outfit's skirt, and none built over it. An outer garment (a jacket, a
   coat, a robe) is built over the worn items under it the same way (W40): a jacket made over a T-shirt had 212 of
   its 2006 vertices inside another outfit's sweatshirt, and built over it is the jacket made with that sweatshirt.
-  A shoe or a boot is built again in place of `bones` too, on a reshaped body, where trousers or leggings that keep
-  their source and are fitted to that body come down to it (W45, for review; FITTING.md §5.8 rule 9): carried by its
-  bones a boot came through such trousers at the calf on a taller body, and built again as they are it lies as it
-  does on Spec. Its `fit.lift` is unchanged, and on Spec's body, or with no such leg garment, it follows its bones
-  as written.
+  Footwear lies over socks, and trousers or leggings that reach it lie over it or are tucked into it, as their source
+  says (the outfit recipe's optional `legTuck`) or else as loose as each is; socks lie under a leg garment worn over
+  the footwear (W45, for review; FITTING.md §5.8 rule 9). Each is built over what it lies over, on Spec's body too. On
+  a reshaped body a shoe or a boot worn with such a leg garment is built again in place of `bones`, and so are the
+  socks under it: carried by its bones a boot came through closer trousers at the calf on a taller body, and built in
+  the order it lies as on Spec. Its `fit.lift` is unchanged.
   While a worn garment that keeps no source could lie under such an item, the item stays as it was made (W40).
   A skirt is built over the top worn into it, and a top whose source says it is worn out over the skirt or the
   trousers under it, the same way (W43): a top and a skirt made apart are then the two made together.
@@ -861,7 +863,7 @@ their decision that legwear may be worn under a skirt or a dress (VRMX-A D48). I
 | | Question | Proposed | Alternative |
 |---|---|---|---|
 | **W44** | What is legwear worn under a skirt or a dress written as? | **A worn type `legwear`**, in a slot of the same name (§6; VRMX-A §7.2, D48a to D48e): leggings, tights, shorts made to be worn under, whatever the cut. Fitted as `pants` are. Nothing else in an item changes, and items made before stay as they are | another name for the type (`leggings`, `tights`); or no new type, and a `pants` item may name either slot; or no new slot (VRMX-A D48a's alternatives) |
-| **W45** | How does a shoe worn with trousers fit a changed body? Its bones do not move as the fitted cloth beside it does (proposed 2026-12-12, for review) | **Built again from its source** as W37's garments are (§7, FITTING.md §5.8 rule 9), on a reshaped body, where a leg garment (trousers, leggings) that keeps its source and is fitted to that body comes down to the shoe's top; otherwise `bones` as written, never Spec-fit. Not on Spec's body, not when the character switched its automatic fit off or adjusted it by hand. Its lift is the item's. It clears nothing and nothing clears it. Nothing is added to the item | always built again on a reshaped body, whatever is worn with it (simpler; it would change every reshaped character in such footwear); or an order between trousers and footwear, each cleared over the other as their sources say (not proposed: it picks which is worn over which) |
+| **W45** | How does a shoe worn with trousers fit a changed body, and which of footwear, socks and trousers is in front? Its bones do not move as the fitted cloth beside it does, and nothing said which lies over which (proposed 2026-12-12, for review) | **An order** (§7, FITTING.md §5.8 rule 9): footwear over socks; trousers or leggings that reach the footwear over it or tucked into it, by the recipe's optional `legTuck` (`in`, `out`) or else as loose as each is at the footwear's top; socks under a leg garment worn over the footwear. Each built over what it lies over. On a reshaped body footwear worn with such a leg garment, and the socks under it, built again from their source; otherwise `bones` as written. Not on Spec's body, not when the character switched its automatic fit off or adjusted it by hand. Its lift is the item's. Nothing is added to the item | footwear built again with no order (measured: socks then came through low shoes on bodies with longer legs and bigger feet, 43 of 260 views); or always one way (trousers over footwear, or footwear over trousers), with no choice in the recipe |
 
 **Open:** whether a `.vrmxw` may say it lies in a scene but never enters a closet (VRMX-I §16, Q10;
 OPEN-ISSUES §6).
