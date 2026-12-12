@@ -2,9 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.29 (2026-12-12). Proposed as **item format version 1**. 0.29 proposes a worn type `legwear`
-for what is worn on the legs under a skirt or a dress (§6, W44, for review, **not in force**; VRMX-A §7.2, D48); no file
-changes. 0.28 records that the operator accepted,
+**Status:** draft 0.30 (2026-12-12). Proposed as **item format version 1**. 0.30 brings the worn type `legwear`
+into force (§6; W44, accepted by the operator as written; VRMX-A §7.2, D48a to D48e): an item may name the type and
+its slot, and items made before are unchanged. 0.29 proposed it. 0.28 records that the operator accepted,
 as written, the decisions W36 and W38 to W43, which the versions below proposed for review (§15); nothing in them
 changes, and no file changes. 0.27 has a skirt, and a top whose
 source says it is worn out, built over the worn items under them too (§7, W43, for review; FITTING.md §5.8 rule
@@ -401,7 +401,7 @@ a scene as a VRMX-I does, and a character can take it into the closet as it is (
 ## 6. Slots and types
 
 `slot` says where an item is worn and what it replaces. `type` says what it is, which sets its
-defaults. The types are item-studio's 19 (`wearable.js`, `WEAR_TYPES`) and `bodyAccessory` (W18):
+defaults. The types are item-studio's 19 (`wearable.js`, `WEAR_TYPES`), `bodyAccessory` (W18) and `legwear` (W44):
 
 | `type` | `slot` | `kind` | Bone | Swings | Default fit |
 |---|---|---|---|---|---|
@@ -410,6 +410,7 @@ defaults. The types are item-studio's 19 (`wearable.js`, `WEAR_TYPES`) and `body
 | `skirt` | `bottoms` | worn | | skirt chains | spec-fit, class `skirt`, `relaxed` |
 | `dress` | `onepiece` | worn | | skirt chains | spec-fit, class `dress`, `relaxed` below the waist |
 | `coat` | `outer` | worn | | skirt chains | spec-fit, class `top`, `relaxed`, hem `absolute` below the hip |
+| `legwear` | `legwear` | worn | | | spec-fit, class `bottom`, `fitted` |
 | `socks` | `socks` | worn | | | bones |
 | `shoes` | `shoes` | worn | | | bones, with `lift` |
 | `gloves` | `gloves` | worn | | | bones |
@@ -433,18 +434,14 @@ worn item that keeps its source is built again on the character's own body and o
 with it (§7, W39), and a rigid tail stays the pin. What is lost: the type no longer says `tail`.
 
 Slot rules are VRMX-A's (§7.2): one item per slot except `accessory`; `onepiece` replaces `tops`
-and `bottoms`; `outer` goes over everything.
+and `bottoms`; an item in `legwear` and an item of type `pants` take each other's place; `outer` goes
+over everything.
 
-**Legwear (W44; proposed, not in force).** The operator decided that legwear may be worn under a skirt or a
-dress (VRMX-A D48), and VRMX-A proposes a slot for it (§7.2, D48a to D48e). As proposed,
-the table above gains a type:
-
-| `type` | `slot` | `kind` | Bone | Swings | Default fit |
-|---|---|---|---|---|---|
-| `legwear` | `legwear` | worn | | | spec-fit, class `bottom`, `fitted` |
-
-and the slot rules gain one line: an item of type `pants` and an item in `legwear` take each other's place.
-Nothing else in an item changes. Until this is read, such a garment is written as `pants`, as before.
+**Legwear (W44).** What is worn on the legs under a skirt or a dress (leggings, tights, shorts made to be worn
+under) is written as the type `legwear`, in the slot of the same name, whatever its cut, and is fitted as `pants`
+are. A character wears it under a skirt and under a `onepiece`, and not with trousers (VRMX-A §7.2, D48a to D48e).
+Nothing else in an item changes. A garment written before as `pants` in `bottoms` stays valid and stays what it is
+(D48e); made again from its source, it is `legwear`.
 
 **Other types** (W15). A vendor may add a type as `x-<vendor>.<name>`, as slots and species have
 `x-` names. It names a `slot` from the table and a `kind`, and takes that slot's defaults: a
@@ -457,7 +454,7 @@ into the table.
 
 | `method` | Used by | Rule | State |
 |---|---|---|---|
-| `spec-fit` | tops, bottoms, one-pieces, coats | FITTING.md §5: keep each point's place around the body and its distance from the skin | built (FITTING.md 0.3) |
+| `spec-fit` | tops, bottoms, one-pieces, coats, legwear | FITTING.md §5: keep each point's place around the body and its distance from the skin | built (FITTING.md 0.3) |
 | `bones` | socks, shoes, gloves, body accessories; until Spec-fit, any garment brought in (§14) | follow the bones' positions and size (`wearAnchor.js`) | built |
 | `head` | hair | anchored to the head bone; follows its size **and its shape** (W35, below). Brought in from a head of another size, it is first scaled to Spec's head (below) | built |
 | `pin` | accessories | child of one bone | built |
@@ -850,8 +847,8 @@ W38 to W43 in the same table were each proposed for review and were accepted by 
 | **W42** | A tail that bends along its length: a `tail` pin with a part that dangles, or a `bodyAccessory`? (proposed for review; accepted by the operator as written, 2026-12-12) | **Either is valid.** vrmx-core writes a `bodyAccessory` for a tail made with swing (§6): it is built again from its source on the character's body with its chain. Proposed 2026-12-10, no file change; open with it: whether a `tail` should be allowed as a worn type, so that the type's name survives. |
 | **W43** | Should a skirt and a top be built over what is worn too, so that a top can be worn tucked in or worn out with another outfit's skirt? (proposed for review; accepted by the operator as written, 2026-12-12) | **Yes, on the operator's decision of 2026-12-11 that a top is worn in or out.** A skirt that keeps its source is built over the worn items under it (a top worn into it), and a top whose source says it is worn out is built over those under it (a skirt, trousers), as W40 has an outer garment (FITTING.md §5.8 rule 7). Each is then the garment made with those clothes, vertex for vertex. How a top is worn is a value in its source, the tool's own document that the item carries as before: the format gains nothing, and the value is read with the tool's layers. Not with the item's automatic fit off; while a worn garment with no source could lie under it, it stays as it was made (W40). **Not covered:** trousers over a top tucked into them, a dress over another outfit's clothes, a top over another top. **A character made before draws differently:** a skirt worn without the top it was made with, or with another, was as it was made and is now built over what is worn |
 
-**Proposed 2026-12-12, for review, not in force**, from the operator's decision of that day that legwear may be worn
-under a skirt or a dress (VRMX-A D48).
+**Proposed 2026-12-12 for review, and accepted by the operator as written the same day** ("Accept as written"), from
+their decision that legwear may be worn under a skirt or a dress (VRMX-A D48). In force since 0.30.
 
 | | Question | Proposed | Alternative |
 |---|---|---|---|

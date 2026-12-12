@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.15 (2026-12-12): the operator accepted, as written, what versions 0.8 to 0.14 proposed for
+**Status:** version 0.16 (2026-12-12): legwear is fitted first, and is fitted as bottoms are (§1, §5.5; VRMX-A D48d,
+accepted by the operator); §12.14. Version 0.15 (2026-12-12): the operator accepted, as written, what versions 0.8 to 0.14 proposed for
 review in §5.8 (rules 6, 7 and 8; VRMX-W W38 to W43); no rule changes; §12.13. Version 0.14 (2026-12-11): a skirt, and a top whose source says it is worn out, are built over the worn
 items under them too, so a top and a skirt made apart are the garments made together (§5.8 rule 7, VRMX-W W43, for
 review); §12.12. Version 0.13 (2026-12-10): an item whose mesh is its source's and whose own bones are not (one made
@@ -35,6 +36,8 @@ body, keeping its distance from the skin (the *ease*).
 
 - **Tops:** shirts, blouses, sweaters, jackets.
 - **Bottoms:** trousers, shorts, skirts.
+- **Legwear:** leggings, tights and what else is worn on the legs under a skirt or a dress (VRMX-A §7.2), fitted as
+  trousers are.
 - **One-pieces:** treated as a top over the torso and a bottom below the waist; this comes later.
 - **Not covered:**
   - hair (anchored to the head; `wearAnchor.js`);
@@ -372,8 +375,8 @@ In this order (smoothing after the clearance would pull pushed cloth back into t
      foreign body it is any skin away from a hem whose triangle sat outside the source's skin.
 4. **Layering.**
    - Inner garments are fitted first. Items' `layer` (VRMX-W §4) orders them; equal layers are ordered by
-     slot: socks and gloves, then bottoms, one-pieces and shoes, then tops, then coats (`outer`), then
-     accessories. This is the fitting order; the merge order is unchanged.
+     slot: legwear, then socks and gloves, then bottoms, one-pieces and shoes, then tops, then coats (`outer`),
+     then accessories. This is the fitting order; the merge order is unchanged.
    - An outer garment's floor is the inner garment's ease along the skin normal plus min(c_min, the gap it
      had over the inner garment on Spec).
 
@@ -455,7 +458,9 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    **the worn items under it, each as its own source builds it there**, in place of the ones its source records, on
    every body, Spec's included:
    - **Which they are is read from the sources**: the tool's layers, and among items of one layer the one put on
-     later is over the other (so one taken off and put on again is then on top). Each item under it is taken
+     later is over the other (so one taken off and put on again is then on top). In the reference tool, legwear
+     worn with a skirt lies under every other garment, whenever it was put on: its top edge goes under the top
+     worn into the skirt. Each item under it is taken
      as its own source builds it on that body by these rules: a hand adjustment of it, or its automatic fit
      switched off, is not seen.
    - **Not while a garment without a source could lie under it.** Of a worn garment with no source of this tool's
@@ -677,6 +682,16 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.14 Changes from version 0.15
+
+2026-12-12, from the operator's decision that legwear may be worn under a skirt or a dress (VRMX-A D48), written as
+D48a to D48e and accepted by them as written.
+
+| | Where | 0.15 | 0.16 |
+|---|---|---|---|
+| D48d | §5.5 step 4 | equal layers were ordered: socks and gloves, then bottoms, one-pieces and shoes, then tops, coats, accessories | legwear first, then the same order, so what is worn over legwear is fitted after it |
+| D48a, D48b | §1; VRMX-W §7 | Spec-fit fitted tops, bottoms, one-pieces and coats | and legwear, as bottoms are |
 
 ## 12.13 Changes from version 0.14
 
