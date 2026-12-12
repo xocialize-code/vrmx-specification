@@ -2,7 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.16 (2026-12-12): legwear is fitted first, and is fitted as bottoms are (§1, §5.5; VRMX-A D48d,
+**Status:** version 0.17 (2026-12-12): a shoe or a boot that keeps its source is built again on a reshaped body where
+the trousers or leggings worn with it come down to it, so the two no longer cross there (§5.8 rule 9, VRMX-W W45,
+proposed for review); §12.15. Version 0.16 (2026-12-12): legwear is fitted first, and is fitted as bottoms are (§1, §5.5; VRMX-A D48d,
 accepted by the operator); one sentence of §5.8 on legwear under a skirt or a dress is proposed with it, for review;
 §12.14. Version 0.15 (2026-12-12): the operator accepted, as written, what versions 0.8 to 0.14 proposed for
 review in §5.8 (rules 6, 7 and 8; VRMX-W W38 to W43); no rule changes; §12.13. Version 0.14 (2026-12-11): a skirt, and a top whose source says it is worn out, are built over the worn
@@ -536,6 +538,38 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    hash, since the closet still holds the item as it was made). One bar of its measure, a cost, was not met
    (preparing the worn pieces of five garments that need nothing takes 0.23 ms where it took 0.20), and the
    operator turned it on with that known.
+9. **A shoe with the leg garment it meets** (proposed 2026-12-12, for review; VRMX-W W45). A shoe or a boot follows
+   its bones (VRMX-W §7), and the trousers or leggings worn with it are fitted to the body by these rules. On a
+   reshaped body the two then move otherwise, and where the leg garment comes down to the shoe they cross. Closer
+   trousers that lie over a tall boot on Spec had the boot's top through them at the calf on a taller body: of the
+   lines of sight that meet both, the boot was in front on 43 to 52 %, where Spec has 2 to 3 %. Boots that lie over
+   the trousers on Spec had the trousers through them on a thinner body: the boot in front on 59 to 65 %, where Spec
+   has 96 %. So a shoe or a boot that keeps its source is built again by rules 1 to 5 **on a reshaped body, where a
+   leg garment that keeps its source and is fitted to that body comes down to it**: its hem at or below the shoe's
+   top, read from the two sources on Spec.
+   - **Not on a body left as Spec's.** A figure raised by its shoes and not otherwise edited is that body: the shoe is
+     the item as written.
+   - **Not** when the character switched the automatic fit off for the shoe or adjusted it by hand, nor where it
+     cannot be built again (rules 1 to 3): it follows its bones as written, never Spec-fit.
+   - **Otherwise as before.** With bare legs, a skirt, a dress, socks or shorts, or with trousers whose automatic fit
+     is switched off, the shoe follows its bones.
+   - **Its lift is the item's** (VRMX-W §7.1), unchanged. Built again, the sole is where the source puts it under the
+     foot of that body: within 0.7 mm of the floor on six reshaped bodies, where a sole carried by its bones stood up
+     to 8.3 mm under the floor or 7.7 mm over it.
+   - **Under nothing and over nothing.** The shoe clears no garment and none clears it (rule 7's list is unchanged),
+     and it is no inner layer to what is Spec-fitted after it. Which of the two cloths is in front where they meet is
+     what their sources give on that body, as on Spec: a pair that is mixed on Spec is mixed there too.
+
+   Measured in the reference library on 55 pairs of trousers and footwear and five reshaped bodies (275 rows, four
+   sides each), by the share of the lines of sight meeting both on which the footwear is in front: with the shoe on
+   its bones 31 rows had a side more than 10 points from Spec's (20 points where fewer than 2,000 lines meet both),
+   built again 5. The five are flared trousers over the loosest boots on bodies with longer or shorter legs. On Spec
+   two of those three pairs are mixed already, and in the third the two cloths stand about as far from the skin as
+   each other; how far a flare stands out at the boot's top goes with the leg's length. One of the five (over low
+   boots, on a shorter body) had nothing through on its bones. Leggings with footwear read as on Spec on every row
+   tried (four pairs on two bodies). Standing, in a walk and seated, no frame and side of 960 has more holes or more
+   skin through cloth than before. A character on Spec's body (110 drawn), one whose footwear meets no such leg
+   garment (112 drawn, seven bodies) and every item as a file (43) are byte for byte what they were.
 
 It is computed like Spec-fit, at each write and in the live view, never stored in the item; it needs no measuring of
 the body. The reference library calls it the `recipe` method in its fit reports (vrmx-core `fitWorn`, `specModel`);
@@ -684,6 +718,18 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.15 Changes from version 0.16
+
+2026-12-12, from the operator's choice of the same day to have shoes that come through trousers on a reshaped body
+fixed. Proposed for review; nothing in an item or a character changes.
+
+| | Where | 0.16 | 0.17 |
+|---|---|---|---|
+| W45 | §5.8 rule 9 | a shoe or a boot followed its bones on every body | on a reshaped body, where trousers or leggings that keep their source and are fitted to the body come down to it, a shoe or a boot that keeps its source is built again as they are |
+
+Not proposed: an order between trousers and footwear. Where the two cloths meet, which is in front is still what the
+two sources give, on Spec and on every body.
 
 ## 12.14 Changes from version 0.15
 
