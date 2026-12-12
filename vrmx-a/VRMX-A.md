@@ -2,8 +2,11 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.47 (2026-12-12). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed. 0.47 records that the operator
+**Status:** draft 0.48 (2026-12-12). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.48 records the operator's
+decision that legwear may be worn under a skirt or a dress (D48) and proposes how it is written (§7.2;
+D48a to D48e, for review, **not in force**: the slot table, the schemas, the closet protocol and the
+reference library are unchanged until they are read); no file changes. 0.47 records that the operator
 accepted D47a to D47e as written (§14, the table after D47); no file changes. 0.46 says what an outfit
 holds: clothes, and not what is worn with the hair (§7.3; D47 decided by the operator, D47a to D47e
 proposed for review then); no file changes.
@@ -1127,6 +1130,29 @@ Version 3 has 7 slots and the item-studio code has 12 categories. One list for b
 | `accessory` | hats, glasses, jewellery, belts, tails, held props | any number; placed by `type` and `bone` |
 | `hair` | hair pieces | belongs to Appearance, stored the same way |
 
+**Legwear under a skirt or a dress (D48; proposed, not in force).** The operator decided on 2026-12-12 that
+legwear may be worn under a skirt or a dress. The table above cannot say that: leggings and tights are
+`bottoms`, so a skirt takes their place and a `onepiece` replaces them. How it is written is proposed in §14 (D48a
+to D48e) and is not in force until it is read. As proposed, the table gains one row:
+
+| Slot | Holds | Rule |
+|---|---|---|
+| `legwear` | what is worn on the legs under a skirt or a dress: leggings, tights, shorts made to be worn under | one; under a skirt or a `onepiece`, which does not replace it; not with trousers |
+
+What could then be worn together:
+
+| | Now | As proposed |
+|---|---|---|
+| leggings or tights with a skirt | no | yes |
+| leggings or tights with a dress | no | yes |
+| shorts made as legwear, with a skirt or a dress | no | yes |
+| trousers, or shorts made as `pants`, with a skirt | no | no |
+| leggings with trousers | no | no (D48c) |
+| leggings with socks | yes | yes |
+| leggings with nothing in `bottoms` | yes | yes |
+| two items of legwear | no | no |
+| leggings made before (a `pants` item in `bottoms`) with a skirt | no | no, until made again (D48e) |
+
 ### 7.3 What is worn, and outfits
 
 **What is worn** is the character's current equipment: the items it has on, each in one of its
@@ -1903,6 +1929,23 @@ last column names what was not taken)
 | D47c | Whether a look still matches an outfit is read from the clothes and their states | from the clothes alone, so that a garment moved to another state does not mark the outfit changed |
 | D47d | Making an outfit from a list leaves such an item out, and the app says so | refuse the list, as a hair piece in it is refused |
 | D47e | Such an item that sits in a slot the outfit fills comes off when the outfit is applied, so the slot rules hold (W36 describes an accessory, which no outfit's item displaces) | refuse to apply the outfit |
+
+**Decided 2026-12-12 by the operator, from the review of the clothing plan's open points** (legwear under a skirt
+or a dress: "Yes, propose and build", put to them as: the slot change is written here for review, then built)
+
+| | Decision | Outcome |
+|---|---|---|
+| **D48** | May legwear be worn under a skirt or a dress? | Yes (§7.2). How it is written is D48a–e below, proposed for review and not in force. The slot table, the schemas, the closet protocol (CLOSET.md C4, §5.2), the fitting order (FITTING.md §5.5) and the reference library are unchanged until they are read |
+
+**Proposed for review** (how D48 is written; each has the alternative named; not built)
+
+| | Proposal | Alternative |
+|---|---|---|
+| D48a | A slot of its own, `legwear`: one item, worn under `bottoms` and under a `onepiece`, which does not replace it. Whether two items can be worn together is still read from the closet's entries alone. Its cost: a new slot name changes the schema's list and every reader's, and a reader made before reports such an item's slot as an error | (i) no new slot: two items share a slot when their `layer` differs, a reading of "one, unless layered" that the `tops` row has never been given. It would carry a second top over a top as well. But `layer` also orders the fit across slots (FITTING.md §5.5), the reference library's builder writes none, and makers would have to agree on a scale. (ii) tights in the `socks` slot: nothing in the format changes, but no socks over tights and no shorts under a skirt |
+| D48b | A worn type for it, of the same name, `legwear` (VRMX-W §6, W44), as `socks`, `shoes` and `gloves` are named; fitted as `pants` are. A maker writes a garment meant to go under a skirt or a dress as this type, whatever its cut: leggings, tights, shorts made to be worn under | other names (`leggings` or `tights` for the type; `hosiery` for the slot); or no new type, and a `pants` item may name either slot |
+| D48c | Trousers and legwear take each other's place: an item of type `pants` and an item in `legwear` are not worn together. The decision was for a skirt and a dress, and putting trousers on goes on taking leggings off, as it does now | they are worn together, as socks go under trousers, which also lets shorts be worn over tights. Leggings then stay on, unseen, when trousers are put on |
+| D48d | Fitting order (FITTING.md §5.5): `legwear` first, then socks and gloves, then the rest as now, so what is worn over legwear is fitted after it. `layer` is not used for it | a negative `layer` on every such item |
+| D48e | Items made before are left as they are: leggings written as `pants` in `bottoms` stay valid and go on taking a skirt's place. Made again from their source they are `legwear` | read a `pants` item as legwear by its shape or by a tag |
 
 **Proposed for review** (how D42 is written; each has the alternative named)
 

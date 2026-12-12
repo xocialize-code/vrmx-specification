@@ -132,3 +132,10 @@ Editor, phase 1 step 6):
 | | Question | Decided | Where |
 |---|---|---|---|
 | **W36** | How does a closet know which accessory item goes with a hair? | `origin.withHair` on the accessory item, naming the hair item's `id`; the closet entry copies `origin`, so the pair is read without opening either file | VRMX-W §11, §15 |
+
+**Proposed 2026-12-12, for review, not in force** (from the operator's decision of that day that legwear may be worn
+under a skirt or a dress; VRMX Studio's clothing plan):
+
+| | Question | Proposed | Where |
+|---|---|---|---|
+| **D48a–e, W44** | How is legwear under a skirt or a dress written? | A slot `legwear` and a worn type of the same name; trousers and legwear take each other's place; legwear is fitted first; items made before are left as they are | VRMX-A §7.2, §14; VRMX-W §6, §15 |
