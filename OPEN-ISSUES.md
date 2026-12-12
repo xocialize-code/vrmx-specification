@@ -126,8 +126,9 @@ VRMX-W W32–W34. Among them: a `.vrmxw`'s world form is a second model, `world.
 wearing and the world (IC3); `madeWith` is a core key, closing G21 (IC4); taking a `.vrmxw` adds it to the closet
 as it is, put on in its `take` verb's `to` state (I24).
 
-**Proposed 2026-12-06, for review** (from VRMX Studio Web's Avatar Editor, phase 1 step 6):
+**Proposed 2026-12-06 for review, and accepted by the operator as written 2026-12-12** (from VRMX Studio Web's Avatar
+Editor, phase 1 step 6):
 
-| | Question | Proposed | Where |
+| | Question | Decided | Where |
 |---|---|---|---|
 | **W36** | How does a closet know which accessory item goes with a hair? | `origin.withHair` on the accessory item, naming the hair item's `id`; the closet entry copies `origin`, so the pair is read without opening either file | VRMX-W §11, §15 |

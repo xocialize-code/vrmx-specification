@@ -2,10 +2,11 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.46 (2026-12-11). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed. 0.46 says what an outfit
+**Status:** draft 0.47 (2026-12-12). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.47 records that the operator
+accepted D47a to D47e as written (§14, the table after D47); no file changes. 0.46 says what an outfit
 holds: clothes, and not what is worn with the hair (§7.3; D47 decided by the operator, D47a to D47e
-proposed for review); no file changes.
+proposed for review then); no file changes.
 **Builds on:** `vrmx-a/OUTLINE.md` (the section outline), `reference/VRMXA_ref.md` (bundle version 3: body,
 edits, items), `EDITS.md` (the edit document, version 7) and `FITTING.md` (Spec-fit, version 0.6).
 The `reference/` folder is working material and is not part of this repository.
@@ -1137,8 +1138,7 @@ of §8.3 something to be the state of. Items not worn are spares.
 whole group can be put on in one step.
 
 - **An outfit holds clothes** (D47). The hair is not part of it (D4), and neither is an item that
-  goes with a hair: one whose `origin.withHair` names a hair item (D47a; VRMX-W §11, W36, itself
-  still for review). Such an item is worn with its hair, whatever the clothes. Below, "the clothes"
+  goes with a hair: one whose `origin.withHair` names a hair item (D47a; VRMX-W §11, W36). Such an item is worn with its hair, whatever the clothes. Below, "the clothes"
   are the worn items an outfit can hold.
 - **Applying an outfit** takes off the clothes that are worn and puts the outfit's items on, in the
   states it records. It replaces all the clothes, not only the slots the outfit covers. What is
@@ -1893,11 +1893,12 @@ outfit as changed)
 |---|---|---|
 | **D47** | What does an outfit hold? | Clothes only: not the hair (apart already, D4) and not what is worn with it. Changing the hair, or what is worn with it, never marks an outfit as changed (§7.3). No file changes; the closet protocol's §5.5 and §5.12 say the same (CLOSET.md 0.7) |
 
-**Proposed for review** (how D47 is written; each has the alternative named)
+**Accepted by the operator, 2026-12-12** (how D47 is written: proposed for review, then accepted as written; the
+last column names what was not taken)
 
-| | Proposal | Alternative |
+| | Decision | Not taken |
 |---|---|---|
-| D47a | "What is worn with the hair" is an item whose `origin.withHair` names a hair item (VRMX-W §11, W36, itself still for review) | a list on the hair's own closet entry |
+| D47a | "What is worn with the hair" is an item whose `origin.withHair` names a hair item (VRMX-W §11, W36) | a list on the hair's own closet entry |
 | D47b | Applying an outfit leaves such an item on, in the state it has. An outfit written earlier that lists one stays valid, and the item is ignored along with any state the outfit records for it | put on what the earlier outfit lists, in its state, as before D47; an outfit would then wear differently from one written now |
 | D47c | Whether a look still matches an outfit is read from the clothes and their states | from the clothes alone, so that a garment moved to another state does not mark the outfit changed |
 | D47d | Making an outfit from a list leaves such an item out, and the app says so | refuse the list, as a hair piece in it is refused |

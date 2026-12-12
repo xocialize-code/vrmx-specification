@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.14 (2026-12-11): a skirt, and a top whose source says it is worn out, are built over the worn
+**Status:** version 0.15 (2026-12-12): the operator accepted, as written, what versions 0.8 to 0.14 proposed for
+review in §5.8 (rules 6, 7 and 8; VRMX-W W38 to W43); no rule changes; §12.13. Version 0.14 (2026-12-11): a skirt, and a top whose source says it is worn out, are built over the worn
 items under them too, so a top and a skirt made apart are the garments made together (§5.8 rule 7, VRMX-W W43, for
 review); §12.12. Version 0.13 (2026-12-10): an item whose mesh is its source's and whose own bones are not (one made
 before its source's bones changed) is worn as its source builds it now, in its own look, and so is still built
@@ -676,6 +677,18 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.13 Changes from version 0.14
+
+2026-12-12: accepted by the operator as written. No rule changes; what changes is who decided it.
+
+| | Where | 0.14 | 0.15 |
+|---|---|---|---|
+| W38 | §5.8 rule 6 | proposed for review (§12.6) | accepted by the operator as written |
+| W39, W40, W43 | §5.8 rule 7; rule 4 | proposed for review (§12.7, §12.8, §12.12) | accepted by the operator as written |
+| W41 and an item's own bones | §5.8 rule 8 | proposed for review (§12.9, §12.10); in force with its wording for review (§12.11) | accepted by the operator as written |
+
+Still proposed: §12.5's details of how an item is built again from its source (VRMX-W W37).
 
 ## 12.12 Changes from version 0.13
 

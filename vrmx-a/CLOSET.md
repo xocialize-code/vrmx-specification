@@ -2,7 +2,7 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.7 (2026-12-11). Revised after the first use cases; C6's one exception added (VRMX-A D32); details settled from building the closet (§4, §5.1, §5.11). 0.7: an outfit holds clothes only (§5.5, §5.12; VRMX-A D47, decided by the operator; how it is written is D47a to D47e, proposed for review).
+**Status:** draft 0.8 (2026-12-12). Revised after the first use cases; C6's one exception added (VRMX-A D32); details settled from building the closet (§4, §5.1, §5.11). 0.7: an outfit holds clothes only (§5.5, §5.12; VRMX-A D47, decided by the operator; how it is written is D47a to D47e, proposed for review). 0.8: D47a to D47e are accepted by the operator as written; nothing in the protocol changes.
 **Builds on:** `vrmx-a/VRMX-A.md` §7 (the closet in a character), `vrmx-w/VRMX-W.md` (items),
 `FITTING.md` (the fitting code) and `EDITS.md` (the body).
 
