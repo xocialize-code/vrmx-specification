@@ -3,8 +3,9 @@
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
 **Status:** version 0.17 (2026-12-12): footwear, socks and the trousers or leggings worn with them are put in an
-order: footwear lies over socks, and trousers that reach the footwear lie over it or are tucked into it, as their
-source says or, where it says nothing, as loose as each is; on a reshaped body footwear worn with trousers or
+order: footwear lies over socks, socks lie under trousers, and trousers that reach the footwear lie over it or are
+tucked into it as loose as each is, or over it where their source says so (socks under trousers, and a tuck taken only
+where the trousers fit inside, decided by the operator 2026-12-13); on a reshaped body footwear worn with trousers or
 leggings, and the socks under it, are built again from their source (§5.8 rule 9, VRMX-W W45, proposed for review);
 §12.15. Version 0.16 (2026-12-12): legwear is fitted first, and is fitted as bottoms are (§1, §5.5; VRMX-A D48d,
 accepted by the operator); one sentence of §5.8 on legwear under a skirt or a dress is proposed with it, for review;
@@ -548,12 +549,16 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    where Spec has 2 to 3 %), and socks over tights came through a low shoe at the heel. So:
    - **Footwear lies over socks,** always: it is built over them, as an outer garment is over a top (rule 7).
    - **Trousers or leggings that reach the footwear** (their hem at or below its top, read from the two sources on
-   Spec) lie over it or are tucked into it. The source may say which (the outfit recipe's optional `legTuck`: `in`,
-   tucked into the footwear, or `out`, over it); where it says nothing, the footwear lies over when it stands at least
-   as far from the skin at its top as the leg garment does anywhere between the ankle and that top (each from its own
-   source, on Spec), and otherwise the leg garment lies over. A garment lying over the other is built over it.
-   - **Socks lie under a leg garment worn over the footwear,** whatever order the outfit lists them in. With trousers
-   tucked in, or with leggings the footwear lies over, socks stay over the leg garment as listed.
+   Spec) lie over it or are tucked into it: the footwear lies over when it stands at least as far from the skin at its
+   top as the leg garment does anywhere between the ankle and that top (each from its own source, on Spec), and
+   otherwise the leg garment lies over. The source may say `out` (the outfit recipe's optional `legTuck`), and then the
+   leg garment lies over. It may say `in`, tucked into the footwear, and that is taken only where the footwear lies
+   over by the test above: trousers too wide for the footwear are worn over it (decided by the operator 2026-12-13;
+   tucked by hand, the footwear stood up to 29 mm further out than alone and points of it went through the floor). A
+   garment lying over the other is built over it.
+   - **Socks lie under trousers,** whatever order the outfit lists them in, with footwear or without (decided by the
+   operator 2026-12-13: socks over trousers tucked into footwear came through it). They lie under a leg garment worn
+   over the footwear too. With leggings the footwear lies over, socks lie as listed.
    - **Where these and the layers of rule 7 disagree,** these come first; a layer that would make a garment lie over
    something lying over it is left out.
    - **Worn apart.** Footwear that keeps its source and lies over something worn, and a leg garment fitted to the body
@@ -562,8 +567,8 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    are the socks under such footwear. Not on a body left as Spec's (a figure raised by its shoes and not otherwise
    edited is that body), not when the character switched the automatic fit off or adjusted it by hand, and not where
    it cannot be built again (rules 1 to 3).
-   - **The sole stays.** Footwear built over what is under it keeps its sole where its source puts it, and its lift is
-   the item's (VRMX-W §7.1), unchanged.
+   - **The sole stays.** Footwear built over what is under it keeps its sole where its source puts it, and no point of
+   it goes lower than that sole; its lift is the item's (VRMX-W §7.1), unchanged.
 
    Measured in the reference library on 55 pairs of trousers and footwear and 19 outfits with socks, on Spec and six
    reshaped bodies (four sides each), by the share of the lines of sight meeting both on which the garment under is in
@@ -736,7 +741,7 @@ and an outfit recipe may carry one new optional value.
 
 | | Where | 0.16 | 0.17 |
 |---|---|---|---|
-| W45 | §5.8 rule 9 | a shoe or a boot lay over nothing and under nothing and followed its bones on every body | footwear lies over socks; trousers or leggings that reach it lie over it or are tucked into it (the recipe's `legTuck`, else as loose as each is); socks lie under a leg garment worn over the footwear; on a reshaped body footwear worn with such a leg garment, and the socks under it, are built again from their source |
+| W45 | §5.8 rule 9 | a shoe or a boot lay over nothing and under nothing and followed its bones on every body | footwear lies over socks; socks lie under trousers (decided); trousers or leggings that reach it lie over it or are tucked into it as loose as each is, or over it by the recipe's `legTuck: out` (`in` taken only where they fit inside, decided); socks lie under a leg garment worn over the footwear; on a reshaped body footwear worn with such a leg garment, and the socks under it, are built again from their source |
 
 ## 12.14 Changes from version 0.15
 
