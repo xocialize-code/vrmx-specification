@@ -2,8 +2,11 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.50 (2026-12-14). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed. 0.50 records the operator's
+**Status:** draft 0.51 (2026-12-14). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.51 brings two tops into force: the
+operator accepted D49a to D49e as written, so two items in `tops` are worn together when their `layer` differs
+(§7.2), items are fitted by slot first and then by layer (FITTING.md §5.5), and the closet protocol and checker read
+tops per layer (CLOSET.md C4); no file changes. 0.50 records the operator's
 decision that two tops may be worn together when one is layered over the other (D49) and proposes how it is
 written (§7.2; D49a to D49e, for review, **not in force**: the slot rule, the closet protocol, the fitting
 order and the reference library are unchanged until they are read); no file changes. 0.49 brings legwear into force:
@@ -1142,7 +1145,7 @@ slot of their own, the table's `legwear` row, and a worn type of the same name (
 
 The whole rule, read from the closet's entries (their `slot` and `type`): two items are not worn together when
 
-- they share a slot other than `accessory`; or
+- they share a slot other than `accessory`, except two items in `tops` whose `layer` differs (D49a); or
 - one is a `onepiece` and the other is in `tops` or `bottoms`; or
 - one is in `legwear` and the other's `type` is `pants` (trousers and legwear take each other's place, D48c).
 
@@ -1163,16 +1166,15 @@ What can be worn together:
 | two items of legwear | no | no |
 | leggings made before (a `pants` item in `bottoms`) with a skirt | no | no, until made again (D48e) |
 
-**Two tops, one layered over the other (D49; proposed, not in force).** The operator decided on 2026-12-14 that a
-second top may be worn over a top: a cardigan or a hooded top over a shirt. The table's `tops` row has always said
-"one, unless layered", but no rule says what layered means, and the rule below it takes a top off when another
-goes on. How it is written is proposed in §14 (D49a to D49e) and is not in force until it is read. As proposed,
-the `tops` row's rule becomes: one per `layer` (VRMX-W §4: 0 when an item writes none); the one with the higher
-layer is worn over.
+**Two tops, one layered over the other (D49; in force since 0.51).** The operator decided on 2026-12-14 that a
+second top may be worn over a top: a cardigan or a hooded top over a shirt. The table's `tops` row had always said
+"one, unless layered", but no rule said what layered means, and the rule took a top off when another went on. Now
+(D49a to D49e, §14, accepted as written): one top per `layer` (VRMX-W §4: 0 when an item writes none); the one with
+the higher layer is worn over. A top made to be worn over another writes `layer: 1`.
 
-What could then be worn together:
+What can be worn together:
 
-| | Now | As proposed |
+| | Before 0.51 | Now |
 |---|---|---|
 | a shirt and a cardigan written with `layer: 1` | no | yes, the cardigan over |
 | a shirt and a T-shirt, both of layer 0 (every top made so far) | no | no |
@@ -1980,9 +1982,10 @@ to them as: make "one, unless layered" a rule, proposed here for review first)
 
 | | Decision | Outcome |
 |---|---|---|
-| **D49** | May two tops be worn together, a cardigan or a hooded top over a shirt? | Yes, when one is layered over the other (§7.2). How it is written is D49a–e below, proposed for review and not in force. The slot rule, the closet protocol (CLOSET.md C4), the fitting order (FITTING.md §5.5) and the reference library are unchanged until they are read |
+| **D49** | May two tops be worn together, a cardigan or a hooded top over a shirt? | Yes, when one is layered over the other (§7.2). How it is written is D49a–e below, accepted as written and in force since 0.51: the slot rule, the closet protocol (CLOSET.md C4), the fitting order (FITTING.md §5.5) |
 
-**Proposed for review** (how D49 is written; each has the alternative named; not built)
+**Proposed for review 2026-12-14, and accepted by the operator as written the same day** ("Accept as written"; how
+D49 is written; each has the alternative that was named; in force since 0.51)
 
 | | Proposal | Alternative |
 |---|---|---|

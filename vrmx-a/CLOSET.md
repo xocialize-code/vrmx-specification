@@ -2,7 +2,7 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.9 (2026-12-12). 0.9: legwear is worn under a skirt or a dress and not with trousers (C4, §5.2; VRMX-A §7.2, D48a to D48e, accepted by the operator 2026-12-12). 0.8: Revised after the first use cases; C6's one exception added (VRMX-A D32); details settled from building the closet (§4, §5.1, §5.11). 0.7: an outfit holds clothes only (§5.5, §5.12; VRMX-A D47, decided by the operator; how it is written is D47a to D47e, proposed for review). 0.8: D47a to D47e are accepted by the operator as written; nothing in the protocol changes.
+**Status:** draft 0.10 (2026-12-14). 0.10: two tops are worn together when their `layer` differs, the higher over (C4, §5.2; VRMX-A §7.2, D49a to D49e, accepted by the operator 2026-12-14). 0.9: legwear is worn under a skirt or a dress and not with trousers (C4, §5.2; VRMX-A §7.2, D48a to D48e, accepted by the operator 2026-12-12). 0.8: Revised after the first use cases; C6's one exception added (VRMX-A D32); details settled from building the closet (§4, §5.1, §5.11). 0.7: an outfit holds clothes only (§5.5, §5.12; VRMX-A D47, decided by the operator; how it is written is D47a to D47e, proposed for review). 0.8: D47a to D47e are accepted by the operator as written; nothing in the protocol changes.
 **Builds on:** `vrmx-a/VRMX-A.md` §7 (the closet in a character), `vrmx-w/VRMX-W.md` (items),
 `FITTING.md` (the fitting code) and `EDITS.md` (the body).
 
@@ -45,7 +45,7 @@ A bundle at rest satisfies all of these. Every operation in §5 keeps them.
 | **C1** | Every closet item is a valid `.vrmxw` (VRMX-W §13), byte for byte as it was added or last updated (§5.11). Wearing and fitting never change it. |
 | **C2** | Every item names the bundle's base, and so is of the character's species. |
 | **C3** | `closet.json` lists exactly the item files present, each once, by `id`. |
-| **C4** | What is worn, and every outfit, lists only items in the closet and obeys the slot rules (VRMX-A §7.2): one item per slot except `accessory`; a `onepiece` with no `tops` or `bottoms`; an item in `legwear` with no item of type `pants`. |
+| **C4** | What is worn, and every outfit, lists only items in the closet and obeys the slot rules (VRMX-A §7.2): one item per slot except `accessory`, and in `tops` one per `layer` (D49a); a `onepiece` with no `tops` or `bottoms`; an item in `legwear` with no item of type `pants`. |
 | **C5** | Every state recorded, for a worn item or in an outfit, is one the item has. If `worn` names an outfit, the outfit exists. |
 | **C6** | **`avatar.vrm` shows the saved look.** It is never left out of date, except that one made without the worn items says so: `avatar.of.closet` is `null` (VRMX-A §5.2, D32). |
 | **C7** | Every animation clip and set marked as brought by an item belongs to an item in the closet. |
@@ -123,7 +123,8 @@ The item is a spare. The saved look hasn't changed.
 
 ### 5.2 Put an item on — closet-compliant
 
-1. Take off whatever its slot rules replace: the item already in its slot; `tops` and `bottoms` for
+1. Take off whatever its slot rules replace: the item already in its slot (for a top, the worn top of the same
+   `layer` only, D49d); `tops` and `bottoms` for
    a `onepiece`; a `onepiece` for a `tops` or `bottoms`; an item of type `pants` for an item in `legwear`,
    and an item in `legwear` for an item of type `pants` (VRMX-A §7.2). Legwear stays on under a skirt and
    under a `onepiece`.

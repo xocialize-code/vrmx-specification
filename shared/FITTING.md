@@ -2,7 +2,10 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.17 (2026-12-14): footwear, socks and the trousers or leggings worn with them are put in an
+**Status:** version 0.18 (2026-12-14): items are fitted by slot first, then by `layer` within a slot, so a top
+of layer 1 is fitted after the top under it and before a coat (§5.5, VRMX-A D49c, accepted by the operator
+2026-12-14); a top or a coat built over a top is pushed out only as far as it is near that top's open edges (§5.5).
+0.17 (2026-12-14): footwear, socks and the trousers or leggings worn with them are put in an
 order: footwear lies over socks, socks lie under trousers and leggings but over tights, and trousers that reach the
 footwear lie over it or are tucked into it as loose as each is, or over it where their source says so; on a reshaped
 body footwear worn with trousers or leggings, and the socks under it, are built again from their source (§5.8 rule 9,
@@ -381,9 +384,15 @@ In this order (smoothing after the clearance would pull pushed cloth back into t
      on the Body page, the covered skin is the skin the item covers on Spec, vertex for vertex. From a
      foreign body it is any skin away from a hem whose triangle sat outside the source's skin.
 4. **Layering.**
-   - Inner garments are fitted first. Items' `layer` (VRMX-W §4) orders them; equal layers are ordered by
-     slot: legwear, then socks and gloves, then bottoms, one-pieces and shoes, then tops, then coats (`outer`),
-     then accessories. This is the fitting order; the merge order is unchanged.
+   - Inner garments are fitted first, by slot: legwear, then socks and gloves, then bottoms, one-pieces and shoes,
+     then tops, then coats (`outer`), then accessories; within a slot by items' `layer` (VRMX-W §4), then in the
+     order put on (VRMX-A D49c: before 0.18 `layer` came first). This is the fitting order; the merge order is
+     unchanged.
+   - **Open edges over a top.** A top or a coat built over a top is pushed out only as far as it is near that top's
+     open edges (an armhole, a sleeve's end, a neckline, a hem), as §5.8 rule 9 sets out for footwear, socks and leg
+     garments. Without it, cloth over a tank's armholes stood out up to 91 mm at the shoulder, a puff sleeve's end
+     35 mm. An item made over a top by the builder before this, known by building its source as it was built then,
+     is drawn from the build of now (rule 9's "Made before"). Aprons and skirts over a top are not covered.
    - An outer garment's floor is the inner garment's ease along the skin normal plus min(c_min, the gap it
      had over the inner garment on Spec).
 

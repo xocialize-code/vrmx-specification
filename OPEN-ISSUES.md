@@ -133,8 +133,9 @@ Editor, phase 1 step 6):
 |---|---|---|---|
 | **W36** | How does a closet know which accessory item goes with a hair? | `origin.withHair` on the accessory item, naming the hair item's `id`; the closet entry copies `origin`, so the pair is read without opening either file | VRMX-W §11, §15 |
 
-**Proposed 2026-12-14 for review, not in force** (from the operator's decision of that day that two tops may be worn
-together when one is layered over the other; VRMX Studio's clothing plan, A3):
+**Proposed 2026-12-14 for review, and accepted by the operator as written the same day; in force** (from the
+operator's decision of that day that two tops may be worn together when one is layered over the other; VRMX
+Studio's clothing plan, A3):
 
 | | Question | Proposed | Where |
 |---|---|---|---|
