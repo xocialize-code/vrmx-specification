@@ -558,7 +558,8 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    garment lying over the other is built over it.
    - **Socks lie under trousers,** whatever order the outfit lists them in, with footwear or without (decided by the
    operator 2026-12-13: socks over trousers tucked into footwear came through it). They lie under a leg garment worn
-   over the footwear too. With leggings the footwear lies over, socks lie as listed.
+   over the footwear too. With leggings, socks lie as listed (whether they lie under leggings too is open, the
+   operator's).
    - **Where these and the layers of rule 7 disagree,** these come first; a layer that would make a garment lie over
    something lying over it is left out.
    - **Worn apart.** Footwear that keeps its source and lies over something worn, and a leg garment fitted to the body
@@ -568,7 +569,17 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    edited is that body), not when the character switched the automatic fit off or adjusted it by hand, and not where
    it cannot be built again (rules 1 to 3).
    - **The sole stays.** Footwear built over what is under it keeps its sole where its source puts it, and its lift is
-   the item's (VRMX-W §7.1), unchanged.
+   the item's (VRMX-W §7.1), unchanged. So does a sock built over a leg garment: no point of it ends lower than its
+   own sole.
+   - **Open edges.** In every relation of this rule (footwear over socks or a leg garment, a leg garment over footwear
+   or socks, a sock over a leg garment), cloth built over another garment's open edge (a sock's or a boot's top, a
+   hem) is pushed out only as far as it is near that edge, not along the edge's own normal, which leans over the edge.
+   Without it, close trousers over socks stood out up to 45 mm just above the sock, and trousers over a boot above its
+   top.
+   - **Made before.** An item made over garments in another order, or by the builder before this rule (a sock made
+   over trousers; trousers made over socks listed first, without the open edge), is known by building its source as it
+   was built then, and is drawn from the build of now. One the character fitted by hand, or whose automatic fit is
+   off, is left as made.
 
    Measured in the reference library on 55 pairs of trousers and footwear and 19 outfits with socks, on Spec and six
    reshaped bodies (four sides each), by the share of the lines of sight meeting both on which the garment under is in
@@ -581,9 +592,12 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    **What changes for characters made before,** on every body, Spec's included: footwear that lies over socks or over
    a leg garment, and a leg garment that lies over footwear, are built in this order where they were drawn as made. Of
    151 sets made before and worn on Spec, 127 draw differently: footwear moves by up to 48 mm and trousers by up to 51
-   mm. Socks listed after trousers worn over the footwear now lie under the trousers (a long sock pulled over trousers
-   is made by tucking them in), and trousers built over a long sock stand out from it at its top. On a reshaped body,
-   footwear worn with trousers or leggings that come down to it, and the socks under it, are built again.
+   mm (read before the later parts of this rule; not read again). Socks listed after trousers now lie under them, so a
+   long sock pulled over trousers cannot be made. Socks made over trousers, and trousers made over socks, by the
+   builder before are built again in this order where they were drawn as made, so such characters made with the 1.0
+   draw differently too: read on a later tree, 201 of 223 sets made before draw differently on Spec (besides 74 that
+   differ only by item ids). On a reshaped body, footwear worn with trousers or leggings that come down to it, and the
+   socks under it, are built again.
 
 It is computed like Spec-fit, at each write and in the live view, never stored in the item; it needs no measuring of
 the body. The reference library calls it the `recipe` method in its fit reports (vrmx-core `fitWorn`, `specModel`);
