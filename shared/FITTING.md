@@ -567,8 +567,8 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    are the socks under such footwear. Not on a body left as Spec's (a figure raised by its shoes and not otherwise
    edited is that body), not when the character switched the automatic fit off or adjusted it by hand, and not where
    it cannot be built again (rules 1 to 3).
-   - **The sole stays.** Footwear built over what is under it keeps its sole where its source puts it, and no point of
-   it goes lower than that sole; its lift is the item's (VRMX-W §7.1), unchanged.
+   - **The sole stays.** Footwear built over what is under it keeps its sole where its source puts it, and its lift is
+   the item's (VRMX-W §7.1), unchanged.
 
    Measured in the reference library on 55 pairs of trousers and footwear and 19 outfits with socks, on Spec and six
    reshaped bodies (four sides each), by the share of the lines of sight meeting both on which the garment under is in
