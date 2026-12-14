@@ -2,8 +2,11 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.49 (2026-12-12). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed. 0.49 brings legwear into force:
+**Status:** draft 0.50 (2026-12-14). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.50 records the operator's
+decision that two tops may be worn together when one is layered over the other (D49) and proposes how it is
+written (§7.2; D49a to D49e, for review, **not in force**: the slot rule, the closet protocol, the fitting
+order and the reference library are unchanged until they are read); no file changes. 0.49 brings legwear into force:
 the operator accepted D48a to D48e as written, so `legwear` is a slot (§7.2), in the schema's lists and in
 the closet protocol's C4 (CLOSET.md 0.9); a closet may now hold and wear an item in it, and nothing made
 before changes. 0.48 recorded the operator's decision that legwear may be worn under a skirt or a dress
@@ -1160,6 +1163,23 @@ What can be worn together:
 | two items of legwear | no | no |
 | leggings made before (a `pants` item in `bottoms`) with a skirt | no | no, until made again (D48e) |
 
+**Two tops, one layered over the other (D49; proposed, not in force).** The operator decided on 2026-12-14 that a
+second top may be worn over a top: a cardigan or a hooded top over a shirt. The table's `tops` row has always said
+"one, unless layered", but no rule says what layered means, and the rule below it takes a top off when another
+goes on. How it is written is proposed in §14 (D49a to D49e) and is not in force until it is read. As proposed,
+the `tops` row's rule becomes: one per `layer` (VRMX-W §4: 0 when an item writes none); the one with the higher
+layer is worn over.
+
+What could then be worn together:
+
+| | Now | As proposed |
+|---|---|---|
+| a shirt and a cardigan written with `layer: 1` | no | yes, the cardigan over |
+| a shirt and a T-shirt, both of layer 0 (every top made so far) | no | no |
+| two tops of layer 1 | no | no |
+| a shirt, a cardigan of layer 1 and a coat in `outer` | no | yes |
+| a cardigan of layer 1 and a dress (`onepiece`) | no | no |
+
 ### 7.3 What is worn, and outfits
 
 **What is worn** is the character's current equipment: the items it has on, each in one of its
@@ -1954,6 +1974,23 @@ D48 is written; each has the alternative that was named; in force since 0.49)
 | D48c | Trousers and legwear take each other's place: an item of type `pants` and an item in `legwear` are not worn together. The decision was for a skirt and a dress, and putting trousers on goes on taking leggings off, as it does now | they are worn together, as socks go under trousers, which also lets shorts be worn over tights. Leggings then stay on, unseen, when trousers are put on |
 | D48d | Fitting order (FITTING.md §5.5): `legwear` first, then socks and gloves, then the rest as now, so what is worn over legwear is fitted after it. `layer` is not used for it | a negative `layer` on every such item |
 | D48e | Items made before are left as they are: leggings written as `pants` in `bottoms` stay valid and go on taking a skirt's place. Made again from their source they are `legwear` | read a `pants` item as legwear by its shape or by a tag |
+
+**Decided 2026-12-14 by the operator** (A3 of the clothing plan, a second top over a top: "Two tops, by layer", put
+to them as: make "one, unless layered" a rule, proposed here for review first)
+
+| | Decision | Outcome |
+|---|---|---|
+| **D49** | May two tops be worn together, a cardigan or a hooded top over a shirt? | Yes, when one is layered over the other (§7.2). How it is written is D49a–e below, proposed for review and not in force. The slot rule, the closet protocol (CLOSET.md C4), the fitting order (FITTING.md §5.5) and the reference library are unchanged until they are read |
+
+**Proposed for review** (how D49 is written; each has the alternative named; not built)
+
+| | Proposal | Alternative |
+|---|---|---|
+| D49a | Two items in `tops` are worn together when their `layer` differs; the one with the higher layer is worn over. One top per layer: two of the same layer take each other's place, as every two tops do now. Whether two items can be worn together is still read from the closet's entries alone (the entry copies `layer`, VRMX-W §12) | at most two tops, the second known by a new worn type (`overtop`) and not by `layer`; or a slot of its own between `tops` and `outer` (offered to the operator and not chosen) |
+| D49b | What a maker writes: a top made to be worn over another top writes `layer: 1`; every other top writes none (0). Only the order of two tops' layers is read, so makers need agree on no scale beyond it. The reference editor writes it from a choice on the top ("Over a top") | any higher number; or the layer read from the outfit the top was made in, so a top made alone could not be worn over one |
+| D49c | Fitting order (FITTING.md §5.5): by slot first, then by `layer` within a slot. A top of layer 1 is then fitted after the top under it and before a coat. Today `layer` comes first, so a cardigan of layer 1 would be fitted after a coat of layer 0 and cleared over it. Items that write no layer, all made so far by the reference library, are fitted in the order they are now | `layer` first, as now; a coat to go over a cardigan then writes `layer: 2` |
+| D49d | Putting on (CLOSET.md C4): a top put on takes off the worn top of the same layer only. A closet that wears two tops of one layer is the error it is now | putting on any top takes off every top, and a second one is put on by a step of its own |
+| D49e | Items made before are left as they are: every top made so far is of layer 0, so two of them still take each other's place. A reader made before this reads a closet that wears two tops as two items in one slot, an error, as it reads one that wears legwear (D48) | read a top as layered by its shape or by a tag |
 
 **Proposed for review** (how D42 is written; each has the alternative named)
 
