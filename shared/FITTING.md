@@ -595,8 +595,8 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    mm (read before the later parts of this rule; not read again). Socks listed after trousers now lie under them, so a
    long sock pulled over trousers cannot be made. Socks made over trousers, and trousers made over socks, by the
    builder before are built again in this order where they were drawn as made, so such characters made with the 1.0
-   draw differently too: read on a later tree, 201 of 223 sets made before draw differently on Spec (besides 74 that
-   differ only by item ids). On a reshaped body, footwear worn with trousers or leggings that come down to it, and the
+   draw differently too: read on a later tree, 201 of 223 sets made before draw differently on Spec, and so do all 74
+   of a further group compared with their item ids set aside. On a reshaped body, footwear worn with trousers or leggings that come down to it, and the
    socks under it, are built again.
 
 It is computed like Spec-fit, at each write and in the live view, never stored in the item; it needs no measuring of
