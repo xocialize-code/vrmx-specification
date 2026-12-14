@@ -2,12 +2,13 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.17 (2026-12-12): footwear, socks and the trousers or leggings worn with them are put in an
-order: footwear lies over socks, socks lie under trousers, and trousers that reach the footwear lie over it or are
-tucked into it as loose as each is, or over it where their source says so (socks under trousers, and a tuck taken only
-where the trousers fit inside, decided by the operator 2026-12-13); on a reshaped body footwear worn with trousers or
-leggings, and the socks under it, are built again from their source (§5.8 rule 9, VRMX-W W45, proposed for review);
-§12.15. Version 0.16 (2026-12-12): legwear is fitted first, and is fitted as bottoms are (§1, §5.5; VRMX-A D48d,
+**Status:** version 0.17 (2026-12-14): footwear, socks and the trousers or leggings worn with them are put in an
+order: footwear lies over socks, socks lie under trousers and leggings but over tights, and trousers that reach the
+footwear lie over it or are tucked into it as loose as each is, or over it where their source says so; on a reshaped
+body footwear worn with trousers or leggings, and the socks under it, are built again from their source (§5.8 rule 9,
+VRMX-W W45, accepted by the operator 2026-12-14, AB-D-0328); the sentence on legwear under a skirt or a dress (§5.8
+rule 7) accepted with it; §12.15.
+Version 0.16 (2026-12-12): legwear is fitted first, and is fitted as bottoms are (§1, §5.5; VRMX-A D48d,
 accepted by the operator); one sentence of §5.8 on legwear under a skirt or a dress is proposed with it, for review;
 §12.14. Version 0.15 (2026-12-12): the operator accepted, as written, what versions 0.8 to 0.14 proposed for
 review in §5.8 (rules 6, 7 and 8; VRMX-W W38 to W43); no rule changes; §12.13. Version 0.14 (2026-12-11): a skirt, and a top whose source says it is worn out, are built over the worn
@@ -464,8 +465,9 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    **the worn items under it, each as its own source builds it there**, in place of the ones its source records, on
    every body, Spec's included:
    - **Which they are is read from the sources**: the tool's layers, and among items of one layer the one put on
-     later is over the other (so one taken off and put on again is then on top). Proposed 2026-12-12, for
-     review: legwear worn with a skirt or a dress lies under every other garment, whenever it was put on, so its
+     later is over the other (so one taken off and put on again is then on top). Accepted 2026-12-14
+     (proposed 2026-12-12): legwear worn with a skirt or a dress lies under every other garment,
+     whenever it was put on, so its
      top edge goes under the top worn into the skirt and socks lie over it (the reference tool does this; it is
      not part of D48). Each item under it is taken
      as its own source builds it on that body by these rules: a hand adjustment of it, or its automatic fit
@@ -541,7 +543,8 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    hash, since the closet still holds the item as it was made). One bar of its measure, a cost, was not met
    (preparing the worn pieces of five garments that need nothing takes 0.23 ms where it took 0.20), and the
    operator turned it on with that known.
-9. **Footwear, socks and leg garments: an order** (proposed 2026-12-12, for review; VRMX-W W45). Until now a shoe or a
+9. **Footwear, socks and leg garments: an order** (proposed 2026-12-12, accepted by the operator
+   2026-12-14, AB-D-0328; VRMX-W W45). Until now a shoe or a
    boot lay over nothing and under nothing, and followed its bones (VRMX-W §7). Which of two cloths was in front where
    they met was what their sources gave: on Spec that held, but on a reshaped body the shoe moved with its bones while
    the trousers beside it were fitted to the body, and the two crossed. Closer trousers over a tall boot had the boot
@@ -554,12 +557,16 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    otherwise the leg garment lies over. The source may say `out` (the outfit recipe's optional `legTuck`), and then the
    leg garment lies over. It may say `in`, tucked into the footwear, and that is taken only where the footwear lies
    over by the test above: trousers too wide for the footwear are worn over it (decided by the operator 2026-12-13;
-   tucked by hand, the footwear stood up to 29 mm further out than alone and points of it went through the floor). A
-   garment lying over the other is built over it.
+   tucked by hand, the footwear stood up to 29 mm further out than alone and points of it went through the floor; the
+   reference editor no longer offers `in`, and a recipe that says it is read so). A garment lying over the other is
+   built over it.
    - **Socks lie under trousers,** whatever order the outfit lists them in, with footwear or without (decided by the
    operator 2026-12-13: socks over trousers tucked into footwear came through it). They lie under a leg garment worn
-   over the footwear too. With leggings, socks lie as listed (whether they lie under leggings too is open, the
-   operator's).
+   over the footwear too. They lie under leggings as well, whatever the order, but over **tights** (leggings no
+   thicker than 0.1 on the recipe's thickness, the one preset among them) where the outfit lists them after the tights
+   (decided by the operator 2026-12-14; the line by thickness is ours). Leggings worn over socks are built over them
+   however the two were made: made apart, they went round the skin alone, closer than a thick sock, which came through
+   them.
    - **Where these and the layers of rule 7 disagree,** these come first; a layer that would make a garment lie over
    something lying over it is left out.
    - **Worn apart.** Footwear that keeps its source and lies over something worn, and a leg garment fitted to the body
@@ -574,6 +581,9 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    - **Open edges.** In every relation of this rule (footwear over socks or a leg garment, a leg garment over footwear
    or socks, a sock over a leg garment), cloth built over another garment's open edge (a sock's or a boot's top, a
    hem) is pushed out only as far as it is near that edge, not along the edge's own normal, which leans over the edge.
+   Near the edge means nearest to a point of it: on a triangle with a side on the edge, or at a corner where a triangle
+   only touches it (without the corner, leggings stood out up to 17.5 mm above a thick knee sock's top, and trousers
+   12.4 mm).
    Without it, close trousers over socks stood out up to 45 mm just above the sock, and trousers over a boot above its
    top.
    - **Made before.** An item made over garments in another order, or by the builder before this rule (a sock made
@@ -596,7 +606,8 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    long sock pulled over trousers cannot be made. Socks made over trousers, and trousers made over socks, by the
    builder before are built again in this order where they were drawn as made, so such characters made with the 1.0
    draw differently too: read on a later tree, 201 of 223 sets made before draw differently on Spec, and so do all 74
-   of a further group compared with their item ids set aside. On a reshaped body, footwear worn with trousers or leggings that come down to it, and the
+   of a further group compared with their item ids set aside.
+   On a reshaped body, footwear worn with trousers or leggings that come down to it, and the
    socks under it, are built again.
 
 It is computed like Spec-fit, at each write and in the live view, never stored in the item; it needs no measuring of
@@ -750,12 +761,13 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 ## 12.15 Changes from version 0.16
 
 2026-12-12, from the operator's choices of the same day to have shoes that come through trousers on a reshaped body
-fixed and to build an order between footwear, socks and leg garments. Proposed for review; nothing in an item changes,
-and an outfit recipe may carry one new optional value.
+fixed and to build an order between footwear, socks and leg garments. Accepted by the operator 2026-12-14
+(AB-D-0328), with the answers of that day folded in (socks under leggings, over tights; the corner of an open edge);
+nothing in an item changes, and an outfit recipe may carry one new optional value.
 
 | | Where | 0.16 | 0.17 |
 |---|---|---|---|
-| W45 | §5.8 rule 9 | a shoe or a boot lay over nothing and under nothing and followed its bones on every body | footwear lies over socks; socks lie under trousers (decided); trousers or leggings that reach it lie over it or are tucked into it as loose as each is, or over it by the recipe's `legTuck: out` (`in` taken only where they fit inside, decided); socks lie under a leg garment worn over the footwear; on a reshaped body footwear worn with such a leg garment, and the socks under it, are built again from their source |
+| W45 | §5.8 rule 9 | a shoe or a boot lay over nothing and under nothing and followed its bones on every body | footwear lies over socks; socks lie under trousers and leggings, over tights listed before them (decided); trousers or leggings that reach it lie over it or are tucked into it as loose as each is, or over it by the recipe's `legTuck: out` (`in` taken only where they fit inside, decided); socks lie under a leg garment worn over the footwear; on a reshaped body footwear worn with such a leg garment, and the socks under it, are built again from their source |
 
 ## 12.14 Changes from version 0.15
 
@@ -767,10 +779,10 @@ D48a to D48e and accepted by them as written.
 | D48d | §5.5 step 4 | equal layers were ordered: socks and gloves, then bottoms, one-pieces and shoes, then tops, coats, accessories | legwear first, then the same order, so what is worn over legwear is fitted after it |
 | D48a, D48b | §1; VRMX-W §7 | Spec-fit fitted tops, bottoms, one-pieces and coats | and legwear, as bottoms are |
 
-Proposed with it, for review, and not part of D48: among worn items read from their sources, legwear worn with a
-skirt or a dress lies under every other garment, whenever it was put on (§5.8). It comes from building the first
-tights: named after a top, they lay over it and showed above the skirt's waist; named after socks under a dress,
-they lay over the socks.
+Proposed with it, not part of D48, and accepted by the operator 2026-12-14 (AB-D-0328): among worn items read from
+their sources, legwear worn with a skirt or a dress lies under every other garment, whenever it was put on (§5.8). It
+comes from building the first tights: named after a top, they lay over it and showed above the skirt's waist; named
+after socks under a dress, they lay over the socks.
 
 ## 12.13 Changes from version 0.14
 

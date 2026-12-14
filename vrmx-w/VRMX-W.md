@@ -4,7 +4,7 @@
 
 **Status:** draft 0.31 (2026-12-12). Proposed as **item format version 1**. 0.31 puts footwear, socks and the trousers
 or leggings worn with them in an order, and builds footwear worn with such a leg garment, and the socks under it,
-again on a reshaped body in place of following its bones (§7, W45, for review; FITTING.md §5.8 rule 9); no file
+again on a reshaped body in place of following its bones (§7, W45, accepted 2026-12-14; FITTING.md §5.8 rule 9); no file
 changes. 0.30 brings the worn type
 `legwear`
 into force (§6; W44, accepted by the operator as written; VRMX-A §7.2, D48a to D48e): an item may name the type and
@@ -504,8 +504,8 @@ For `spec-fit`, three more keys (FITTING.md §6):
   its 2006 vertices inside another outfit's sweatshirt, and built over it is the jacket made with that sweatshirt.
   Footwear lies over socks, and trousers or leggings that reach it lie over it or are tucked into it as loose as each
   is, or over it where the outfit recipe's optional `legTuck` says `out` (`in` is taken only where they fit inside);
-  socks lie under trousers, and under a leg garment worn over the footwear (W45, for review; the two choices in brackets
-  decided by the operator 2026-12-13; FITTING.md §5.8 rule 9). Each is built over what it lies over, on Spec's body too. On
+  socks lie under trousers and leggings, over tights listed before them, and under a leg garment worn over the
+  footwear (W45, accepted by the operator 2026-12-14; FITTING.md §5.8 rule 9). Each is built over what it lies over, on Spec's body too. On
   a reshaped body a shoe or a boot worn with such a leg garment is built again in place of `bones`, and so are the
   socks under it: carried by its bones a boot came through closer trousers at the calf on a taller body, and built in
   the order it lies as on Spec. Its `fit.lift` is unchanged.
@@ -864,7 +864,7 @@ their decision that legwear may be worn under a skirt or a dress (VRMX-A D48). I
 | | Question | Proposed | Alternative |
 |---|---|---|---|
 | **W44** | What is legwear worn under a skirt or a dress written as? | **A worn type `legwear`**, in a slot of the same name (§6; VRMX-A §7.2, D48a to D48e): leggings, tights, shorts made to be worn under, whatever the cut. Fitted as `pants` are. Nothing else in an item changes, and items made before stay as they are | another name for the type (`leggings`, `tights`); or no new type, and a `pants` item may name either slot; or no new slot (VRMX-A D48a's alternatives) |
-| **W45** | How does a shoe worn with trousers fit a changed body, and which of footwear, socks and trousers is in front? Its bones do not move as the fitted cloth beside it does, and nothing said which lies over which (proposed 2026-12-12, for review) | **An order** (§7, FITTING.md §5.8 rule 9): footwear over socks; socks under trousers, whatever the order (decided by the operator 2026-12-13); trousers or leggings that reach the footwear over it or tucked into it as loose as each is at the footwear's top, or over it by the recipe's optional `legTuck: out` (`in` taken only where they fit inside, decided by the operator 2026-12-13); socks under a leg garment worn over the footwear. Each built over what it lies over. On a reshaped body footwear worn with such a leg garment, and the socks under it, built again from their source; otherwise `bones` as written. Not on Spec's body, not when the character switched its automatic fit off or adjusted it by hand. Its lift is the item's. Nothing is added to the item | footwear built again with no order (measured: socks then came through low shoes on bodies with longer legs and bigger feet, 43 of 260 views); or always one way (trousers over footwear, or footwear over trousers), with no choice in the recipe |
+| **W45** | How does a shoe worn with trousers fit a changed body, and which of footwear, socks and trousers is in front? Its bones do not move as the fitted cloth beside it does, and nothing said which lies over which (proposed 2026-12-12, accepted by the operator 2026-12-14) | **An order** (§7, FITTING.md §5.8 rule 9): footwear over socks; socks under trousers and leggings, whatever the order, but over tights listed after them (decided by the operator 2026-12-13 and 2026-12-14); trousers or leggings that reach the footwear over it or tucked into it as loose as each is at the footwear's top, or over it by the recipe's optional `legTuck: out` (`in` taken only where they fit inside, decided by the operator 2026-12-13); socks under a leg garment worn over the footwear. Each built over what it lies over. On a reshaped body footwear worn with such a leg garment, and the socks under it, built again from their source; otherwise `bones` as written. Not on Spec's body, not when the character switched its automatic fit off or adjusted it by hand. Its lift is the item's. Nothing is added to the item | footwear built again with no order (measured: socks then came through low shoes on bodies with longer legs and bigger feet, 43 of 260 views); or always one way (trousers over footwear, or footwear over trousers), with no choice in the recipe |
 
 **Open:** whether a `.vrmxw` may say it lies in a scene but never enters a closet (VRMX-I §16, Q10;
 OPEN-ISSUES §6).
