@@ -2,8 +2,10 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.52 (2026-12-14). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed. 0.52 records the operator's decision that
+**Status:** draft 0.53 (2026-12-14). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.53 brings a top over a dress into
+force: the operator accepted D50a to D50d as written, so a `onepiece` replaces `bottoms` and the tops of layer 0
+only, and a top of a higher layer is worn over it (§7.2; CLOSET.md 0.11 C4, §5.2); no file changes. 0.52 records the operator's decision that
 a top made to go over another may be worn over a dress (D50) and proposes how it is written (§7.2; D50a to D50d,
 for review, **not in force**: the slot rule, the closet protocol and the reference library are unchanged until
 they are read); no file changes. 0.51 brings two tops into force: the
@@ -1134,7 +1136,7 @@ Version 3 has 7 slots and the item-studio code has 12 categories. One list for b
 |---|---|---|
 | `tops` | shirts, jackets | one, unless layered |
 | `bottoms` | trousers, shorts, skirts | one |
-| `onepiece` | dresses, robes | replaces `tops` and `bottoms` |
+| `onepiece` | dresses, robes | replaces `bottoms` and the tops of layer 0; a top of a higher layer is worn over it (D50a) |
 | `outer` | coats, capes | over everything (item-studio's "Other clothing") |
 | `legwear` | what is worn on the legs under a skirt or a dress: leggings, tights, shorts made to be worn under | one; under a skirt or a `onepiece`, which does not replace it; not with trousers (an item of type `pants`) |
 | `socks`, `shoes`, `gloves` | | one each |
@@ -1149,7 +1151,8 @@ slot of their own, the table's `legwear` row, and a worn type of the same name (
 The whole rule, read from the closet's entries (their `slot` and `type`): two items are not worn together when
 
 - they share a slot other than `accessory`, except two items in `tops` whose `layer` differs (D49a); or
-- one is a `onepiece` and the other is in `tops` or `bottoms`; or
+- one is a `onepiece` and the other is in `bottoms`, or in `tops` with layer 0 (D50a; an entry that records none is
+  of layer 0); or
 - one is in `legwear` and the other's `type` is `pants` (trousers and legwear take each other's place, D48c).
 
 The type named is `pants` and no other. An item in `bottoms` of another type (a skirt, a vendor's type), or one
@@ -1183,14 +1186,14 @@ What can be worn together:
 | a shirt and a T-shirt, both of layer 0 (every top made so far) | no | no |
 | two tops of layer 1 | no | no |
 | a shirt, a cardigan of layer 1 and a coat in `outer` | no | yes |
-| a cardigan of layer 1 and a dress (`onepiece`) | no | no |
+| a cardigan of layer 1 and a dress (`onepiece`) | no | yes, since 0.53 (D50) |
 
-**A top over a dress (D50; proposed 2026-12-14, not in force).** The operator decided on 2026-12-14 that a top
-made to go over another (a cardigan, a hooded top) may be worn over a dress. Today a `onepiece` replaces every
-top, whatever its layer. Proposed (D50a to D50d, §14, for review): a `onepiece` replaces the tops of layer 0 and
-`bottoms`; a top of a higher layer is worn with it, over it. Until these are read, the rule above stands.
+**A top over a dress (D50; in force since 0.53).** The operator decided on 2026-12-14 that a top made to go over
+another (a cardigan, a hooded top) may be worn over a dress, and accepted how it is written the same day (D50a to
+D50d, §14). Before, a `onepiece` replaced every top, whatever its layer. Now it replaces the tops of layer 0 and
+`bottoms`; a top of a higher layer is worn with it, over it, and lies out over it.
 
-| | Now | Proposed |
+| | Before 0.53 | Now |
 |---|---|---|
 | a cardigan of layer 1 and a dress | no | yes, the cardigan over |
 | a shirt (layer 0) and a dress | no | no |
@@ -2015,9 +2018,10 @@ to go over another, wearable over a dress, written as a proposal for review firs
 
 | | Decision | Outcome |
 |---|---|---|
-| **D50** | May a top made to go over another (a cardigan, a hooded top) be worn over a dress? | Yes (§7.2). How it is written is D50a–d below, proposed for review and **not in force** |
+| **D50** | May a top made to go over another (a cardigan, a hooded top) be worn over a dress? | Yes (§7.2). How it is written is D50a–d below, accepted as written and in force since 0.53 |
 
-**Proposed for review 2026-12-14** (how D50 is written; each has the alternative named)
+**Proposed for review 2026-12-14, and accepted by the operator as written the same day** ("Accept as written"; how
+D50 is written; each has the alternative named; in force since 0.53)
 
 | | Proposal | Alternative |
 |---|---|---|
