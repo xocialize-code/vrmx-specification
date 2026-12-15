@@ -660,7 +660,8 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    clearing (§5.5), so it is cleared over what is under it as placed and what is built over it clears it as placed.
    Each change acts on the garment as the change before left it, on the body it is built on: a move in metres, a turn
    and a size about the middle of its box, a lattice's points over its box. A pair (socks, footwear, gloves) is
-   changed half by half, the right half mirrored. Cloth goes to its place in small steps (about
+   changed half by half, the right half mirrored. How it is kept
+   off the skin is ours, newer than what the operator accepted: cloth goes to its place in small steps (about
    3 mm, at most 32 steps), put back off the skin at each where it comes nearer than it was, or than 4 mm, and no
    further from where it started than the change takes it, so it slides on the body and does not pass through a limb;
    its weights change by what the skin it reaches has over the skin it left. A rigid piece (a hat, glasses, a tail) is
