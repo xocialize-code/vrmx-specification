@@ -2,8 +2,11 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.51 (2026-12-14). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed. 0.51 brings two tops into force: the
+**Status:** draft 0.52 (2026-12-14). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.52 records the operator's decision that
+a top made to go over another may be worn over a dress (D50) and proposes how it is written (§7.2; D50a to D50d,
+for review, **not in force**: the slot rule, the closet protocol and the reference library are unchanged until
+they are read); no file changes. 0.51 brings two tops into force: the
 operator accepted D49a to D49e as written, so two items in `tops` are worn together when their `layer` differs
 (§7.2), items are fitted by slot first and then by layer (FITTING.md §5.5), and the closet protocol and checker read
 tops per layer (CLOSET.md C4); no file changes. 0.50 records the operator's
@@ -1182,6 +1185,18 @@ What can be worn together:
 | a shirt, a cardigan of layer 1 and a coat in `outer` | no | yes |
 | a cardigan of layer 1 and a dress (`onepiece`) | no | no |
 
+**A top over a dress (D50; proposed 2026-12-14, not in force).** The operator decided on 2026-12-14 that a top
+made to go over another (a cardigan, a hooded top) may be worn over a dress. Today a `onepiece` replaces every
+top, whatever its layer. Proposed (D50a to D50d, §14, for review): a `onepiece` replaces the tops of layer 0 and
+`bottoms`; a top of a higher layer is worn with it, over it. Until these are read, the rule above stands.
+
+| | Now | Proposed |
+|---|---|---|
+| a cardigan of layer 1 and a dress | no | yes, the cardigan over |
+| a shirt (layer 0) and a dress | no | no |
+| a shirt, a cardigan of layer 1 and a dress | no | no: the shirt and the dress take each other's place |
+| a dress, a cardigan of layer 1 and a coat in `outer` | no | yes |
+
 ### 7.3 What is worn, and outfits
 
 **What is worn** is the character's current equipment: the items it has on, each in one of its
@@ -1994,6 +2009,22 @@ D49 is written; each has the alternative that was named; in force since 0.51)
 | D49c | Fitting order (FITTING.md §5.5): by slot first, then by `layer` within a slot. A top of layer 1 is then fitted after the top under it and before a coat. Today `layer` comes first, so a cardigan of layer 1 would be fitted after a coat of layer 0 and cleared over it. Items that write no layer, all made so far by the reference library, are fitted in the order they are now | `layer` first, as now; a coat to go over a cardigan then writes `layer: 2` |
 | D49d | Putting on (CLOSET.md C4): a top put on takes off the worn top of the same layer only. A closet that wears two tops of one layer is the error it is now | putting on any top takes off every top, and a second one is put on by a step of its own |
 | D49e | Items made before are left as they are: every top made so far is of layer 0, so two of them still take each other's place. A reader made before this reads a closet that wears two tops as two items in one slot, an error, as it reads one that wears legwear (D48) | read a top as layered by its shape or by a tag |
+
+**Decided 2026-12-14 by the operator** (from A3 of the clothing plan: "Yes, propose it", put to them as: a top made
+to go over another, wearable over a dress, written as a proposal for review first)
+
+| | Decision | Outcome |
+|---|---|---|
+| **D50** | May a top made to go over another (a cardigan, a hooded top) be worn over a dress? | Yes (§7.2). How it is written is D50a–d below, proposed for review and **not in force** |
+
+**Proposed for review 2026-12-14** (how D50 is written; each has the alternative named)
+
+| | Proposal | Alternative |
+|---|---|---|
+| D50a | The slot rule (§7.2): two items are not worn together when one is a `onepiece` and the other is in `bottoms`, or in `tops` with layer 0 (an entry that records none). A top of a higher layer is worn with a `onepiece`. Still read from the closet's entries alone | a dress writes a layer of its own and the rule compares layers; or a new worn type for a dress worn under a top |
+| D50b | What lies over what: a top of a higher layer lies over the `onepiece`. The fitting order needs no change: by slot, one-pieces are fitted before tops (FITTING.md §5.5, D49c) | the list's order decides |
+| D50c | Putting on (CLOSET.md §5.2): a dress put on takes off `bottoms` and the tops of layer 0 only, and keeps a top of a higher layer; a top of a higher layer put on keeps the dress; a top of layer 0 put on takes off the dress, as now | a dress put on takes off every top, as now, and the cardigan is put on again after |
+| D50d | Items made before are left as they are: no item changes. A reader made before this reads a closet that wears a dress with a top of layer 1 as a `onepiece` with tops, an error, as D49e says for two tops | none: the rule cannot change without older readers seeing a closet they refuse |
 
 **Proposed for review** (how D42 is written; each has the alternative named)
 

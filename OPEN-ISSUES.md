@@ -133,6 +133,13 @@ Editor, phase 1 step 6):
 |---|---|---|---|
 | **W36** | How does a closet know which accessory item goes with a hair? | `origin.withHair` on the accessory item, naming the hair item's `id`; the closet entry copies `origin`, so the pair is read without opening either file | VRMX-W §11, §15 |
 
+**Proposed 2026-12-14 for review, not in force** (from the operator's decision of that day that a top made to go
+over another may be worn over a dress; VRMX Studio's clothing plan, after A3):
+
+| | Question | Proposed | Where |
+|---|---|---|---|
+| **D50a–d** | How is a top over a dress written? | A `onepiece` replaces `bottoms` and the tops of layer 0; a top of a higher layer is worn with it, over it; putting a dress on keeps such a top; nothing made before changes | VRMX-A §7.2, §14; CLOSET.md C4, §5.2 |
+
 **Proposed 2026-12-14 for review, and accepted by the operator as written the same day; in force** (from the
 operator's decision of that day that two tops may be worn together when one is layered over the other; VRMX
 Studio's clothing plan, A3):
