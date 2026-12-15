@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.20 (2026-12-15): a garment placed by hand keeps the changes in its source and is built again with
+**Status:** version 0.21 (2026-12-15): a band on both arms or both legs is placed as a pair (§5.8 rule 10; VRMX-W 0.37,
+W48a). 0.20 (2026-12-15): a garment placed by hand keeps the changes in its source and is built again with
 them (§5.8 rule 10; VRMX-W W48, accepted by the operator 2026-12-15). 0.19 (2026-12-14): distance bands (§5.4.1, FB1 to FB5), proposed and accepted by the operator as
 written the same day; in force as guidance, the checker's warning (FB3) when the checkers are built: how far
 each kind of item sits off the skin and off what it is worn over, as guidance for makers and a check. Nothing in a
@@ -659,8 +660,8 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    values, and the tool makes them again each time it builds the garment: after it is cut and grown, before its own
    clearing (§5.5), so it is cleared over what is under it as placed and what is built over it clears it as placed.
    Each change acts on the garment as the change before left it, on the body it is built on: a move in metres, a turn
-   and a size about the middle of its box, a lattice's points over its box. A pair (socks, footwear, gloves) is
-   changed half by half, the right half mirrored. How it is kept
+   and a size about the middle of its box, a lattice's points over its box. A pair (socks, footwear, gloves,
+   a band on both arms or both legs) is changed half by half, the right half mirrored. How it is kept
    off the skin is ours, newer than what the operator accepted: cloth goes to its place in small steps (about
    3 mm, at most 32 steps), put back off the skin at each where it comes nearer than it was, or than 4 mm, and no
    further from where it started than the change takes it, so it slides on the body and does not pass through a limb;
