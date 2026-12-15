@@ -2,7 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.18 (2026-12-14): items are fitted by slot first, then by `layer` within a slot, so a top
+**Status:** version 0.19 (2026-12-14): distance bands proposed for review, **not in force** (§5.4.1, FB1 to FB5): how far
+each kind of item sits off the skin and off what it is worn over, as guidance for makers and a check. Nothing in a
+file changes. 0.18 (2026-12-14): items are fitted by slot first, then by `layer` within a slot, so a top
 of layer 1 is fitted after the top under it and before a coat (§5.5, VRMX-A D49c, accepted by the operator
 2026-12-14); a top or a coat built over a top is pushed out only as far as it is near that top's open edges (§5.5).
 0.17 (2026-12-14): footwear, socks and the trousers or leggings worn with them are put in an
@@ -362,6 +364,37 @@ Two cases where `(s, θ, e)` alone moves a point wrongly:
   follow the same rule.
 - **Default rule per item type:** `top` and `pants` `fitted`; `skirt`, `dress` and `coat` `relaxed`, a coat
   with `hemAnchor: "absolute"` (VRMX-W §6).
+
+### 5.4.1 Distance bands (proposed 2026-12-14 for review, not in force)
+
+The format has an order for what is worn over what (`layer`, VRMX-W §4, and the slot order, §5.5) and one floor
+(c_min, §5.4), but no word for how far each kind of item should sit from the skin. A maker outside the reference
+editor has nothing to aim at, and nothing checks an item that sits too close. Proposed: four bands, read from the
+item's worn `type` (VRMX-W §6) and, for tops, its `layer`. A band gives a floor: the least distance the cloth keeps
+from the skin, and from the item it is worn over. Above the floor each item keeps its own ease (§5.4); the bands set
+no target.
+
+| Band | Holds (worn `type`) | Floor off the skin | Floor off what it is worn over | Measured on Spec, reference items (5th / 50th percentile of their vertices, mm) |
+|---|---|---|---|---|
+| 0 on the skin | paint carried by an item: marks, tattoos, a painted-on pattern; no cloth | 0: a texture, not a mesh | none | — |
+| 1 skin-tight | `legwear`, `socks`, `gloves`; underwear; a `bodyAccessory` band (a choker, a garter) | 1.5 mm | 1 mm | leggings 2.3 / 2.7, socks 2.2 / 3.5, gloves 1.6 / 4.6, choker 3.0 / 3.4, garter 2.5 / 3.9 |
+| 2 garments | `top` of layer 0, `pants`, `skirt`, `dress` | 2.5 mm | 2 mm | tank 9.3 / 15.2, T-shirt 12.1 / 21.7, trousers 9.3 / 19.0, shorts 4.9 / 17.0, dress 10.1 / 26.6; trousers over socks 11.7 / 20.2 off the sock |
+| 3 over-garments | `top` of a higher layer, `coat`, `shoes` | 4 mm | 2 mm | sweatshirt over a tank 24.4 / 47.9 (21.9 / 37.1 off the tank), jacket 31.5 / 60.2, shoes 4.6 / 16.2, boots 5.6 / 23.1 |
+
+Pins (`accessory` items other than `bodyAccessory`, VRMX-W §6) are placed by bone and have no band.
+
+**Proposed for review** (each has its alternative named):
+
+| | Proposal | Alternative |
+|---|---|---|
+| FB1 | Four bands with the floors above, read from the worn `type` and, for a top, `layer`; nothing new in a file | a `band` field in the manifest that a maker writes; or bands numbered by `layer` itself (`layer` stays an order, D49b, and is not a distance) |
+| FB2 | Floors, not targets: an item keeps at least its band's floor from the skin and from what it is worn over, and its own ease above it | target distances per band, so all items of a band sit alike |
+| FB3 | A check (§8, the checker's item check): an item whose cloth sits closer than its band's floor off Spec's skin, over more than 1 % of its vertices away from its hems, is a warning, not an error. Items made before stay valid | an error; or no check |
+| FB4 | Band 0 is paint carried by the item, in its own textures, as the operator asked for skin-tight looks: it goes on and off with the item, never into the character's skin texture, which stays the same between outfits | paint written into the character's skin |
+| FB5 | The reference builder's gaps (vrmx-core `outfit/build.js`) are kept within the bands: skin-tight 1.6 to 2 mm, garments 2.8 to 3 mm, over-garments and shoes 4 mm, plus each item's ease. All its items meet the floors on Spec today (the table) | none |
+
+Measured 2026-12-14 on vrmx-core `34b2ce0`, each item made alone and worn on Spec (stacks as named), with no bar: a
+guide to the numbers, not a test of them. A low 5th percentile is cloth near a hem or a band's edge.
 
 ### 5.5 Clean-up
 

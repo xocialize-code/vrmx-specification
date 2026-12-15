@@ -133,6 +133,13 @@ Editor, phase 1 step 6):
 |---|---|---|---|
 | **W36** | How does a closet know which accessory item goes with a hair? | `origin.withHair` on the accessory item, naming the hair item's `id`; the closet entry copies `origin`, so the pair is read without opening either file | VRMX-W §11, §15 |
 
+**Proposed 2026-12-14 for review, not in force** (from the operator's request of that day for uniform guidance on
+how far each layer sits off the body):
+
+| | Question | Proposed | Where |
+|---|---|---|---|
+| **FB1–FB5** | How far should each kind of item sit from the skin and from what it is worn over? | Four bands read from the worn type: 0 paint on the skin, 1 skin-tight (1.5 mm), 2 garments (2.5 mm), 3 over-garments and shoes (4 mm); floors, not targets; a warning when an item sits closer | FITTING.md §5.4.1 |
+
 **Proposed 2026-12-14 for review, not in force** (from the operator's decision of that day that a top made to go
 over another may be worn over a dress; VRMX Studio's clothing plan, after A3):
 
