@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.19 (2026-12-14): distance bands (§5.4.1, FB1 to FB5), proposed and accepted by the operator as
+**Status:** version 0.20 (2026-12-15): a garment placed by hand keeps the changes in its source and is built again with
+them (§5.8 rule 10; VRMX-W W48, accepted by the operator 2026-12-15). 0.19 (2026-12-14): distance bands (§5.4.1, FB1 to FB5), proposed and accepted by the operator as
 written the same day; in force as guidance, the checker's warning (FB3) when the checkers are built: how far
 each kind of item sits off the skin and off what it is worn over, as guidance for makers and a check. Nothing in a
 file changes. 0.18 (2026-12-14): items are fitted by slot first, then by `layer` within a slot, so a top
@@ -653,6 +654,18 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    of a further group compared with their item ids set aside.
    On a reshaped body, footwear worn with trousers or leggings that come down to it, and the
    socks under it, are built again.
+10. **Placed where it was placed** (VRMX-W W48, accepted by the operator 2026-12-15). A garment placed on Spec by
+   hand (moved, turned, sized, bent with a lattice) keeps the changes in its source, as an ordered list beside its
+   values, and the tool makes them again each time it builds the garment: after it is cut and grown, before its own
+   clearing (§5.5), so it is cleared over what is under it as placed and what is built over it clears it as placed.
+   Each change acts on the garment as the change before left it, on the body it is built on: a move in metres, a turn
+   and a size about the middle of its box, a lattice's points over its box. A pair (socks, footwear, gloves) is
+   changed half by half, the right half mirrored. A point a change takes nearer the skin than the garment was there,
+   or than 1 mm, is put back that far out. Its own bones go with it. So, built on Spec, the placed source gives the
+   item's model (rule 2), and the item is built again on every body: the Pleated skirt moved up 1 cm was Spec-fit
+   when its model was moved and its source not, and is built again kept in its source. A source without a placement
+   builds what it built before; a reader that does not know it finds that the source does not build the item, and
+   Spec-fits it (rule 2).
 
 It is computed like Spec-fit, at each write and in the live view, never stored in the item; it needs no measuring of
 the body. The reference library calls it the `recipe` method in its fit reports (vrmx-core `fitWorn`, `specModel`);
