@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.21 (2026-12-15): a band on both arms or both legs is placed as a pair (§5.8 rule 10; VRMX-W 0.37,
+**Status:** version 0.22 (2026-12-15, the new part ours, proposed for review): a top or a coat that hangs over a skirt is
+cleared of it level, outward from the skirt's middle, however far inside it is (§5.5). 0.21 (2026-12-15): a band on both arms or both legs is placed as a pair (§5.8 rule 10; VRMX-W 0.37,
 W48a). 0.20 (2026-12-15): a garment placed by hand keeps the changes in its source and is built again with
 them (§5.8 rule 10; VRMX-W W48, accepted by the operator 2026-12-15). 0.19 (2026-12-14): distance bands (§5.4.1, FB1 to FB5), proposed and accepted by the operator as
 written the same day; in force as guidance, the checker's warning (FB3) when the checkers are built: how far
@@ -430,6 +431,30 @@ In this order (smoothing after the clearance would pull pushed cloth back into t
      garments. Without it, cloth over a tank's armholes stood out up to 91 mm at the shoulder, a puff sleeve's end
      35 mm. An item made over a top by the builder before this, known by building its source as it was built then,
      is drawn from the build of now (rule 9's "Made before"). Aprons and skirts over a top are not covered.
+   - **Cloth that hangs over a skirt** (ours, proposed 2026-12-15 for review). A top worn out, or a coat that is not a
+     robe, built over a skirt or over a dress's skirt part is cleared of that part first, on its own, and then of
+     everything as above. The clearance above looks only a few centimetres around each vertex, and spreads its push
+     from vertex to vertex: the hem of a long top can be 98 mm inside a flared skirt, where it was left, and cloth
+     above the hem was pushed out further than it needed, in a ledge. So:
+     - Cloth is pushed level, straight out from the skirt's middle (the middle of its top 10 cm), as far as the skirt
+       is out there and the gap. The push falls off along the cloth by distance, 1.5 m a metre, and pushed cloth is
+       spread even.
+     - It hangs: over the skirt, no place is further in than the cloth above it.
+     - Cloth within 5 cm of the middle has no way out of its own (between the legs) and takes that of the cloth round
+       it, part of it up to 10 cm.
+     - The skirt's points are then checked against the cloth between the vertices, at most 6 times; no check takes a
+       place more than 40 mm past the skirt.
+     - The clearance after it takes off the push it only spreads what the cloth has already moved.
+     - Cloth that lies on the skirt takes the skirt's weights there (wholly within 10 mm of the gap, not at all 50 mm
+       off, nor at the skirt's top), so the two move together. Not over a skirt that swings on bones of its own.
+     - An item made by the builder before this is known by building its source as it was built then, and is drawn from
+       the build of now (rule 9's "Made before").
+
+     Measured in the reference library on 24 outfits not used to set it, on seven bodies: the skirt came through the
+     cloth at 906 points before and at none after (skirt seen below the hem not counted), and the cloth stood out at most 60.5 mm before and 7.7 mm after. On
+     800 more, with their values at the ends of their ranges, on five bodies: at none.
+     **What changes for characters made before:** a top worn out or a coat over a skirt or a dress, and what is worn
+     over it, draws differently on every body, Spec's included.
    - An outer garment's floor is the inner garment's ease along the skin normal plus min(c_min, the gap it
      had over the inner garment on Spec).
 
