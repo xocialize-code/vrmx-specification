@@ -660,8 +660,9 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    clearing (§5.5), so it is cleared over what is under it as placed and what is built over it clears it as placed.
    Each change acts on the garment as the change before left it, on the body it is built on: a move in metres, a turn
    and a size about the middle of its box, a lattice's points over its box. A pair (socks, footwear, gloves) is
-   changed half by half, the right half mirrored. A point a change takes nearer the skin than the garment was there,
-   or than 1 mm, is put back that far out. Its own bones go with it. So, built on Spec, the placed source gives the
+   changed half by half, the right half mirrored. Cloth a change takes nearer the skin than the garment was there,
+   or than 4 mm, is put back that far out, between its points too; a rigid piece (a hat, glasses, a tail) is moved
+   whole, its points kept 1 mm off. Its own bones go with it. So, built on Spec, the placed source gives the
    item's model (rule 2), and the item is built again on every body: the Pleated skirt moved up 1 cm was Spec-fit
    when its model was moved and its source not, and is built again kept in its source. A source without a placement
    builds what it built before; a reader that does not know it finds that the source does not build the item, and
