@@ -133,7 +133,8 @@ Editor, phase 1 step 6):
 |---|---|---|---|
 | **W36** | How does a closet know which accessory item goes with a hair? | `origin.withHair` on the accessory item, naming the hair item's `id`; the closet entry copies `origin`, so the pair is read without opening either file | VRMX-W §11, §15 |
 
-**Proposed 2026-12-14 for review, not in force** (from the operator's request of that day for uniform guidance on
+**Proposed 2026-12-14 for review, and accepted by the operator as written the same day; in force as guidance (FB3's
+warning when the checkers are built)** (from the operator's request of that day for uniform guidance on
 how far each layer sits off the body):
 
 | | Question | Proposed | Where |

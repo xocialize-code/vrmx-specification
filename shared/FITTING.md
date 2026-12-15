@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.19 (2026-12-14): distance bands proposed for review, **not in force** (§5.4.1, FB1 to FB5): how far
+**Status:** version 0.19 (2026-12-14): distance bands (§5.4.1, FB1 to FB5), proposed and accepted by the operator as
+written the same day; in force as guidance, the checker's warning (FB3) when the checkers are built: how far
 each kind of item sits off the skin and off what it is worn over, as guidance for makers and a check. Nothing in a
 file changes. 0.18 (2026-12-14): items are fitted by slot first, then by `layer` within a slot, so a top
 of layer 1 is fitted after the top under it and before a coat (§5.5, VRMX-A D49c, accepted by the operator
@@ -365,7 +366,7 @@ Two cases where `(s, θ, e)` alone moves a point wrongly:
 - **Default rule per item type:** `top` and `pants` `fitted`; `skirt`, `dress` and `coat` `relaxed`, a coat
   with `hemAnchor: "absolute"` (VRMX-W §6).
 
-### 5.4.1 Distance bands (proposed 2026-12-14 for review, not in force)
+### 5.4.1 Distance bands (proposed 2026-12-14, accepted by the operator as written the same day)
 
 The format has an order for what is worn over what (`layer`, VRMX-W §4, and the slot order, §5.5) and one floor
 (c_min, §5.4), but no word for how far each kind of item should sit from the skin. A maker outside the reference
@@ -383,7 +384,8 @@ no target.
 
 Pins (`accessory` items other than `bodyAccessory`, VRMX-W §6) are placed by bone and have no band.
 
-**Proposed for review** (each has its alternative named):
+**Proposed for review, and accepted by the operator as written** (2026-12-14; each has its alternative named; FB3's
+warning comes into force when the checkers are built):
 
 | | Proposal | Alternative |
 |---|---|---|
