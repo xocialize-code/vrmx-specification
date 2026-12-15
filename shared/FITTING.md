@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.22 (2026-12-15, the new part ours, proposed for review): a top or a coat that hangs over a skirt is
+**Status:** version 0.23 (2026-12-15): a top worn over a dress (VRMX-A D50) is cleared by the open-edges rule over the
+dress (§5.5). 0.22 (2026-12-15, the new part ours, proposed for review): a top or a coat that hangs over a skirt is
 cleared of it level, outward from the skirt's middle, however far inside it is (§5.5). 0.21 (2026-12-15): a band on both arms or both legs is placed as a pair (§5.8 rule 10; VRMX-W 0.37,
 W48a). 0.20 (2026-12-15): a garment placed by hand keeps the changes in its source and is built again with
 them (§5.8 rule 10; VRMX-W W48, accepted by the operator 2026-12-15). 0.19 (2026-12-14): distance bands (§5.4.1, FB1 to FB5), proposed and accepted by the operator as
@@ -431,6 +432,9 @@ In this order (smoothing after the clearance would pull pushed cloth back into t
      garments. Without it, cloth over a tank's armholes stood out up to 91 mm at the shoulder, a puff sleeve's end
      35 mm. An item made over a top by the builder before this, known by building its source as it was built then,
      is drawn from the build of now (rule 9's "Made before"). Aprons and skirts over a top are not covered.
+     A top worn over a dress (VRMX-A D50) is pushed out only as far as it is near the dress's open edges, in the same
+     way (a loose shirt over a dress's half sleeve stood out 47.6 mm at the shoulder without it); a coat over a dress
+     is not covered.
    - **Cloth that hangs over a skirt** (ours, proposed 2026-12-15 for review). A top worn out, or a coat that is not a
      robe, built over a skirt or over a dress's skirt part is cleared of that part first, on its own, and then of
      everything as above. The clearance above looks only a few centimetres around each vertex, and spreads its push

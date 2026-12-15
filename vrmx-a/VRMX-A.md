@@ -2,7 +2,7 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.53 (2026-12-14). Proposed as **bundle version 5**. This is a base to build Avatar
+**Status:** draft 0.53 (2026-12-15). Proposed as **bundle version 5**. This is a base to build Avatar
 Studio against; details are expected to change as the app is developed. 0.53 brings a top over a dress into
 force: the operator accepted D50a to D50d as written, so a `onepiece` replaces `bottoms` and the tops of layer 0
 only, and a top of a higher layer is worn over it (§7.2; CLOSET.md 0.11 C4, §5.2); no file changes. 0.52 records the operator's decision that
