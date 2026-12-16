@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.37 (2026-12-15). 0.37: a band on both arms (a wristband, an arm cover) is placed as a pair, each
+**Status:** draft 0.38 (2026-12-15). 0.38 proposes the pose and the direction a held item is made for (W49); no file
+changes. 0.37: a band on both arms (a wristband, an arm cover) is placed as a pair, each
 side on its own (W48a), the operator's choice the same day; a band on both legs with it, ours, the same rule. 0.36: W48 accepted by the operator as written and in force (FITTING.md §5.8
 rule 10); no file changes beyond the recipe's optional `place`. 0.35 proposed a placement kept in an outfit recipe, so a garment placed on Spec
 (moved, turned, sized or bent) is still built again for each body (W48, W48a to W48e). 0.34 (2026-12-14): two optional outfit-recipe values for knife pleats and a waistband
@@ -443,6 +444,12 @@ are valid, and nothing in a file changes. vrmx-core writes the second for a tail
 worn item that keeps its source is built again on the character's own body and over what is worn, its bones
 with it (§7, W39), and a rigid tail stays the pin. What is lost: the type no longer says `tail`.
 
+**What is held (W49, proposed 2026-12-15).** A `handR` or `handL` item is made for Spec's rest pose, the arms straight
+out to the sides. Its long axis points **forward (+Z), out of the fist**, held near its lower end, just under the palm;
+what was its front faces up. Lowering an arm turns it about that axis, so the item points forward with the arm down as
+well. An item meant to be held another way (a lantern that hangs, a book) is written as it is held, in the same pose.
+A reader changes nothing: it places the item as it is authored (§8).
+
 Slot rules are VRMX-A's (§7.2): one item per slot except `accessory`; `onepiece` replaces `tops`
 and `bottoms`; an item in `legwear` and an item of type `pants` take each other's place; `outer` goes
 over everything.
@@ -879,6 +886,7 @@ their decision that legwear may be worn under a skirt or a dress (VRMX-A D48). I
 | **W48c** | What a change is measured on | The garment as the change before it left it, on the body it is built on: a move in metres; a turn and a size about the middle of its box (a pair's halves, each about its own); a lattice's points spread over its box. On Spec this builds the item's model, vertex for vertex (FITTING.md §5.8 rule 2); on another body the same change follows the garment's own size there | Spec's frame carried to the body by the skinning (a lattice made on Spec would bend the same place on a tall body only roughly) |
 | **W48d** | What the editors do | Place on an item made from a recipe adds the change to the recipe and makes the item again: its next revision, with its id, look and textures and what it was made over kept; items built over it are made again over it. An item with no recipe is changed in its model, as now. The Item Designer keeps the list when it opens and makes the garment again, and shows that it is placed, with a way to clear it. A shoe's `fit.lift` follows its soles, as now | the Item Designer drops the list (a garment remade there loses its placement) |
 | **W48e** | Items made before, and other readers | A recipe without `place` builds what it built before, so no item made before changes. An item placed before (its model moved, its recipe not) stays Spec-fit; made again from its recipe it is the unplaced garment. A reader that does not know `place` refuses no item: its build does not match the item's model, so it Spec-fits it (FITTING.md §5.8 rule 2); an older editor cannot make the garment again from that recipe, as for any value it does not know | — |
+| **W49** | Which pose and which direction is a held item made for? (forward out of the fist is the operator's choice, 2026-12-15; the rest is proposed the same day, for review) | **Spec's rest pose, pointing forward (+Z) out of the fist** (§6): held near its lower end, under the palm, its front up. A should, for writers: nothing is written that says so, no check refuses an item held otherwise, and items made before are unchanged. An item keeps its own length; a tool that makes one from a plain model, which has no size of its own, asks for it (vrmx-core starts at 35 cm) | upright in the hand with the arm down, as a staff is carried: it then points sideways in the rest pose |
 
 **Open:** whether a `.vrmxw` may say it lies in a scene but never enters a closet (VRMX-I §16, Q10;
 OPEN-ISSUES §6).
