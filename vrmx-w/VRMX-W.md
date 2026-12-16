@@ -2,7 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.38 (2026-12-15). 0.38 proposes the pose and the direction a held item is made for (W49); no file
+**Status:** draft 0.39 (2026-12-15). 0.39 proposes that a held item keeps how the hand closes on it: an optional
+`fingers` in `attach` and in a state (W50); and that a staff is held at its middle (W49). Items made before are
+unchanged. 0.38 proposed the pose and the direction a held item is made for (W49); no file
 changes. 0.37: a band on both arms (a wristband, an arm cover) is placed as a pair, each
 side on its own (W48a), the operator's choice the same day; a band on both legs with it, ours, the same rule. 0.36: W48 accepted by the operator as written and in force (FITTING.md §5.8
 rule 10); no file changes beyond the recipe's optional `place`. 0.35 proposed a placement kept in an outfit recipe, so a garment placed on Spec
@@ -260,7 +262,7 @@ core (W33). The **equip section**:
 | `base` | yes | the base it is fitted to, by name and SHA-256, and that base's humanoid type, `species` (absent: `human`). An item is for characters of that species (VRMX-A §5.1) |
 | `rig.humanBones` | yes | humanoid bone name → node index in `model.glb` |
 | `fit` | yes | the item's fit rule: how it is to be adjusted to a body (§7); shoes add `lift` (§7.1); any item may add `hideSkin: false` (§7) |
-| `attach` | `pin` only | the bone it follows (§8) |
+| `attach` | `pin` only | `bone`, the bone it follows; optionally `fingers`, how the hand closes on it (§8, §8.2) |
 | `states` | no | the core's state keys, plus `bone` and `matrix` (§8), and VRMX-I's world keys when the item has a world form (§5.6) |
 | `animations` | no | clips and sets the item brings to a character (§9) |
 | `origin` | no | the core's keys, plus how an item brought in was brought onto Spec (§11) |
@@ -445,9 +447,11 @@ worn item that keeps its source is built again on the character's own body and o
 with it (§7, W39), and a rigid tail stays the pin. What is lost: the type no longer says `tail`.
 
 **What is held (W49, proposed 2026-12-15).** A `handR` or `handL` item is made for Spec's rest pose, the arms straight
-out to the sides. Its long axis points **forward (+Z), out of the fist**, held near its lower end, just under the palm;
-what was its front faces up. Lowering an arm turns it about that axis, so the item points forward with the arm down as
-well. An item meant to be held another way (a lantern that hangs, a book) is written as it is held, in the same pose.
+out to the sides. Its long axis points **forward (+Z), out of the fist**, just under the palm; what was its front faces
+up. A sword, a wand or a tool is held near its lower end. A **staff** is held at its middle, and is long enough that,
+stood upright in the hand with the arm lowered, its lower end is at the ground: about 1.65 m on Spec. It is written
+pointing forward like the rest; standing it up is for the motion that carries it (§9). Lowering an arm turns the item
+about its long axis, so it points forward with the arm down as well. An item meant to be held another way (a lantern that hangs, a book) is written as it is held, in the same pose.
 A reader changes nothing: it places the item as it is authored (§8).
 
 Slot rules are VRMX-A's (§7.2): one item per slot except `accessory`; `onepiece` replaces `tops`
@@ -597,6 +601,7 @@ them (W3, W9). They are the item core's states ([item core §7](../shared/ITEM.m
 | `name`, `tags` | all | as the item core (§7): unique name; tags added while in this state |
 | `bone` | pinned | the bone it follows in this state |
 | `matrix` | pinned | the local transform, under that bone, of each of the item's nodes directly under its attach bone: 16 numbers, column-major as in glTF. Absent: they keep their authored local transforms under the state's bone |
+| `fingers` | pinned | how the hand closes on it in this state (§8.2) |
 | `show`, `morphs` | all | as the item core (§7): the meshes shown in this state; morph target weights |
 
 - The first state is the default, for wearing and for the world form alike (item core §7). An item
@@ -628,6 +633,31 @@ them (W3, W9). They are the item core's states ([item core §7](../shared/ITEM.m
 | **Size** | A `show` state adds the geometry of its own meshes. A `morphs` state adds only offsets. |
 | **Changing state needs an app that can fit** | `avatar.vrm` holds the current state only: the meshes shown, with their morphs applied. A plain VRM viewer would otherwise draw every state at once. So switching state, like applying an outfit, takes a closet-compliant app (`CLOSET.md`). |
 | **Swinging parts** | A spring chain that belongs to a hidden mesh is left out with it. |
+
+### 8.2 The hand on a held item
+
+*Proposed 2026-12-15 (W50).* A held item may say how the hand closes on it, so the grip comes and goes with the item
+and works under any animation. It is optional; without it the fingers are the animation's, as before.
+
+```json
+"attach": { "bone": "rightHand",
+            "fingers": { "rightIndexProximal": [0, 0, 0.46175, 0.88701],
+                         "rightIndexIntermediate": [0, 0, 0.53730, 0.84339] } }
+```
+
+- **`fingers`** maps VRM 1.0 finger and thumb bones, of either hand, to a rotation: a unit quaternion
+  `[x, y, z, w]`, the bone's turn from the T-pose relative to its parent bone, in the model's own axes (+Y up, +Z the
+  way the character faces). It is the rotation a VRM runtime's normalized bones take, so it does not depend on how a
+  body's own bones are turned. For the right hand a positive turn about Z closes a finger.
+- **In a state.** A state may carry its own `fingers`. A state without them uses `attach.fingers` while it keeps the
+  item on `attach.bone`; a state that moves the item to another bone (a sword stowed on the back) has none.
+- **A reader** that poses the character sets the named bones to these rotations after its animation has been applied,
+  while the item is worn in that state. Bones not named stay the animation's. A clip from a set the item brings itself
+  (§9) wins over them for the fingers it moves, so a trigger can be pulled. When two worn items name the same bone, the
+  one later in `worn.items` wins. A reader that does not know `fingers` shows the item in an open hand.
+- **`avatar.vrm` is not posed.** It stays in its rest pose; the grip is read from the item.
+- **A writer** works the grip out on Spec, where the item is made. It is general: it is not worked out again for a
+  body whose hands were reshaped, and a motion made for the item may refine it.
 
 ## 9. Animations an item brings
 
@@ -739,6 +769,7 @@ core's state keys, licence. A `.vrmxw` adds:
 | Worn | every mesh has a skin; every weighted joint is a mapped humanoid bone or descends from one |
 | Pin | the item's nodes are under the node of `attach.bone`; no mesh is skinned to a humanoid bone, and a skinned mesh's joints are all bones of one of the item's own spring chains (§5.4) |
 | States | each `bone` is in `rig.humanBones` |
+| Fingers | `fingers`, in `attach` or a state of a pinned item, names only finger and thumb bones, each with a unit quaternion (to within 1e-3); the bones are the character's, and need not be in `rig.humanBones` |
 | **No change on Spec** | worn on unedited Spec, no vertex moves more than 1e-6 m (FITTING.md §8). A reader without the fitting code checks the file instead: every humanoid joint's inverse bind matrix is Spec's to within 1e-5, and it says which check it ran |
 | Springs | VRMC_springBone's own rules hold (§5.5) |
 | Constraints | each `VRMC_node_constraint` is on one of the item's own nodes, never on a humanoid bone; it has one of `rotation`, `roll` or `aim`, whose `source` is a humanoid bone in `rig.humanBones` and whose `weight`, when given, is from 0 to 1 (§5.5). A warning when the node does not descend from a humanoid bone |
@@ -886,7 +917,8 @@ their decision that legwear may be worn under a skirt or a dress (VRMX-A D48). I
 | **W48c** | What a change is measured on | The garment as the change before it left it, on the body it is built on: a move in metres; a turn and a size about the middle of its box (a pair's halves, each about its own); a lattice's points spread over its box. On Spec this builds the item's model, vertex for vertex (FITTING.md §5.8 rule 2); on another body the same change follows the garment's own size there | Spec's frame carried to the body by the skinning (a lattice made on Spec would bend the same place on a tall body only roughly) |
 | **W48d** | What the editors do | Place on an item made from a recipe adds the change to the recipe and makes the item again: its next revision, with its id, look and textures and what it was made over kept; items built over it are made again over it. An item with no recipe is changed in its model, as now. The Item Designer keeps the list when it opens and makes the garment again, and shows that it is placed, with a way to clear it. A shoe's `fit.lift` follows its soles, as now | the Item Designer drops the list (a garment remade there loses its placement) |
 | **W48e** | Items made before, and other readers | A recipe without `place` builds what it built before, so no item made before changes. An item placed before (its model moved, its recipe not) stays Spec-fit; made again from its recipe it is the unplaced garment. A reader that does not know `place` refuses no item: its build does not match the item's model, so it Spec-fits it (FITTING.md §5.8 rule 2); an older editor cannot make the garment again from that recipe, as for any value it does not know | — |
-| **W49** | Which pose and which direction is a held item made for? (forward out of the fist is the operator's choice, 2026-12-15; the rest is proposed the same day, for review) | **Spec's rest pose, pointing forward (+Z) out of the fist** (§6): held near its lower end, under the palm, its front up. A should, for writers: nothing is written that says so, no check refuses an item held otherwise, and items made before are unchanged. An item keeps its own length; a tool that makes one from a plain model, which has no size of its own, asks for it (vrmx-core starts at 35 cm) | upright in the hand with the arm down, as a staff is carried: it then points sideways in the rest pose |
+| **W49** | Which pose and which direction is a held item made for? (forward out of the fist is the operator's choice, 2026-12-15; the rest is proposed the same day, for review) | **Spec's rest pose, pointing forward (+Z) out of the fist** (§6): under the palm, its front up, held near its lower end, or at its middle for a staff, which is long enough to reach the ground when stood upright (the staff is the operator's choice the same day; 1.65 m on Spec is ours). A should, for writers: nothing is written that says so, no check refuses an item held otherwise, and items made before are unchanged. An item keeps its own length; a tool that makes one from a plain model, which has no size of its own, asks for it (vrmx-core starts at 35 cm) | upright in the hand with the arm down, as a staff is carried: it then points sideways in the rest pose |
+| **W50** | Where is the hand's grip on a held item kept? (in the item: the operator's choice, 2026-12-15; the form is proposed the same day, for review) | **In the item, as `fingers`** (§8.2): beside `attach.bone`, and in a state that differs; finger bones turned from the T-pose, for either hand. Optional, so items made before are unchanged. Fine-tuning waits for the motions | finger tracks in the animations (every clip would need them for every kind of item); a named grip such as `fist` for each reader to draw its own way; calling the key `grip`, which apps already use for the part of a world item a hand takes |
 
 **Open:** whether a `.vrmxw` may say it lies in a scene but never enters a closet (VRMX-I §16, Q10;
 OPEN-ISSUES §6).

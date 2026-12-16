@@ -205,12 +205,15 @@
           "properties": {
             "bone": {
               "$ref": "defs.schema.json#/$defs/humanBone"
+            },
+            "fingers": {
+              "$ref": "defs.schema.json#/$defs/fingers"
             }
           }
         }
       ],
       "x-section": "VRMXW §4, §8",
-      "x-rule": "attach is { bone } for a pinned item"
+      "x-rule": "attach is { bone } for a pinned item, with fingers when it says how the hand closes on it"
     },
     "states": {
       "type": "array",
@@ -237,6 +240,9 @@
               "type": "number"
             },
             "x-rule": "a state's matrix is 16 numbers, column-major"
+          },
+          "fingers": {
+            "$ref": "defs.schema.json#/$defs/fingers"
           },
           "show": {
             "type": "array",
