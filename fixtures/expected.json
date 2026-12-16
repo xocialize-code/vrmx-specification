@@ -35,6 +35,12 @@
       "size": 3006,
       "sha256": "1c832f710321c4778962bfb46554f7d498424861a247c14c38b380f2b868e4c3"
     },
+    "items/held-grip.vrmxw": {
+      "what": "the sword with how the hand closes on it: fingers beside attach.bone, for the state that holds it",
+      "covers": "VRMXW §8.2, W50",
+      "size": 3157,
+      "sha256": "c4137eb75279e1a51f34ee87d80c02dc57da0e250b9ffd598c93e9b1d3b897f0"
+    },
     "items/states-shown.vrmxw": {
       "what": "a worn top whose ribbon is a part of its own; states name the parts they show",
       "covers": "VRMXW §8, W24",
@@ -813,6 +819,36 @@
       ],
       "size": 3568,
       "sha256": "501ce95c73b92c8e3169f130e401bd173f7e2cd37296cc8bd76ec1e38e1957b9"
+    },
+    "invalid/item-fingers-not-unit.vrmxw": {
+      "rule": "each finger's turn is a unit quaternion",
+      "section": "VRMXW §8.2, W50, §13 Fingers",
+      "codes": [
+        "item.fingers"
+      ],
+      "spec": [
+        "item.fingers"
+      ],
+      "library": [
+        "item.fingers"
+      ],
+      "size": 3163,
+      "sha256": "68020fe17795bb9fe3ce9a7dd1fc78710d91a2207edd4d3b54cf8f5da56d6700"
+    },
+    "invalid/item-fingers-not-a-finger.vrmxw": {
+      "rule": "fingers names only finger and thumb bones",
+      "section": "VRMXW §8.2, W50, §13 Fingers",
+      "codes": [
+        "item.fingers"
+      ],
+      "spec": [
+        "schema.item"
+      ],
+      "library": [
+        "item.fingers"
+      ],
+      "size": 3165,
+      "sha256": "dc7abf99c983579865ef5ff290523a94b480918be357cb616516c26bb497cb0e"
     },
     "invalid/item-state-name-twice.vrmxw": {
       "rule": "state names are unique",

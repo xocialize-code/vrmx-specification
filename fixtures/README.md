@@ -39,6 +39,7 @@ Each passes with nothing to report: no error and no warning.
 | `characters/full.vrmxa` | 6,114,686 | "Mira", every section: the edit document (face, body, drawn hair), measurements of the edited body, eye states over the six eye targets (fill, mask, image layers; confused hiding the highlight; squint made from default; smitten, of kind love, given as a finished texture alone), skin layers (a tone on both skin textures, a mark on the body); `avatar.vrm` carries the default eye set and the layered skin, flattened (§6.0), mouth states (offsets with layers and a baked lip patch recording the skin it was flattened over; shapes), pictures in `appearance/layers/` and `appearance/baked/`, a closet of eight items with a Spec-fitted top and trousers, boots with lift, a sword stowed, a hair piece, fine-tuning, two outfits, a staff that brought its set and clip, a restricted hat as a spare; animations with a corrected clip, its edit document and groundedFor; a designed voice with madeWith and its clip's word timings, and a real-person stand-in with recorded consent; persona, examples, origin and a setting in character.sqlite; details and permissions in avatar.vrm, with every worn piece's licence in extras.vrmxaPieces | VRMX-A §3–§12, D37; CLOSET.md C1–C8; EDITS v7; FITTING §4.5 |
 | `items/worn-skinned.vrmxw` | 6,722 | a worn, skinned top: MToon with a texture, a ribbon on three bones of its own with a spring and a collider, a thumbnail, a listing | VRMX-W §5.3, §5.5, §11 |
 | `items/pinned.vrmxw` | 3,576 | a hat pinned to the head | VRMX-W §5.4, §8 |
+| `items/held-grip.vrmxw` | 3,157 | the sword with how the hand closes on it: fingers beside attach.bone, for the state that holds it | VRMX-W §8.2, W50 |
 | `items/states-pinned.vrmxw` | 3,006 | a sword with two states: held in the right hand, stowed on the upper chest with a matrix; state tags | VRMX-W §8 |
 | `items/states-shown.vrmxw` | 6,342 | a worn top whose ribbon is a part of its own; states name the parts they show | VRMX-W §8, W24 |
 | `items/animated.vrmxw` | 4,208 | a staff that brings a clip and a set requiring its own tag, and carries a vendor extension with a file | VRMX-W §9, §10 |
@@ -111,6 +112,8 @@ codes, plus its schema findings (`expected.json`, `library`).
 | `invalid/item-rig-not-humanoid.vrmxw` | 3,583 | every name in rig.humanBones is a VRM 1.0 humanoid bone | VRMX-W §13 Rig | schema.item |
 | `invalid/item-rig-node-missing.vrmxw` | 3,579 | every index in rig.humanBones is a node in the model | VRMX-W §13 Rig | item.rig |
 | `invalid/item-pin-without-attach.vrmxw` | 3,568 | a pinned item names the humanoid bone it follows | VRMX-W §8, §13 Pin | schema.item |
+| `invalid/item-fingers-not-unit.vrmxw` | 3,163 | each finger's turn is a unit quaternion | VRMX-W §8.2, W50, §13 Fingers | item.fingers |
+| `invalid/item-fingers-not-a-finger.vrmxw` | 3,165 | fingers names only finger and thumb bones | VRMX-W §8.2, W50, §13 Fingers | schema.item |
 | `invalid/item-state-name-twice.vrmxw` | 3,005 | state names are unique | VRMX-W §8, §13 States | item.state |
 | `invalid/item-state-bone-not-rigged.vrmxw` | 3,011 | each state's bone is in rig.humanBones | VRMX-W §8, §13 States | item.state |
 | `invalid/item-state-shows-unknown-mesh.vrmxw` | 6,347 | each show name is a mesh node's | VRMX-W §8, W24, §13 States | item.state |
