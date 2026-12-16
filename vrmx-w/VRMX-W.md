@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.39 (2026-12-15). 0.39 proposes that a held item keeps how the hand closes on it: an optional
+**Status:** draft 0.40 (2026-12-16). 0.40: W49 and W50 accepted by the operator as written and in force; no file
+changes. 0.39 proposed that a held item keeps how the hand closes on it: an optional
 `fingers` in `attach` and in a state (W50); and that a staff is held at its middle (W49). Items made before are
 unchanged. 0.38 proposed the pose and the direction a held item is made for (W49); no file
 changes. 0.37: a band on both arms (a wristband, an arm cover) is placed as a pair, each
@@ -446,7 +447,7 @@ are valid, and nothing in a file changes. vrmx-core writes the second for a tail
 worn item that keeps its source is built again on the character's own body and over what is worn, its bones
 with it (§7, W39), and a rigid tail stays the pin. What is lost: the type no longer says `tail`.
 
-**What is held (W49, proposed 2026-12-15).** A `handR` or `handL` item is made for Spec's rest pose, the arms straight
+**What is held (W49, accepted 2026-12-16).** A `handR` or `handL` item is made for Spec's rest pose, the arms straight
 out to the sides. Its long axis points **forward (+Z), out of the fist**, lying against the palm; what was its front faces
 up. A sword, a wand or a tool is held near its lower end. A **staff** is held at its middle, and is long enough that,
 stood upright in the hand with the arm lowered, its lower end is at the ground: about 1.65 m on Spec. It is written
@@ -636,7 +637,7 @@ them (W3, W9). They are the item core's states ([item core §7](../shared/ITEM.m
 
 ### 8.2 The hand on a held item
 
-*Proposed 2026-12-15 (W50).* A held item may say how the hand closes on it, so the grip comes and goes with the item
+*Accepted 2026-12-16 (W50).* A held item may say how the hand closes on it, so the grip comes and goes with the item
 and works under any animation. It is optional; without it the fingers are the animation's, as before.
 
 ```json
@@ -917,8 +918,8 @@ their decision that legwear may be worn under a skirt or a dress (VRMX-A D48). I
 | **W48c** | What a change is measured on | The garment as the change before it left it, on the body it is built on: a move in metres; a turn and a size about the middle of its box (a pair's halves, each about its own); a lattice's points spread over its box. On Spec this builds the item's model, vertex for vertex (FITTING.md §5.8 rule 2); on another body the same change follows the garment's own size there | Spec's frame carried to the body by the skinning (a lattice made on Spec would bend the same place on a tall body only roughly) |
 | **W48d** | What the editors do | Place on an item made from a recipe adds the change to the recipe and makes the item again: its next revision, with its id, look and textures and what it was made over kept; items built over it are made again over it. An item with no recipe is changed in its model, as now. The Item Designer keeps the list when it opens and makes the garment again, and shows that it is placed, with a way to clear it. A shoe's `fit.lift` follows its soles, as now | the Item Designer drops the list (a garment remade there loses its placement) |
 | **W48e** | Items made before, and other readers | A recipe without `place` builds what it built before, so no item made before changes. An item placed before (its model moved, its recipe not) stays Spec-fit; made again from its recipe it is the unplaced garment. A reader that does not know `place` refuses no item: its build does not match the item's model, so it Spec-fits it (FITTING.md §5.8 rule 2); an older editor cannot make the garment again from that recipe, as for any value it does not know | — |
-| **W49** | Which pose and which direction is a held item made for? (forward out of the fist is the operator's choice, 2026-12-15; the rest is proposed the same day, for review) | **Spec's rest pose, pointing forward (+Z) out of the fist** (§6): against the palm (the operator's, 2026-12-16), its front up, held near its lower end, or at its middle for a staff, which is long enough to reach the ground when stood upright (the staff is the operator's choice the same day; 1.65 m on Spec is ours). A should, for writers: nothing is written that says so, no check refuses an item held otherwise, and items made before are unchanged. An item keeps its own length; a tool that makes one from a plain model, which has no size of its own, asks for it (vrmx-core starts at 35 cm) | upright in the hand with the arm down, as a staff is carried: it then points sideways in the rest pose |
-| **W50** | Where is the hand's grip on a held item kept? (in the item: the operator's choice, 2026-12-15; the form is proposed the same day, for review) | **In the item, as `fingers`** (§8.2): beside `attach.bone`, and in a state that differs; finger bones turned from the T-pose, for either hand. Optional, so items made before are unchanged. Fine-tuning waits for the motions | finger tracks in the animations (every clip would need them for every kind of item); a named grip such as `fist` for each reader to draw its own way; calling the key `grip`, which apps already use for the part of a world item a hand takes |
+| **W49** | Which pose and which direction is a held item made for? (forward out of the fist is the operator's choice, 2026-12-15; the rest was proposed the same day and accepted by the operator as written, 2026-12-16) | **Spec's rest pose, pointing forward (+Z) out of the fist** (§6): against the palm (the operator's, 2026-12-16), its front up, held near its lower end, or at its middle for a staff, which is long enough to reach the ground when stood upright (the staff is the operator's choice the same day; 1.65 m on Spec is ours). A should, for writers: nothing is written that says so, no check refuses an item held otherwise, and items made before are unchanged. An item keeps its own length; a tool that makes one from a plain model, which has no size of its own, asks for it (vrmx-core starts at 35 cm) | upright in the hand with the arm down, as a staff is carried: it then points sideways in the rest pose |
+| **W50** | Where is the hand's grip on a held item kept? (in the item: the operator's choice, 2026-12-15; the form was proposed the same day and accepted by the operator as written, 2026-12-16) | **In the item, as `fingers`** (§8.2): beside `attach.bone`, and in a state that differs; finger bones turned from the T-pose, for either hand. Optional, so items made before are unchanged. Fine-tuning waits for the motions | finger tracks in the animations (every clip would need them for every kind of item); a named grip such as `fist` for each reader to draw its own way; calling the key `grip`, which apps already use for the part of a world item a hand takes |
 
 **Open:** whether a `.vrmxw` may say it lies in a scene but never enters a closet (VRMX-I §16, Q10;
 OPEN-ISSUES §6).
