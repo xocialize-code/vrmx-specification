@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.23 (2026-12-15): a top worn over a dress (VRMX-A D50) is cleared by the open-edges rule over the
+**Status:** version 0.24 (2026-12-17): a band on the arm lies over gloves, whatever their order, and is built over
+them (§5.8 rule 11). 0.23 (2026-12-15): a top worn over a dress (VRMX-A D50) is cleared by the open-edges rule over the
 dress (§5.5). 0.22 (2026-12-15, the new part ours, proposed for review): a top or a coat that hangs over a skirt is
 cleared of it level, outward from the skirt's middle, however far inside it is (§5.5). 0.21 (2026-12-15): a band on both arms or both legs is placed as a pair (§5.8 rule 10; VRMX-W 0.37,
 W48a). 0.20 (2026-12-15): a garment placed by hand keeps the changes in its source and is built again with
@@ -700,6 +701,23 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    when its model was moved and its source not, and is built again kept in its source. A source without a placement
    builds what it built before; a reader that does not know it finds that the source does not build the item, and
    Spec-fits it (rule 2).
+11. **A band on the arm lies over gloves** (accepted by the operator 2026-12-17; the wording and the measurements
+   ours). Gloves have no layer, and until now a band round the arm (a wristband, an arm warmer, an arm cover) and a
+   glove were built apart wherever they met, each round the skin alone: a long glove under a close arm cover came
+   through it over the length they share. So a band on the arm lies over gloves, whatever order the outfit lists
+   them in, and is built over them (rule 7), cleared of them as any garment is of what it is worn over (§5.5). A band
+   that does not reach the glove is built as it was. A glove that keeps no source holds nothing here, as before (rule
+   7: gloves are under nothing there), so a band worn with one is built as though it were not there.
+
+   Measured in the reference library on 4 gloves (short to the longest, thin and thick) and 6 bands (a wristband,
+   arm warmers, close and loose arm covers, a full sleeve, an armlet on the upper arm), on Spec and the five other
+   starting figures of the reference editor (144 pairs): of 15,998 points of the gloves on the forearm within a band's
+   length, 10,192 stood further out than the band beside them when the two were built apart, and none when the band
+   is built over the glove. The band is pushed out by at most 19.2 mm (a glove of the greatest thickness under a close
+   cover). An armlet that does not reach the glove is vertex for vertex as built alone; outfits without both a band
+   on the arm and gloves are as they were.
+   **What changes for characters made before:** a band on the arm worn with gloves that reach it draws further out
+   where the glove is under it, on every body, Spec's included.
 
 It is computed like Spec-fit, at each write and in the live view, never stored in the item; it needs no measuring of
 the body. The reference library calls it the `recipe` method in its fit reports (vrmx-core `fitWorn`, `specModel`);
