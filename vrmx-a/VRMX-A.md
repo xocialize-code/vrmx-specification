@@ -2,8 +2,12 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.53 (2026-12-15). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed. 0.53 brings a top over a dress into
+**Status:** draft 0.54 (2026-12-17). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.54 records the operator's decision
+that underwear and swimwear are one kind of clothing, made alike, with the look saying which (D51), and proposes
+how it is written (§7.2; D51a to D51f, for review, **not in force**: the slot table, the schemas, the closet
+protocol, the fitting order and the reference library's items are unchanged until they are read); no file
+changes. 0.53 brings a top over a dress into
 force: the operator accepted D50a to D50d as written, so a `onepiece` replaces `bottoms` and the tops of layer 0
 only, and a top of a higher layer is worn over it (§7.2; CLOSET.md 0.11 C4, §5.2); no file changes. 0.52 records the operator's decision that
 a top made to go over another may be worn over a dress (D50) and proposes how it is written (§7.2; D50a to D50d,
@@ -1200,6 +1204,28 @@ D50d, §14). Before, a `onepiece` replaced every top, whatever its layer. Now it
 | a shirt, a cardigan of layer 1 and a dress | no | no: the shirt and the dress take each other's place |
 | a dress, a cardigan of layer 1 and a coat in `outer` | no | yes |
 
+**Underwear and swimwear (D51; proposed, not in force).** The operator decided on 2026-12-17 that underwear and
+swimwear are one kind of clothing: made alike, worn next to the skin under everything else, with the look (its
+colours, pattern and print) saying which it is. No slot above holds it: a bra in `tops` takes a shirt's place, and
+briefs in `bottoms` are taken off by trousers or a skirt. How it is written is proposed in §14 (D51a to D51f) and is
+not in force until it is read. As proposed, the table gains one row:
+
+| Slot | Holds | Rule |
+|---|---|---|
+| `inner` | what is worn next to the skin, underwear and swimwear alike: a top (a bra, a bikini top, a bandeau), a bottom (briefs, bikini bottoms, boy shorts), or both in one piece (a swimsuit, a body) | a top and a bottom, or one piece; under every other slot, which neither replaces it nor is replaced by it |
+
+What could then be worn together:
+
+| | Now | As proposed |
+|---|---|---|
+| a bra and a shirt | no (both `tops`) | yes, the shirt over |
+| briefs and trousers, a skirt or a dress | no | yes, the briefs under |
+| a bra and briefs | no | yes |
+| a bikini top and bikini bottoms, nothing else | no | yes |
+| a swimsuit and a skirt, leggings or a jacket | no | yes, the swimsuit under |
+| a swimsuit and a bra, or briefs | no | no (D51b) |
+| two bras, or two pairs of briefs | no | no |
+
 ### 7.3 What is worn, and outfits
 
 **What is worn** is the character's current equipment: the items it has on, each in one of its
@@ -2029,6 +2055,24 @@ D50 is written; each has the alternative named; in force since 0.53)
 | D50b | What lies over what: a top of a higher layer lies over the `onepiece`. The fitting order needs no change: by slot, one-pieces are fitted before tops (FITTING.md §5.5, D49c) | the list's order decides |
 | D50c | Putting on (CLOSET.md §5.2): a dress put on takes off `bottoms` and the tops of layer 0 only, and keeps a top of a higher layer; a top of a higher layer put on keeps the dress; a top of layer 0 put on takes off the dress, as now | a dress put on takes off every top, as now, and the cardigan is put on again after |
 | D50d | Items made before are left as they are: no item changes. A reader made before this reads a closet that wears a dress with a top of layer 1 as a `onepiece` with tops, an error, as D49e says for two tops | none: the rule cannot change without older readers seeing a closet they refuse |
+
+**Decided 2026-12-17 by the operator** (asked for a new category of clothing for underwear and swimwear: "similar
+in construction", and "let textures decide if they are swimwear or underwear")
+
+| | Decision | Outcome |
+|---|---|---|
+| **D51** | Underwear and swimwear: a kind of clothing of its own? | Yes, one kind for both, made alike; the look says which (§7.2). How it is written is D51a–f below, proposed for review and not in force. The slot table, the schemas, the closet protocol (CLOSET.md C4, §5.2), the fitting order (FITTING.md §5.5) and the reference library's items are unchanged until they are read |
+
+**Proposed for review 2026-12-17** (how D51 is written; each has the alternative named; not in force)
+
+| | Proposal | Alternative |
+|---|---|---|
+| D51a | A slot of its own, `inner`, under every other slot: an item in it neither replaces nor is replaced by an item in any other slot. Whether two items can be worn together is still read from the closet's entries alone. Its cost, as D48a's: a new slot name changes the schema's list and every reader's, and a reader made before reports such an item's slot as an error | (i) two slots, one for a top and one for a bottom, with a one-piece in one of them taking the other's place, a rule across two slots as `onepiece` has; (ii) `tops` and `bottoms` with a layer under 0, which the schema refuses and which would still let a skirt take briefs off |
+| D51b | Three worn types (VRMX-W §6, W51): `innerTop`, `innerBottom` and `innerSuit`. In `inner`, an `innerTop` and an `innerBottom` are worn together; any other two items are not: two tops, two bottoms, a suit with anything else in the slot. An item that records no type, or another type, in `inner` is worn alone in it. Whether it is underwear or swimwear is never written: the look says it | one type, `inner`, the part read from where the item lies on Spec; or `underwear` and `swimwear` as types, which D51 rules out |
+| D51c | Fitting order (FITTING.md §5.5): `inner` first, before legwear; within the slot by `layer`, then in the order put on. Everything worn with it is fitted after it, so over it | `layer` under 0 on every such item |
+| D51d | What lies over what among items built again from their sources (FITTING.md §5.8): an item in `inner` lies under every other garment, whenever it was put on, as legwear under a skirt does | the list's order decides |
+| D51e | Putting on (CLOSET.md §5.2): an item put on in `inner` takes off only what it clashes with in `inner` (D51b); an item put on in another slot takes nothing off `inner` | a one-piece put on (a dress) takes the `inner` items off, as it takes `bottoms` |
+| D51f | Items made before are left as they are: none is in `inner`. A reader made before this reads a closet with an item in `inner` as an error, as D48a says for `legwear` | none: a new slot cannot be added without older readers refusing it |
 
 **Proposed for review** (how D42 is written; each has the alternative named)
 

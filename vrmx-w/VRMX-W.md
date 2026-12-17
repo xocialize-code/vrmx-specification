@@ -2,7 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.40 (2026-12-16). 0.40: W49 and W50 accepted by the operator as written and in force; no file
+**Status:** draft 0.41 (2026-12-17). 0.41 proposes three worn types for underwear and swimwear, `innerTop`,
+`innerBottom` and `innerSuit`, in a slot of their own (§6; W51, for review, **not in force**; VRMX-A D51, the
+operator's decision, and D51a to D51f); no file changes until it is read. 0.40: W49 and W50 accepted by the operator as written and in force; no file
 changes. 0.39 proposed that a held item keeps how the hand closes on it: an optional
 `fingers` in `attach` and in a state (W50); and that a staff is held at its middle (W49). Items made before are
 unchanged. 0.38 proposed the pose and the direction a held item is made for (W49); no file
@@ -465,6 +467,19 @@ are. A character wears it under a skirt and under a `onepiece`, and not with tro
 Nothing else in an item changes. A garment written before as `pants` in `bottoms` stays valid and stays what it is
 (D48e); made again from its source, it is `legwear`.
 
+**Underwear and swimwear (W51; proposed, not in force).** The operator decided on 2026-12-17 that underwear and
+swimwear are one kind of clothing, made alike, with the look saying which (VRMX-A D51). As proposed, three worn types
+in a slot of their own, `inner` (VRMX-A §7.2, D51a to D51f):
+
+| `type` | `slot` | `kind` | Bone | Swings | Default fit |
+|---|---|---|---|---|---|
+| `innerTop` | `inner` | worn | | | spec-fit, class `top`, `fitted` |
+| `innerBottom` | `inner` | worn | | | spec-fit, class `bottom`, `fitted` |
+| `innerSuit` | `inner` | worn | | | spec-fit, class `dress`, `fitted` throughout |
+
+A top and a bottom are worn together; a suit is worn alone in the slot. Everything else a character wears goes over
+them. Nothing in the item says whether it is underwear or swimwear, and nothing else in an item changes.
+
 **Other types** (W15). A vendor may add a type as `x-<vendor>.<name>`, as slots and species have
 `x-` names. It names a `slot` from the table and a `kind`, and takes that slot's defaults: a
 reader that doesn't know the type treats it as an item of its slot. Types that stick are promoted
@@ -920,6 +935,7 @@ their decision that legwear may be worn under a skirt or a dress (VRMX-A D48). I
 | **W48e** | Items made before, and other readers | A recipe without `place` builds what it built before, so no item made before changes. An item placed before (its model moved, its recipe not) stays Spec-fit; made again from its recipe it is the unplaced garment. A reader that does not know `place` refuses no item: its build does not match the item's model, so it Spec-fits it (FITTING.md §5.8 rule 2); an older editor cannot make the garment again from that recipe, as for any value it does not know | — |
 | **W49** | Which pose and which direction is a held item made for? (forward out of the fist is the operator's choice, 2026-12-15; the rest was proposed the same day and accepted by the operator as written, 2026-12-16) | **Spec's rest pose, pointing forward (+Z) out of the fist** (§6): against the palm (the operator's, 2026-12-16), its front up, held near its lower end, or at its middle for a staff, which is long enough to reach the ground when stood upright (the staff is the operator's choice the same day; 1.65 m on Spec is ours). A should, for writers: nothing is written that says so, no check refuses an item held otherwise, and items made before are unchanged. An item keeps its own length; a tool that makes one from a plain model, which has no size of its own, asks for it (vrmx-core starts at 35 cm) | upright in the hand with the arm down, as a staff is carried: it then points sideways in the rest pose |
 | **W50** | Where is the hand's grip on a held item kept? (in the item: the operator's choice, 2026-12-15; the form was proposed the same day and accepted by the operator as written, 2026-12-16) | **In the item, as `fingers`** (§8.2): beside `attach.bone`, and in a state that differs; finger bones turned from the T-pose, for either hand. Optional, so items made before are unchanged. Fine-tuning waits for the motions | finger tracks in the animations (every clip would need them for every kind of item); a named grip such as `fist` for each reader to draw its own way; calling the key `grip`, which apps already use for the part of a world item a hand takes |
+| W51 | How are underwear and swimwear written? (one kind, made alike, the look saying which: the operator's, 2026-12-17, VRMX-A D51; how it is written is ours, proposed for review the same day, **not in force**) | **Three worn types, `innerTop`, `innerBottom` and `innerSuit`, in a slot `inner`** (§6; VRMX-A D51a to D51f): a top and a bottom worn together, a suit alone, all under everything else. Fitted as a top, as bottoms, and as a one-piece with no skirt, all `fitted`. Nothing records underwear or swimwear | one type `inner`, the part read from where it lies; `underwear` and `swimwear` types (which D51 rules out); the suit fitted by a class of its own, spanning a top's stations and bottoms' |
 
 **Open:** whether a `.vrmxw` may say it lies in a scene but never enters a closet (VRMX-I §16, Q10;
 OPEN-ISSUES §6).

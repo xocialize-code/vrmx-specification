@@ -2,7 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.24 (2026-12-17): a band on the arm lies over gloves, whatever their order, and is built over
+**Status:** version 0.25 (2026-12-17): proposed for review, **not in force**, with VRMX-A D51 (underwear and
+swimwear, a slot `inner`): such an item is fitted first and lies under every other garment (§5.5, §5.8, D51c and
+D51d); nothing else changes until it is read. 0.24 (2026-12-17): a band on the arm lies over gloves, whatever their order, and is built over
 them (§5.8 rule 11). 0.23 (2026-12-15): a top worn over a dress (VRMX-A D50) is cleared by the open-edges rule over the
 dress (§5.5). 0.22 (2026-12-15, the new part ours, proposed for review): a top or a coat that hangs over a skirt is
 cleared of it level, outward from the skirt's middle, however far inside it is (§5.5). 0.21 (2026-12-15): a band on both arms or both legs is placed as a pair (§5.8 rule 10; VRMX-W 0.37,
@@ -428,6 +430,8 @@ In this order (smoothing after the clearance would pull pushed cloth back into t
      then tops, then coats (`outer`), then accessories; within a slot by items' `layer` (VRMX-W §4), then in the
      order put on (VRMX-A D49c: before 0.18 `layer` came first). This is the fitting order; the merge order is
      unchanged.
+     *Proposed for review, not in force (VRMX-A D51c):* an item in `inner` (underwear and swimwear) is fitted
+     before legwear, so everything worn with it is fitted over it.
    - **Open edges over a top.** A top or a coat built over a top is pushed out only as far as it is near that top's
      open edges (an armhole, a sleeve's end, a neckline, a hem), as §5.8 rule 9 sets out for footwear, socks and leg
      garments. Without it, cloth over a tank's armholes stood out up to 91 mm at the shoulder, a puff sleeve's end
@@ -545,7 +549,8 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
      (proposed 2026-12-12): legwear worn with a skirt or a dress lies under every other garment,
      whenever it was put on, so its
      top edge goes under the top worn into the skirt and socks lie over it (the reference tool does this; it is
-     not part of D48). Each item under it is taken
+     not part of D48). *Proposed for review, not in force (VRMX-A D51d):* an item in `inner` (underwear and
+     swimwear) lies under every other garment, whenever it was put on. Each item under it is taken
      as its own source builds it on that body by these rules: a hand adjustment of it, or its automatic fit
      switched off, is not seen.
    - **Not while a garment without a source could lie under it.** Of a worn garment with no source of this tool's
