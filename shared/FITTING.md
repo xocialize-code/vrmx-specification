@@ -2,9 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.25 (2026-12-17): proposed for review, **not in force**, with VRMX-A D51 (underwear and
-swimwear, a slot `inner`): such an item is fitted first and lies under every other garment (§5.5, §5.8, D51c and
-D51d); nothing else changes until it is read. 0.24 (2026-12-17): a band on the arm lies over gloves, whatever their order, and is built over
+**Status:** version 0.26 (2026-12-17): an item in `inner` (underwear and swimwear) is fitted first and lies under
+every other garment (§5.5, §5.8; VRMX-A D51c and D51d, accepted by the operator as written the same day). 0.25
+(2026-12-17) proposed it, with VRMX-A D51. 0.24 (2026-12-17): a band on the arm lies over gloves, whatever their order, and is built over
 them (§5.8 rule 11). 0.23 (2026-12-15): a top worn over a dress (VRMX-A D50) is cleared by the open-edges rule over the
 dress (§5.5). 0.22 (2026-12-15, the new part ours, proposed for review): a top or a coat that hangs over a skirt is
 cleared of it level, outward from the skirt's middle, however far inside it is (§5.5). 0.21 (2026-12-15): a band on both arms or both legs is placed as a pair (§5.8 rule 10; VRMX-W 0.37,
@@ -58,6 +58,8 @@ body, keeping its distance from the skin (the *ease*).
 - **Bottoms:** trousers, shorts, skirts.
 - **Legwear:** leggings, tights and what else is worn on the legs under a skirt or a dress (VRMX-A §7.2), fitted as
   trousers are.
+- **Underwear and swimwear:** a top fitted as tops are, a bottom as bottoms, and a suit in one piece as a one-piece
+  with no skirt, all close to the skin (VRMX-A §7.2, D51; VRMX-W §6, W51).
 - **One-pieces:** treated as a top over the torso and a bottom below the waist; this comes later.
 - **Not covered:**
   - hair (anchored to the head; `wearAnchor.js`);
@@ -430,8 +432,8 @@ In this order (smoothing after the clearance would pull pushed cloth back into t
      then tops, then coats (`outer`), then accessories; within a slot by items' `layer` (VRMX-W §4), then in the
      order put on (VRMX-A D49c: before 0.18 `layer` came first). This is the fitting order; the merge order is
      unchanged.
-     *Proposed for review, not in force (VRMX-A D51c):* an item in `inner` (underwear and swimwear) is fitted
-     before legwear, so everything worn with it is fitted over it.
+     An item in `inner` (underwear and swimwear) is fitted before legwear, so everything worn with it is fitted
+     over it (VRMX-A D51c, accepted 2026-12-17).
    - **Open edges over a top.** A top or a coat built over a top is pushed out only as far as it is near that top's
      open edges (an armhole, a sleeve's end, a neckline, a hem), as §5.8 rule 9 sets out for footwear, socks and leg
      garments. Without it, cloth over a tank's armholes stood out up to 91 mm at the shoulder, a puff sleeve's end
@@ -549,8 +551,8 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
      (proposed 2026-12-12): legwear worn with a skirt or a dress lies under every other garment,
      whenever it was put on, so its
      top edge goes under the top worn into the skirt and socks lie over it (the reference tool does this; it is
-     not part of D48). *Proposed for review, not in force (VRMX-A D51d):* an item in `inner` (underwear and
-     swimwear) lies under every other garment, whenever it was put on. Each item under it is taken
+     not part of D48). An item in `inner` (underwear and swimwear) lies under every other
+     garment, whenever it was put on (VRMX-A D51d, accepted 2026-12-17). Each item under it is taken
      as its own source builds it on that body by these rules: a hand adjustment of it, or its automatic fit
      switched off, is not seen.
    - **Not while a garment without a source could lie under it.** Of a worn garment with no source of this tool's
@@ -871,6 +873,17 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.16 Changes from version 0.25
+
+2026-12-17, from the operator's decision that underwear and swimwear are one kind of clothing, made alike, the look
+saying which (VRMX-A D51), written as D51a to D51f and accepted by them as written the same day.
+
+| | Where | 0.25 | 0.26 |
+|---|---|---|---|
+| D51c | §5.5 step 4 | legwear first, then socks and gloves, bottoms, one-pieces and shoes, tops, coats, accessories | `inner` first, then the same order, so everything worn with it is fitted over it |
+| D51d | §5.8 rule 7 | legwear with a skirt or a dress lies under every other garment | and an item in `inner` lies under every other garment, whenever it was put on |
+| D51, W51 | §1; VRMX-W §7 | Spec-fit fitted tops, bottoms, one-pieces, coats and legwear | and underwear and swimwear: a top as tops, a bottom as bottoms, a suit as a one-piece with no skirt |
 
 ## 12.15 Changes from version 0.16
 

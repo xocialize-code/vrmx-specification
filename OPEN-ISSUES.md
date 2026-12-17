@@ -156,6 +156,14 @@ Studio's clothing plan, A3):
 |---|---|---|---|
 | **D49a–e, W46** | How is a second top over a top written? | Two items in `tops` are worn together when their `layer` differs, the higher over; a top made to go over another writes `layer: 1`; fitting by slot first, then layer; putting on a top takes off the top of its layer only; items made before are left as they are | VRMX-A §7.2, §14; VRMX-W §15; FITTING.md §5.5; CLOSET.md C4 |
 
+**Proposed 2026-12-17 for review, and accepted by the operator as written the same day; in force** (from the
+operator's decision of that day that underwear and swimwear are one kind of clothing, made alike, the look saying
+which):
+
+| | Question | Decided | Where |
+|---|---|---|---|
+| **D51a–f, W51** | How are underwear and swimwear written? | A slot `inner` under every other slot; three worn types, `innerTop` and `innerBottom` worn together and `innerSuit` alone; fitted first, and under every other garment when built again from its source; items made before are left as they are | VRMX-A §7.2, §14; VRMX-W §6; CLOSET.md C4, §5.2; FITTING.md §5.5, §5.8 |
+
 **Proposed 2026-12-12 for review, and accepted by the operator as written the same day; in force** (from the
 operator's decision of that day that legwear may be worn under a skirt or a dress; VRMX Studio's clothing plan):
 

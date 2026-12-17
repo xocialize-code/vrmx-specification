@@ -2,8 +2,10 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.54 (2026-12-17). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed. 0.54 records the operator's decision
+**Status:** draft 0.55 (2026-12-17). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.55: underwear and swimwear in force
+(D51a to D51f accepted by the operator as written, the same day): the slot `inner` (§7.2), in the schemas, the closet
+protocol (CLOSET.md 0.12) and the fitting order (FITTING.md 0.26). 0.54 records the operator's decision
 that underwear and swimwear are one kind of clothing, made alike, with the look saying which (D51), and proposes
 how it is written (§7.2; D51a to D51f, for review, **not in force**: the slot table, the schemas, the closet
 protocol, the fitting order and the reference library's items are unchanged until they are read); no file
@@ -1143,6 +1145,7 @@ Version 3 has 7 slots and the item-studio code has 12 categories. One list for b
 | `onepiece` | dresses, robes | replaces `bottoms` and the tops of layer 0; a top of a higher layer is worn over it (D50a) |
 | `outer` | coats, capes | over everything (item-studio's "Other clothing") |
 | `legwear` | what is worn on the legs under a skirt or a dress: leggings, tights, shorts made to be worn under | one; under a skirt or a `onepiece`, which does not replace it; not with trousers (an item of type `pants`) |
+| `inner` | what is worn next to the skin, underwear and swimwear alike: a top (a bra, a bikini top, a bandeau), a bottom (briefs, bikini bottoms, boy shorts), or both in one piece (a swimsuit, a body) | a top and a bottom (types `innerTop` and `innerBottom`), or one item alone; under every other slot, which neither replaces it nor is replaced by it (D51) |
 | `socks`, `shoes`, `gloves` | | one each |
 | `accessory` | hats, glasses, jewellery, belts, tails, held props | any number; placed by `type` and `bone` |
 | `hair` | hair pieces | belongs to Appearance, stored the same way |
@@ -1157,7 +1160,8 @@ The whole rule, read from the closet's entries (their `slot` and `type`): two it
 - they share a slot other than `accessory`, except two items in `tops` whose `layer` differs (D49a); or
 - one is a `onepiece` and the other is in `bottoms`, or in `tops` with layer 0 (D50a; an entry that records none is
   of layer 0); or
-- one is in `legwear` and the other's `type` is `pants` (trousers and legwear take each other's place, D48c).
+- one is in `legwear` and the other's `type` is `pants` (trousers and legwear take each other's place, D48c); or
+- both are in `inner`, unless one's `type` is `innerTop` and the other's `innerBottom` (D51b).
 
 The type named is `pants` and no other. An item in `bottoms` of another type (a skirt, a vendor's type), or one
 whose entry records no type, is worn with legwear. (This reading of D48c is the reference library's, for review.)
@@ -1204,19 +1208,16 @@ D50d, §14). Before, a `onepiece` replaced every top, whatever its layer. Now it
 | a shirt, a cardigan of layer 1 and a dress | no | no: the shirt and the dress take each other's place |
 | a dress, a cardigan of layer 1 and a coat in `outer` | no | yes |
 
-**Underwear and swimwear (D51; proposed, not in force).** The operator decided on 2026-12-17 that underwear and
-swimwear are one kind of clothing: made alike, worn next to the skin under everything else, with the look (its
-colours, pattern and print) saying which it is. No slot above holds it: a bra in `tops` takes a shirt's place, and
-briefs in `bottoms` are taken off by trousers or a skirt. How it is written is proposed in §14 (D51a to D51f) and is
-not in force until it is read. As proposed, the table gains one row:
+**Underwear and swimwear (D51, D51a to D51f; in force since 0.55).** The operator decided on 2026-12-17 that
+underwear and swimwear are one kind of clothing: made alike, worn next to the skin under everything else, with the
+look (its colours, pattern and print) saying which it is, and accepted how it is written the same day. Before, no
+slot held it: a bra in `tops` took a shirt's place, and briefs in `bottoms` were taken off by trousers or a skirt.
+Now it has a slot of its own, the table's `inner` row, and three worn types (VRMX-W §6, W51): `innerTop`,
+`innerBottom` and `innerSuit`. Nothing written says whether an item is underwear or swimwear.
 
-| Slot | Holds | Rule |
-|---|---|---|
-| `inner` | what is worn next to the skin, underwear and swimwear alike: a top (a bra, a bikini top, a bandeau), a bottom (briefs, bikini bottoms, boy shorts), or both in one piece (a swimsuit, a body) | a top and a bottom, or one piece; under every other slot, which neither replaces it nor is replaced by it |
+What can be worn together:
 
-What could then be worn together:
-
-| | Now | As proposed |
+| | Before 0.55 | Now |
 |---|---|---|
 | a bra and a shirt | no (both `tops`) | yes, the shirt over |
 | briefs and trousers, a skirt or a dress | no | yes, the briefs under |
@@ -2061,9 +2062,9 @@ in construction", and "let textures decide if they are swimwear or underwear")
 
 | | Decision | Outcome |
 |---|---|---|
-| **D51** | Underwear and swimwear: a kind of clothing of its own? | Yes, one kind for both, made alike; the look says which (§7.2). How it is written is D51a–f below, proposed for review and not in force. The slot table, the schemas, the closet protocol (CLOSET.md C4, §5.2), the fitting order (FITTING.md §5.5) and the reference library's items are unchanged until they are read |
+| **D51** | Underwear and swimwear: a kind of clothing of its own? | Yes, one kind for both, made alike; the look says which (§7.2). How it is written is D51a–f below, accepted as written the same day |
 
-**Proposed for review 2026-12-17** (how D51 is written; each has the alternative named; not in force)
+**Accepted 2026-12-17 by the operator as written** (how D51 is written, proposed the same day; in force since 0.55)
 
 | | Proposal | Alternative |
 |---|---|---|

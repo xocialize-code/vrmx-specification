@@ -2,7 +2,7 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.11 (2026-12-15). 0.11: a `onepiece` is worn under a top of a higher layer (C4, §5.2; VRMX-A §7.2, D50a to D50d, accepted by the operator 2026-12-14). 0.10: two tops are worn together when their `layer` differs, the higher over (C4, §5.2; VRMX-A §7.2, D49a to D49e, accepted by the operator 2026-12-14). 0.9: legwear is worn under a skirt or a dress and not with trousers (C4, §5.2; VRMX-A §7.2, D48a to D48e, accepted by the operator 2026-12-12). 0.8: Revised after the first use cases; C6's one exception added (VRMX-A D32); details settled from building the closet (§4, §5.1, §5.11). 0.7: an outfit holds clothes only (§5.5, §5.12; VRMX-A D47, decided by the operator; how it is written is D47a to D47e, proposed for review). 0.8: D47a to D47e are accepted by the operator as written; nothing in the protocol changes.
+**Status:** draft 0.12 (2026-12-17). 0.12: underwear and swimwear in the slot `inner`, a top and a bottom worn together, under everything (C4, §5.2; VRMX-A §7.2, D51a to D51f, accepted by the operator 2026-12-17). 0.11: a `onepiece` is worn under a top of a higher layer (C4, §5.2; VRMX-A §7.2, D50a to D50d, accepted by the operator 2026-12-14). 0.10: two tops are worn together when their `layer` differs, the higher over (C4, §5.2; VRMX-A §7.2, D49a to D49e, accepted by the operator 2026-12-14). 0.9: legwear is worn under a skirt or a dress and not with trousers (C4, §5.2; VRMX-A §7.2, D48a to D48e, accepted by the operator 2026-12-12). 0.8: Revised after the first use cases; C6's one exception added (VRMX-A D32); details settled from building the closet (§4, §5.1, §5.11). 0.7: an outfit holds clothes only (§5.5, §5.12; VRMX-A D47, decided by the operator; how it is written is D47a to D47e, proposed for review). 0.8: D47a to D47e are accepted by the operator as written; nothing in the protocol changes.
 **Builds on:** `vrmx-a/VRMX-A.md` §7 (the closet in a character), `vrmx-w/VRMX-W.md` (items),
 `FITTING.md` (the fitting code) and `EDITS.md` (the body).
 
@@ -45,7 +45,7 @@ A bundle at rest satisfies all of these. Every operation in §5 keeps them.
 | **C1** | Every closet item is a valid `.vrmxw` (VRMX-W §13), byte for byte as it was added or last updated (§5.11). Wearing and fitting never change it. |
 | **C2** | Every item names the bundle's base, and so is of the character's species. |
 | **C3** | `closet.json` lists exactly the item files present, each once, by `id`. |
-| **C4** | What is worn, and every outfit, lists only items in the closet and obeys the slot rules (VRMX-A §7.2): one item per slot except `accessory`, and in `tops` one per `layer` (D49a); a `onepiece` with no `bottoms` and no top of layer 0 (a top of a higher layer is worn over it, D50a); an item in `legwear` with no item of type `pants`. |
+| **C4** | What is worn, and every outfit, lists only items in the closet and obeys the slot rules (VRMX-A §7.2): one item per slot except `accessory`, and in `tops` one per `layer` (D49a); a `onepiece` with no `bottoms` and no top of layer 0 (a top of a higher layer is worn over it, D50a); an item in `legwear` with no item of type `pants`; in `inner`, one item, or an `innerTop` with an `innerBottom` (D51b). |
 | **C5** | Every state recorded, for a worn item or in an outfit, is one the item has. If `worn` names an outfit, the outfit exists. |
 | **C6** | **`avatar.vrm` shows the saved look.** It is never left out of date, except that one made without the worn items says so: `avatar.of.closet` is `null` (VRMX-A §5.2, D32). |
 | **C7** | Every animation clip and set marked as brought by an item belongs to an item in the closet. |
@@ -127,7 +127,9 @@ The item is a spare. The saved look hasn't changed.
    `layer` only, D49d); `bottoms` and the tops of layer 0 for
    a `onepiece` (a top of a higher layer stays on over it, D50c); a `onepiece` for a top of layer 0 or `bottoms`; an item of type `pants` for an item in `legwear`,
    and an item in `legwear` for an item of type `pants` (VRMX-A §7.2). Legwear stays on under a skirt and
-   under a `onepiece`.
+   under a `onepiece`. In `inner`, an `innerTop` takes off the worn `innerTop` only and an `innerBottom` the worn
+   `innerBottom` only; any other item there takes off everything in `inner`, and is taken off by whatever is put on
+   there (D51b). An item put on in another slot takes nothing off `inner`, nor the other way (D51e).
 2. Add it to what is worn, in its default state.
 3. Fit it to the body (§4), in layer order with the other worn items. A current stored fitted shape
    may be used in place of fitting again.
