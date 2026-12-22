@@ -2,7 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.26 (2026-12-17): an item in `inner` (underwear and swimwear) is fitted first and lies under
+**Status:** version 0.28 (2026-12-22): in force, with VRMX-W W53, accepted by the operator the same day: what lies over a
+garment with no source is built over that garment's mesh as fitted, in place of staying as it was made (§5.8 rule 7); a
+top made to go over a top was added on acceptance. 0.27 proposed it. 0.26 (2026-12-17): an item in `inner` (underwear and swimwear) is fitted first and lies under
 every other garment (§5.5, §5.8; VRMX-A D51c and D51d, accepted by the operator as written the same day). 0.25
 (2026-12-17) proposed it, with VRMX-A D51. 0.24 (2026-12-17): a band on the arm lies over gloves, whatever their order, and is built over
 them (§5.8 rule 11). 0.23 (2026-12-15): a top worn over a dress (VRMX-A D50) is cleared by the open-edges rule over the
@@ -555,7 +557,7 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
      garment, whenever it was put on (VRMX-A D51d, accepted 2026-12-17). Each item under it is taken
      as its own source builds it on that body by these rules: a hand adjustment of it, or its automatic fit
      switched off, is not seen.
-   - **Not while a garment without a source could lie under it.** Of a worn garment with no source of this tool's
+   - **Not while a garment without a source could lie under it,** except as the next point has it. Of a worn garment with no source of this tool's
      version nothing is known but its model, so nothing is built over it. What could lie over it is not built over
      the other worn items either: that would build it as though the garment were not there (measured: an apron made
      over a dress, worn with that dress without its source, went from none to 1621 of its 2177 vertices inside the
@@ -563,6 +565,18 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
      could lie under what is read from its slot: socks, bottoms and tops under everything this rule covers; a
      one-piece under all of it but a band on the leg; an outer garment under another outer garment and under a
      tail. Hair, shoes, gloves, accessories and pinned items are under nothing.
+   - **Over the mesh of a garment without a source** (VRMX-W W53, accepted 2026-12-22). In place of the point above, for
+     an outer garment, an accessory of rule 6, a skirt, and a top made to go over a top (VRMX-A D49):
+     - A worn garment has no source here when it carries none of this tool's version, or carries one that does not
+       build its model (rule 2). It is not taken as what such a source would build (W53a). Rule 9 is as it was: among
+       footwear, socks and leg garments such a source still says the order.
+     - It is fitted first, as its own fit method gives it on this body, over whatever lies under it. The item over it
+       is then built over that mesh, and over the other worn items under it as they are now. As with a garment built
+       from its source, a hand adjustment of it is not seen (W53b).
+     - Which lies under which is read from the slot and `layer`, as above. A top without a source counts as worn into
+       a skirt (W53c), and its cloth as of middling thickness, 0.5 on the outfit recipe's scale (W53d).
+     - The point above still holds for a tail, for any top over a skirt or trousers without a source, and for
+       anything that cannot be built so with its own vertices and triangles (W53e).
    - **Only where it differs.** Where the worn items under it are the builds its source records (the same sources,
      over the same builds, in any order), it is the item as rules 2 to 6 give it: on Spec, the model as written.
    - **The same mesh.** Built over what is worn it must give the item's vertices and triangles (rule 2; their
@@ -873,6 +887,16 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.17 Changes from version 0.26
+
+2026-12-22: proposed in 0.27, and accepted by the operator the same day with a top made to go over a top added; in
+force from 0.28 (VRMX-W W53). No file changes; a character that wears a garment without a source under one of these is
+drawn differently.
+
+| | Where | 0.26 | 0.28 |
+|---|---|---|---|
+| W53, W53a to W53e | §5.8 rule 7 | while a garment with no source could lie under an item, that item stayed as it was made; one whose source does not build its model was taken as what the source builds | an outer garment, an accessory, a skirt and a top made to go over a top are built over that garment's mesh as fitted, and a source that does not build its model counts as none; a tail, and a top over a skirt or trousers without a source, stay as they were made |
 
 ## 12.16 Changes from version 0.25
 

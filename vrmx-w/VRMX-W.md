@@ -2,7 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.44 (2026-12-17). 0.44: W52 accepted by the operator as written and in force, the same day; no file
+**Status:** draft 0.46 (2026-12-22). 0.46: W53 accepted by the operator and in force, the same day, with a top made to
+go over a top added to what it covers; no file changes. 0.45 proposed that what is worn over a garment with no source is
+built over that garment's mesh, in place of staying as it was made (§7; W53, W53a to W53e; FITTING.md §5.8 rule 7). 0.44 (2026-12-17): W52 accepted by the operator as written and in force, the same day; no file
 changes (the values are a recipe's, FITTING.md §5.8). 0.43 proposed three optional outfit-recipe values for a robe, a front opening that
 widens into a V, a skirt that starts lower, and a flare that goes behind (W52, for review, **not in force**); no file
 changes. 0.42: W51 accepted by the operator as written and in force, the same day:
@@ -543,7 +545,9 @@ For `spec-fit`, three more keys (FITTING.md §6):
   a reshaped body a shoe or a boot worn with such a leg garment is built again in place of `bones`, and so are the
   socks under it: carried by its bones a boot came through closer trousers at the calf on a taller body, and built in
   the order it lies as on Spec. Its `fit.lift` is unchanged.
-  While a worn garment that keeps no source could lie under such an item, the item stays as it was made (W40).
+  While a worn garment that keeps no source could lie under such an item, an outer garment, an accessory, a skirt or
+  a top made to go over a top is built over that garment's mesh as fitted (W53); a tail, and a top over a skirt or
+  trousers that keep no source, stay as they were made (W40).
   A skirt is built over the top worn into it, and a top whose source says it is worn out over the skirt or the
   trousers under it, the same way (W43): a top and a skirt made apart are then the two made together.
 - **The model is never changed.** `model.glb` always holds the Spec-fitted shape, and the item's
@@ -938,6 +942,64 @@ their decision that legwear may be worn under a skirt or a dress (VRMX-A D48). I
 | **W50** | Where is the hand's grip on a held item kept? (in the item: the operator's choice, 2026-12-15; the form was proposed the same day and accepted by the operator as written, 2026-12-16) | **In the item, as `fingers`** (§8.2): beside `attach.bone`, and in a state that differs; finger bones turned from the T-pose, for either hand. Optional, so items made before are unchanged. Fine-tuning waits for the motions | finger tracks in the animations (every clip would need them for every kind of item); a named grip such as `fist` for each reader to draw its own way; calling the key `grip`, which apps already use for the part of a world item a hand takes |
 | W51 | How are underwear and swimwear written? (one kind, made alike, the look saying which: the operator's, 2026-12-17, VRMX-A D51; how it is written is ours, proposed the same day and accepted by the operator as written) | **Three worn types, `innerTop`, `innerBottom` and `innerSuit`, in a slot `inner`** (§6; VRMX-A D51a to D51f): a top and a bottom worn together, a suit alone, all under everything else. Fitted as a top, as bottoms, and as a one-piece with no skirt, all `fitted`. Nothing records underwear or swimwear | one type `inner`, the part read from where it lies; `underwear` and `swimwear` types (which D51 rules out); the suit fitted by a class of its own, spanning a top's stations and bottoms' |
 | W52 | How does a robe's recipe ask for a front opening that widens toward the hem, a skirt that starts lower, and for its flare to go behind? (the operator asked for a long robe built like the dress, 2026-12-17; the values proposed the same day and accepted by the operator as written, in force) | **Three optional values in an outfit recipe** (FITTING.md §5.8), on a robe: `vee`, 0 to 1, each front edge of the robe's skirt moving in from its place at the waist by up to 54° of the hem at 1, most of the way by half way down (four fifths of the way, easing out), so the opening is a V; `drop`, 0 to 1, where the skirt and its opening start, from the waist to the high hip, the robe's body shut down to 3 cm under there and the skirt given more room all round the lower it starts (as the square of the drop, 6 cm at 1, easing in over the 8 cm under its top so that it still meets the body), so that a thigh raised to sit does not come through it; and `backFlare`, 0 to 1, the skirt's flare moved behind, as if its axis went back by two thirds of the flare at 1: straight ahead the front comes forward a third as far as with the flare even, the back goes out two thirds further, and the front never comes in further than the flare of a skirt or a dress it is worn over. With either, the skirt's swinging chains hang over the hem's span, so that none is in the opening. Both are measured in parts of the hem's turn and of the flare's own growth, so they follow the body the robe is built on. A recipe without them builds what it built before, so no item made before changes, and a reader that does not know them refuses no item: they are the recipe's, not the item's | One value for the V and the flare, which would tie a V to a flare behind |
+
+**Proposed 2026-12-22 for review, and accepted by the operator the same day, with a top made to go over a top added to
+W53; in force** (the operator asked for the draft after garments sewn from patterns were tried under the outfit builder's). A garment draped by a cloth solver, or brought in from elsewhere, has no
+source the builder can read, so by W40 everything over it stayed as it was made:
+
+| | Question | Decided | Alternative |
+|---|---|---|---|
+| W53 | What is worn over a garment that keeps no source? | **It is built over that garment's mesh, as fitted to the body** (FITTING.md §5.8 rule 7), where W40 left it as it was made. For an outer garment, an accessory that follows its bones, a skirt, and a top made to go over a top (VRMX-A D49; added on acceptance). Nothing is added to an item or a character | W40 as it is: clothes meant to be worn together are made together, which gives 0 % but only within one outfit |
+| W53a | Which garments does it cover? | One with no source of the tool's version, **and one whose source does not build its model**. The reference library refuses such a source for the garment itself, yet builds the item over it as if the source were right | only garments with no source; one with a wrong source goes on being misread |
+| W53b | Which mesh? | The garment as its own method fits it on this body, before any hand adjustment, as W39 has for a garment with a source | with its hand adjustment, which is closer to what is seen, but then the two kinds of garment follow different rules |
+| W53c | A top without a source: worn in or out? | **Worn in**, so a skirt is built over it. The format gains nothing | an optional `fit.tuck: "out"`, which leaves the skirt as made; or skirts left out of W53 |
+| W53d | How thick is its cloth? | Middling, 0.5 on the outfit recipe's scale, for every such garment | an optional thickness in the manifest |
+| W53e | What stays as W40 has it? | **A tail** (tried, and not cleared); a top over a skirt or trousers without a source, whether worn out or made to go over a top (not tried); anything whose vertices and triangles would change | a tail too, once the builder can find the opening in a mesh that doesn't name its parts |
+
+**Measured** 2026-12-22 for the proposal, in a script beside the reference library, with the builder's own push: garments sewn from flat
+patterns and draped, under the builder's, on Spec and on thin, heavy and tall bodies. The share is of the upper garment's vertices
+inside the one under it, looking up to 30 mm; "alone" is built with nothing under it. The last column is the furthest
+any vertex was moved to clear.
+
+| Over | Under | Alone | Over the mesh | Moved, at most |
+|---|---|---|---|---|
+| jacket | loose shirt | 5.3 to 5.9 % | 0.5 to 1.2 % | 43 mm |
+| hoodie | loose shirt | 5.7 to 6.3 % | 1.2 to 1.4 % | 69 mm |
+| cardigan | loose shirt | 10.4 to 11.2 % | 1.5 to 1.9 % | 97 mm |
+| cardigan | T-shirt | 1.9 to 2.0 % | 0.1 to 0.3 % | 31 mm |
+| jacket | dress | 1.5 to 3.4 % | 0 % | 66 mm |
+| robe | dress | 2.1 to 3.2 % | 0 % | 66 mm |
+| apron | dress | 0 to 5.5 % | 0 % | 19 mm |
+| belt | dress | 75.5 to 85.1 % | 0 % | 84 mm |
+| belt | loose shirt | 54.9 to 59.1 % | 4.0 to 5.2 % | 121 mm |
+| necktie | loose shirt | 96.4 to 98.8 % | 0 to 1.8 % | not reported |
+| skirt | T-shirt | 4.3 to 5.8 % | 0 % | 69 mm |
+| skirt | loose shirt | 6.5 to 8.4 % | 0.7 to 1.2 % | 110 mm |
+| cat tail | skirt | 11.6 to 12.6 % | 9.2 to 11.1 % | not reported |
+| cat tail | dress | 6.8 to 8.7 % | 5.3 to 7.7 % | not reported |
+
+**What was found before it was accepted:**
+- **The builder's own push was not good enough.** Eight pairs were drawn at rest on 2026-12-22, one body each. In all of them
+  the garment under no longer comes through in large patches. The jacket over the loose shirt comes out clean. The
+  others pick up faults of their own at the small of the back or the waist: a ridge on the cardigan, a crease on the
+  hoodie, a peak on the robe, a spiked and uneven belt, and a skirt whose waistband stands off the top in peaks. The
+  measurements above are of that push, the builder's own, straight out from the cloth.
+- **A gentler push, built the same day** on a branch of the reference library: level, out from the
+  middle of the torso (out from the arm on a sleeve), spread evenly over the cloth, checked both ways, and for a belt
+  round the outside of what it goes over. The ridge, the crease, the peaks and the spikes are gone. W53 is
+  carried out with this push, for garments without a source only.
+- **Looked at from outside.** A second measure takes points over the lower garment and asks, from outside, which cloth
+  comes first. Through the real fitting, on the same four bodies, twelve pairs of the table (all but the tails): at rest
+  0.1 to 100 % of what was seen of the lower garment showed through before, 0 to 0.8 % after; with the arms down 0 to
+  0.9 %; in a step 0 to 1.0 %, the apron 1.4 to 2.6 %; seated 0 to 5.0 %, the apron 11 to 16 % (12 to 19 % before).
+  Springs were not run. A draw takes about as long as before.
+- **Left:** with the arms out, a close sleeve over the loose shirt's wide one hangs in a flap under the arm; with the arms
+  down it does not show. A long robe over a shorter, wide dress keeps a ledge where the dress ends.
+- **The case W40 was written for:** an apron made over a dress, worn with that dress without its source, moves less than
+  20 mm and shows no more of the dress than as it was made, on Spec, a thin and a tall body. It is cut as wide as it was
+  made to be (its source's `under`).
+- **Still to try:** a walk with the springs running.
+- **Characters made before draw differently** where they wear a garment without a source under one of these.
 
 **Open:** whether a `.vrmxw` may say it lies in a scene but never enters a closet (VRMX-I §16, Q10;
 OPEN-ISSUES §6).

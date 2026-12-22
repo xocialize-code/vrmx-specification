@@ -156,6 +156,13 @@ Studio's clothing plan, A3):
 |---|---|---|---|
 | **D49a–e, W46** | How is a second top over a top written? | Two items in `tops` are worn together when their `layer` differs, the higher over; a top made to go over another writes `layer: 1`; fitting by slot first, then layer; putting on a top takes off the top of its layer only; items made before are left as they are | VRMX-A §7.2, §14; VRMX-W §15; FITTING.md §5.5; CLOSET.md C4 |
 
+**Proposed 2026-12-22 for review, and accepted by the operator the same day, with a top made to go over a top added; in
+force:**
+
+| | Question | Decided | Where |
+|---|---|---|---|
+| **W53, W53a–e** | What is worn over a garment that keeps no source? | It is built over that garment's mesh as fitted to the body: an outer garment, an accessory, a skirt, and a top made to go over a top. A source that does not build its model counts as none. A tail, and a top over a skirt or trousers without a source, stay as they were made | VRMX-W §7, §15; FITTING.md §5.8 rule 7, §12.17 |
+
 **Proposed 2026-12-17 for review, and accepted by the operator as written the same day; in force** (from the
 operator's decision of that day that underwear and swimwear are one kind of clothing, made alike, the look saying
 which):
