@@ -2,7 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.47 (2026-12-22). 0.47: a robe or an apron made to swing keeps still over a dress or a skirt that does
+**Status:** draft 0.48 (2026-12-23). 0.48: a garment may say which figure it was made on, `fit.madeOn`, and a character with
+that body wears it exactly as made; and in a character's model a garment that hangs between the legs no longer tears there
+(§7, §15; W55, W55a to W55d; FITTING.md §5.6). One optional key; a reader that doesn't know it fits the item as before. 0.47 (2026-12-22): a robe or an apron made to swing keeps still over a dress or a skirt that does
 not (W54, accepted by the operator and in force, the same day; FITTING.md §5.8 rule 8); no file changes. 0.46: W53 accepted by the operator and in force, the same day, with a top made to
 go over a top added to what it covers; no file changes. 0.45 proposed that what is worn over a garment with no source is
 built over that garment's mesh, in place of staying as it was made (§7; W53, W53a to W53e; FITTING.md §5.8 rule 7). 0.44 (2026-12-17): W52 accepted by the operator as written and in force, the same day; no file
@@ -500,14 +502,23 @@ into the table.
 | `head` | hair | anchored to the head bone; follows its size **and its shape** (W35, below). Brought in from a head of another size, it is first scaled to Spec's head (below) | built |
 | `pin` | accessories | child of one bone | built |
 
-For `spec-fit`, three more keys (FITTING.md §6):
+For `spec-fit`, four more keys (FITTING.md §6), the last optional:
 
 | Key | Values | Meaning |
 |---|---|---|
 | `class` | `top`, `bottom`, `skirt`, `dress` | which stations the item spans |
 | `ease` | `fitted`, `relaxed` | keep the same distance from the skin, or let it grow with the girth |
 | `hemAnchor` | `body`, `absolute` | hems follow the body's own landmarks, or stay a fixed distance |
+| `madeOn` | an object of body values (EDITS.md §4), `{}` for Spec herself | optional: the figure the garment was made on (W55) |
 
+- **Worn on the figure it was made on** (W55). A garment may be cut and sewn on a body other than Spec's: on Spec-F,
+  Spec-M, or any body the sliders reach. The item is still Spec's: each vertex is carried back to Spec by the inverse
+  of its own blended skinning, and `madeOn` names the body values it was made on. Where a character's body has just
+  those values (every other value 0, each within 0.000001), the item's own weights carry it out to exactly what was made, so
+  Spec-fit moves nothing and the item keeps its own weights. On any other body it is fitted as before. A character that
+  sets the item's rule by hand (`fitting.rule`, VRMX-A §7.5) has it fitted too. Measured on a shirt over a skirt, both
+  sewn on Spec-F and worn on Spec-F: fitted from Spec they came out up to 34 mm from where they were sewn, and 4 % of the
+  skirt under the shirt came through it; with `madeOn` they are where they were sewn, and none does.
 - **Hair from a head of another size** (W26). What a donor's head carries is moved from the donor's
   head centre to Spec's and scaled by the ratio of the heads' sizes (mean radius over mean radius),
   so short hair doesn't sink into a larger head or float off a smaller one. The bones are not
@@ -957,6 +968,11 @@ source the builder can read, so by W40 everything over it stayed as it was made:
 | W53d | How thick is its cloth? | Middling, 0.5 on the outfit recipe's scale, for every such garment | an optional thickness in the manifest |
 | W53e | What stays as W40 has it? | **A tail** (tried, and not cleared); a top over a skirt or trousers without a source, whether worn out or made to go over a top (not tried); anything whose vertices and triangles would change | a tail too, once the builder can find the opening in a mesh that doesn't name its parts |
 | W54 | Does a robe or an apron made to swing go on swinging over a dress or a skirt that does not? (found in a walk in Studio, 2026-12-22; proposed and accepted by the operator the same day, in force) | **No.** None of its cloth then hangs from its own bones, as when the two are made together, whether the dress or skirt is known by its source or by its mesh (FITTING.md §5.8 rule 8). It keeps its bones, and swings as before on its own, over other garments, and over a dress or a skirt that swings. No file change | it goes on swinging, and the two part in a walk, as before |
+| W55 | A garment made on another figure than Spec, worn on that figure: is it fitted? (found with garments sewn from patterns, 2026-12-23. Ours, in force, open to review. The operator, the same day: "You are authorized to proceed for any changes recommended for garments to our spec") | **No: it is worn as it was made** (§7). The item names the figure in an optional `fit.madeOn`, as Spec's body values | an item for each figure; or fitted from Spec as before, up to 34 mm from what was made |
+| W55a | How is the figure named? | By its body values, not by "Spec-F": any body can be one, and a figure whose values change is no longer the one it was made on | the name of a published figure, which leaves out every other body |
+| W55b | A skirt, a dress or a long coat hangs between the legs, and in the character's model its weights came from the skin nearest to each point: one point followed the left leg, its neighbour the right | **Where neighbouring points follow opposite legs, the weights are blended along the cloth** (FITTING.md §5.6). Not on a garment from an outfit recipe, whose weights are made for hanging | keep each garment's own weights; then cloth that lies on the skin parts from it, as FITTING.md §5.6 says |
+| W55c | What lies over such cloth, a shirt's hem on a skirt? | It moves with that cloth where the two lie together, within 15 mm, and less and less up to 45 mm | each by the skin under it, and the two cross with every step |
+| W55d | How far does the blending reach? | Cloth is held where it lies on the skin and let go over about 7 cm. The less it stretches the more of a leg comes out through it in mid-stride, so this is a middle: walking in a straight skirt, at most 2 % of the leg it covers | 3.5 cm: half the stretch, and up to 23 % of the leg out; 6 cm: 5 % |
 
 **Measured** 2026-12-22 for the proposal, in a script beside the reference library, with the builder's own push: garments sewn from flat
 patterns and draped, under the builder's, on Spec and on thin, heavy and tall bodies. The share is of the upper garment's vertices

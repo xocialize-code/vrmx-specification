@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.30 (2026-12-23): §4.3 measures the sliders and figures added with VRMX-A D52 (Spec-F and Spec-M);
+**Status:** version 0.31 (2026-12-23): a garment is worn as made on the figure it was made on, and cloth that hangs between
+the legs is not torn there (§5.6; VRMX-W W55, in force, open to review). 0.30 (2026-12-23): §4.3 measures the sliders and figures added with VRMX-A D52 (Spec-F and Spec-M);
 the method is unchanged. 0.29 (2026-12-22): a robe or an apron made to swing keeps still over a dress or a skirt that does
 not swing (§5.8 rule 8; VRMX-W W54, accepted by the operator the same day, in force). 0.28 (2026-12-22): in force, with VRMX-W W53, accepted by the operator the same day: what lies over a
 garment with no source is built over that garment's mesh as fitted, in place of staying as it was made (§5.8 rule 7); a
@@ -496,6 +497,20 @@ In this order (smoothing after the clearance would pull pushed cloth back into t
   read on the fitted body, none. Without this, a vertex whose weights mix the chest with an upper
   arm carries its fitted displacement with the arm when the arms come down, and a fuller bust shows through
   a fitted top (seen at Bust Size +1 with the arms lowered; not at rest, not in the T-pose).
+- **Cloth between the legs** (VRMX-W W55b). A skirt closer than 8 cm to both thighs took the left leg's weights at one
+  point and the right leg's at the next, and tore with every step. So after the weights are taken they are looked over:
+  an edge is torn when its two ends differ by more than 0.8 in how far they follow the left leg rather than the right
+  (each from −1 to 1). In a connected piece of cloth with a torn edge, the weights are spread along the cloth's edges as heat
+  would, held to what was given by how near the skin is: by `4 (h / 1 cm)² / (1 + (d / 7 cm)²)⁴` against 1 for each neighbour, `d`
+  the distance from the skin and `h` the mean length of an edge. Of the result a vertex takes twice the share the legs have in
+  it, at most all: what the trunk and the arms carry stays. Vertices on the item's own bones keep theirs, a garment with nothing
+  torn is untouched, and one from an outfit recipe (§5.8) is left alone. Measured on a straight skirt and a dress made on
+  Spec-F and worn on Spec-M, in a walk and a run: the most any edge stretches went from 14 to 17 times its length to 9 to 11,
+  and the cloth inside the body stayed under 2 % on average. In mid-stride up to 8 % of the leg under the straight skirt still
+  comes out through it (18 % in a run), and 1 to 2 % under the dress.
+- **Cloth over such cloth** (W55c) takes its weights where the two lie within 15 mm of each other, and part of them up to 45 mm.
+- **On the figure it was made on** (`fit.madeOn`, VRMX-W §7, W55) none of this section or of §5.1 to §5.5 is done: the garment
+  is carried by its own weights, which give back what was made.
 - Its inverse bind matrices become `inverse(target joint bind)` (re-skinning rule, VRM file-editing notes).
 - **Normals** take the change of the surface's own normal there: `n' = normalise(n + (N_fitted − N_source))`,
   `N` being area-weighted face normals. (The torso's and legs' station frames never turn, so rotating
@@ -767,8 +782,10 @@ VRMX Studio's outfit builder is the tool.
   "base": { "name": "Spec", "sha256": "…" },
   "fit":  { "method": "spec-fit",
             "class": "top" | "bottom" | "skirt" | "dress", "ease": "fitted" | "relaxed",
-            "hemAnchor": "body" | "absolute" }
+            "hemAnchor": "body" | "absolute",
+            "madeOn": { "chestSize": 0.5, … } }
   ```
+  `madeOn` is optional: the body values the garment was made on (VRMX-W §7, W55).
   This method is `"method": "spec-fit"`; shoes, hair and accessories use the other methods listed
   there. An older garment with no fit rule is treated as `fitted`, `body`, with its class guessed
   from its part name (Tops, Bottoms, Onepiece …).
@@ -902,6 +919,17 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.19 Changes from version 0.30
+
+2026-12-23, in force, open to review (VRMX-W W55). One optional key in an item's `fit`; a character that wears a skirt, a
+dress or a long coat without an outfit recipe is drawn differently.
+
+| | Where | 0.30 | 0.31 |
+|---|---|---|---|
+| W55, W55a | §5.6, §6 | a garment made on another figure was fitted from Spec on that figure too | it is worn there as made, by `fit.madeOn` |
+| W55b, W55d | §5.6 | cloth between the legs took each point's weights from the nearest skin, and tore | its weights are blended along the cloth |
+| W55c | §5.6 | a garment over such cloth followed the skin | it follows the cloth it lies on |
 
 ## 12.18 Changes from version 0.28
 

@@ -170,6 +170,12 @@ force:**
 | **W53, W53a–e** | What is worn over a garment that keeps no source? | It is built over that garment's mesh as fitted to the body: an outer garment, an accessory, a skirt, and a top made to go over a top. A source that does not build its model counts as none. A tail, and a top over a skirt or trousers without a source, stay as they were made | VRMX-W §7, §15; FITTING.md §5.8 rule 7, §12.17 |
 | **W54** | Does a robe or an apron made to swing go on swinging over a dress or a skirt that does not? | No: it keeps still there, as when the two are made together, and keeps its bones. Accepted by the operator the same day, in force | VRMX-W §15; FITTING.md §5.8 rule 8, §12.18 |
 
+**Ours, in force since 2026-12-23, open to review** (under the operator's go-ahead of that day for changes that garments need):
+
+| | Question | Decided | Where |
+|---|---|---|---|
+| **W55, W55a–d** | Is a garment made on Spec-F fitted when Spec-F wears it, and what becomes of cloth that hangs between the legs? | It is worn as made, by the optional `fit.madeOn`; and in the character's model the weights of such cloth are blended along it, so it doesn't tear | VRMX-W §7, §15; FITTING.md §5.6, §12.19 |
+
 **Proposed 2026-12-17 for review, and accepted by the operator as written the same day; in force** (from the
 operator's decision of that day that underwear and swimwear are one kind of clothing, made alike, the look saying
 which):
