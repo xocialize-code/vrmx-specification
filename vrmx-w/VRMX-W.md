@@ -991,14 +991,21 @@ any vertex was moved to clear.
 - **Looked at from outside.** A second measure takes points over the lower garment and asks, from outside, which cloth
   comes first. Through the real fitting, on the same four bodies, twelve pairs of the table (all but the tails): at rest
   0.1 to 100 % of what was seen of the lower garment showed through before, 0 to 0.8 % after; with the arms down 0 to
-  0.9 %; in a step 0 to 1.0 %, the apron 1.4 to 2.6 %; seated 0 to 5.0 %, the apron 11 to 16 % (12 to 19 % before).
+  1.2 %; in a step 0 to 1.3 %, the apron 1.3 to 2.5 %; seated 0 to 5.4 %, the apron 9.8 to 11.7 % (10.6 to 13.4 %
+  before) and a belt over the dress 10.0 to 13.9 %. (Measured again the same day, with the change below: the measure
+  first took the way out of the cloth from the nearest skin, and read it inside out beside a hand that hangs down.)
   Springs were not run. A draw takes about as long as before.
 - **Left:** with the arms out, a close sleeve over the loose shirt's wide one hangs in a flap under the arm; with the arms
   down it does not show. A long robe over a shorter, wide dress keeps a ledge where the dress ends.
 - **The case W40 was written for:** an apron made over a dress, worn with that dress without its source, moves less than
   20 mm and shows no more of the dress than as it was made, on Spec, a thin and a tall body. It is cut as wide as it was
   made to be (its source's `under`).
-- **Still to try:** a walk with the springs running.
+- **A walk with the springs running** (2026-12-22, in Studio): a robe made to swing, over a wide dress that does not,
+  let up to 22 % of the dress show through. Two causes. Over a mesh the robe was only cleared, 3 mm off, where over a dress
+  with its source it is swept 24 mm outside. And one of the two swung and the other did not. The reference library has
+  both answers on a branch: the same room over a mesh, and a robe or an apron that keeps still over a dress or a skirt
+  that does not swing. After: 0 to 0.3 % over a whole stride. The second departs from FITTING.md §5.8 rule 8, which has the
+  item part from the cloth and the fit report say so; the change to that rule is **proposed there, not in force**.
 - **Characters made before draw differently** where they wear a garment without a source under one of these.
 
 **Open:** whether a `.vrmxw` may say it lies in a scene but never enters a closet (VRMX-I §16, Q10;

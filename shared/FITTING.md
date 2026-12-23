@@ -614,6 +614,10 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    eight swinging garments stays where it was built (0.00 mm, springs running). An outer garment or an accessory
    built over a dress or a skirt (rule 7) keeps the bones it was made with: where the cloth now under it swings
    otherwise than the cloth it was made over, the two part in a walk, and the fit report says so.
+   **Proposed 2026-12-22, not in force:** where the dress or skirt now under it does not swing at all, by its source or
+   by its mesh, none of the item's cloth hangs from its own bones, as when the two are made together; it keeps the bones.
+   Nothing in a file changes. (Alternative: leave it to part, as now. Measured on a wide dress in a walk: up to 22 % of
+   the dress showed through a swinging robe, 0 to 0.3 % with the proposal.)
 
    *What may be kept between draws.* Whether an item's bones are its source's, and which of the character's
    nodes they are, is read at every draw. Only the build and the pairing of parts may be kept under the item's
