@@ -34,7 +34,7 @@ F1–F6 and F8 are followed today by VRMX-A, VRMX-W and VRMX-I, as the cited sec
 |---|---|---|
 | **F1** | **A container is a ZIP** with its JSON manifest as the first entry, deflated or stored entries, UTF-8 names, no encryption, no zip64, zeroed timestamps, no folder entries, and CRC-32 and SHA-256 checked against the manifest | [VRMX-A §3.2](vrmx-a/VRMX-A.md#32-zip-rules-unchanged-from-version-3); for items, [item core §2](shared/ITEM.md#2-container), which VRMX-W §3 and VRMX-I §3 cite |
 | **F2** | **A file is untrusted input.** Entry names, inventory and sizes are checked, shared size ceilings apply, models are self-contained, nothing is run, links are not followed, text is content and never instruction. A file that breaks a rule is refused whole | [VRMX-A §3.5](vrmx-a/VRMX-A.md#35-a-bundle-is-untrusted-input), applied to items by [item core §2](shared/ITEM.md#2-container) |
-| **F3** | **Files have identifiers**: a `vnd.xocialize.*+zip` MIME type and a `com.xocialize.*` type identifier per extension, meant to last | [VRMX-A §3.6](vrmx-a/VRMX-A.md#36-file-identity); [VRMX-W §3](vrmx-w/VRMX-W.md#3-container). VRMX-I has none yet ([OPEN-ISSUES](OPEN-ISSUES.md#6-the-vrmx-family) V4) |
+| **F3** | **Files have identifiers**: a `vnd.xocialize.*+zip` MIME type and a `com.xocialize.*` type identifier per extension, meant to last | [VRMX-A §3.6](vrmx-a/VRMX-A.md#36-file-identity); [VRMX-W §3](vrmx-w/VRMX-W.md#3-container). [VRMX-I §3](vrmx-i/VRMX-I.md#3-container) (proposed, I29) |
 | **F4** | **Versions.** Every manifest and document carries `format` and `version`; a missing version is 1; a reader that meets a newer version than it knows leaves that part out and says why, never applying part of it | [VRMX-A §2](vrmx-a/VRMX-A.md#2-rules-that-apply-to-every-section) rule 4 |
 | **F5** | **Writers keep what they don't understand**, byte for byte: unknown entries, keys and extensions | VRMX-A §2 rule 5; for items, [item core §1](shared/ITEM.md#1-principles), [§9](shared/ITEM.md#9-extensions-and-app-data) |
 | **F6** | **Licences are stated and carried**, in VRM's own terms (`meta`) where VRM has them, and never dropped or weakened. Enforcing them is left to apps | VRMX-A §2 rule 6, [§5.3](vrmx-a/VRMX-A.md#53-the-characters-details-and-origin); for items, [item core §8](shared/ITEM.md#8-licence-and-origin), which [VRMX-W §11](vrmx-w/VRMX-W.md#11-licence-and-origin) and [VRMX-I §11](vrmx-i/VRMX-I.md#11-licence-and-origin) cite |
@@ -51,7 +51,7 @@ See [OPEN-ISSUES §6](OPEN-ISSUES.md#6-the-vrmx-family). V1–V3 were decided on
 item, VRMX-W is a VRMX-I with an equip section, and both are written on one shared item core (VRMX-I I20–I22,
 VRMX-W W30–W31). They are written into [`shared/ITEM.md`](shared/ITEM.md) 0.1, VRMX-I 0.3 and VRMX-W 0.18, with how
 they are carried out was accepted the same day (IC1–IC5, I23–I25, W32–W34). The schemas, checker and fixtures follow
-them. V4, V5 and a scene-only flag for a `.vrmxw` (VRMX-I Q10) are open.
+them. V4 has a proposal (VRMX-I I29); V5 and a scene-only flag for a `.vrmxw` (VRMX-I Q10) are open.
 
 ## 4. Next revision
 

@@ -2,9 +2,10 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.4 (2026-12-22), a proposal for review as a whole; how it carries out I20–I22 was accepted by the operator on 2026-12-02 (I23–I25). 0.4 fills three
+**Status:** draft 0.5 (2026-12-22), a proposal for review as a whole; how it carries out I20–I22 was accepted by the operator on 2026-12-02 (I23–I25). 0.5 gives a
+`.vrmxi` its MIME type and type identifier (§3), which VRMX Studio needed to open one from the Finder (I29, proposed for review). 0.4 filled three
 gaps in taking (§9) that the VRMX Engine met when it moved to 0.3: a character without a closet, a state her own copy of the item lacks, and what a saved game keeps
-(I26–I28, proposed for review). No file changes: every 0.3 file is a 0.4 file. 0.3 rewrote the draft on the item core: VRMX-I is the
+(I26–I28, proposed for review). Neither changes any file: every 0.3 file is a 0.5 file. 0.3 rewrote the draft on the item core: VRMX-I is the
 general item, and a VRMX-W is a VRMX-I with an equip section (I20–I22, decided by the operator). What the item core
 now says is cited, not repeated; `takeable` and the embedded wearable are withdrawn, and taking is rewritten (§9).
 0.2 added the KHR form of each joint (§6.1). Proposed as **game item format version 1**, which has not been released.
@@ -27,7 +28,7 @@ lies on a counter, is taken, and goes into the closet as it is (VRMX-W §5.6, §
 
 **Decided** (§15): VRMX-I is specified here (I1, 2026-11-17). On 2026-12-02 the operator decided that VRMX-I is the
 general item, that a VRMX-W is a VRMX-I with an equip section, and that both are written on one core (I20–I22). That
-supersedes the embedded wearable (I2, AB-D-0252) and withdraws I13–I15; the operator also accepted how this draft carries that out (I23–I25). I3–I19 and I26–I28 are proposed by this draft,
+supersedes the embedded wearable (I2, AB-D-0252) and withdraws I13–I15; the operator also accepted how this draft carries that out (I23–I25). I3–I19 and I26–I29 are proposed by this draft,
 for review. The open questions are in §16.
 
 ---
@@ -94,7 +95,14 @@ StoreroomDoor.vrmxi
 
 - **No item embeds another.** A `.vrmxi` holds no `.vrmxw` and no `.vrmxi` (I21). Draft 0.2's
   `wearable.vrmxw` entry is withdrawn; a file that has one is brought in by §10.
-- **File identity.** A `.vrmxi` has no MIME type or type identifier yet (OPEN-ISSUES §6, V4).
+- **File identity** (I29), as for a `.vrmxw` (VRMX-W §3):
+
+  | File | MIME type | Uniform Type Identifier | Conforms to | Extension |
+  |---|---|---|---|---|
+  | `.vrmxi` | `application/vnd.xocialize.vrmxi+zip` | `com.xocialize.vrmxi` | `public.zip-archive` | `vrmxi` |
+
+  The MIME type is to be registered with IANA once the format leaves draft, and is used as if registered until then
+  (VRMX-A §3.6).
 
 ## 4. Manifest (`vrmxi.json`)
 
@@ -684,6 +692,7 @@ and the fixtures follow 0.3 (§13).
 | **I26** | Where does a `.vrmxw` go when the character taking it has no closet? | In the game's own inventory, as a `.vrmxi` does (§9 rule 7). A sword on a counter can be picked up by any character. | Taking is refused, and the item stays where it lies. |
 | **I27** | In which state is an item put on when the closet keeps its own copy, and that copy has no state of the name `to` gives? | In that copy's default state, as `CLOSET.md` §5.11 falls back when a revision drops a state (§9 rule 4). | It is added or kept, and not put on. |
 | **I28** | What does a saved game keep of a taken item? | That it was taken, worn or not, when the game doesn't write the character's file back (§9 rule 3). Recording only what is worn loses an item taken and put away. | Leave it to the game: say nothing. |
+| **I29** | How is a `.vrmxi` identified to an operating system and on the web? | As its siblings are: the MIME type `application/vnd.xocialize.vrmxi+zip` and the type identifier `com.xocialize.vrmxi`, a kind of ZIP archive (§3; OPEN-ISSUES V4). An app that shows items declares it and is offered for them. | Leave it a plain ZIP: a double click then unpacks an item instead of opening it. |
 
 ## 16. Open questions
 
