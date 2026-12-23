@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.46 (2026-12-22). 0.46: W53 accepted by the operator and in force, the same day, with a top made to
+**Status:** draft 0.47 (2026-12-22). 0.47: a robe or an apron made to swing keeps still over a dress or a skirt that does
+not (W54, accepted by the operator and in force, the same day; FITTING.md §5.8 rule 8); no file changes. 0.46: W53 accepted by the operator and in force, the same day, with a top made to
 go over a top added to what it covers; no file changes. 0.45 proposed that what is worn over a garment with no source is
 built over that garment's mesh, in place of staying as it was made (§7; W53, W53a to W53e; FITTING.md §5.8 rule 7). 0.44 (2026-12-17): W52 accepted by the operator as written and in force, the same day; no file
 changes (the values are a recipe's, FITTING.md §5.8). 0.43 proposed three optional outfit-recipe values for a robe, a front opening that
@@ -955,6 +956,7 @@ source the builder can read, so by W40 everything over it stayed as it was made:
 | W53c | A top without a source: worn in or out? | **Worn in**, so a skirt is built over it. The format gains nothing | an optional `fit.tuck: "out"`, which leaves the skirt as made; or skirts left out of W53 |
 | W53d | How thick is its cloth? | Middling, 0.5 on the outfit recipe's scale, for every such garment | an optional thickness in the manifest |
 | W53e | What stays as W40 has it? | **A tail** (tried, and not cleared); a top over a skirt or trousers without a source, whether worn out or made to go over a top (not tried); anything whose vertices and triangles would change | a tail too, once the builder can find the opening in a mesh that doesn't name its parts |
+| W54 | Does a robe or an apron made to swing go on swinging over a dress or a skirt that does not? (found in a walk in Studio, 2026-12-22; proposed and accepted by the operator the same day, in force) | **No.** None of its cloth then hangs from its own bones, as when the two are made together, whether the dress or skirt is known by its source or by its mesh (FITTING.md §5.8 rule 8). It keeps its bones, and swings as before on its own, over other garments, and over a dress or a skirt that swings. No file change | it goes on swinging, and the two part in a walk, as before |
 
 **Measured** 2026-12-22 for the proposal, in a script beside the reference library, with the builder's own push: garments sewn from flat
 patterns and draped, under the builder's, on Spec and on thin, heavy and tall bodies. The share is of the upper garment's vertices
@@ -1003,9 +1005,9 @@ any vertex was moved to clear.
 - **A walk with the springs running** (2026-12-22, in Studio): a robe made to swing, over a wide dress that does not,
   let up to 22 % of the dress show through. Two causes. Over a mesh the robe was only cleared, 3 mm off, where over a dress
   with its source it is swept 24 mm outside. And one of the two swung and the other did not. The reference library has
-  both answers on a branch: the same room over a mesh, and a robe or an apron that keeps still over a dress or a skirt
-  that does not swing. After: 0 to 0.3 % over a whole stride. The second departs from FITTING.md §5.8 rule 8, which has the
-  item part from the cloth and the fit report say so; the change to that rule is **proposed there, not in force**.
+  an answer to both: the same room over a mesh, and a robe or an apron that keeps still over a dress or a skirt
+  that does not swing. After: 0 to 0.3 % over a whole stride. The second changed FITTING.md §5.8 rule 8, which had the
+  item part from the cloth and the fit report say so (W54).
 - **Characters made before draw differently** where they wear a garment without a source under one of these.
 
 **Open:** whether a `.vrmxw` may say it lies in a scene but never enters a closet (VRMX-I §16, Q10;

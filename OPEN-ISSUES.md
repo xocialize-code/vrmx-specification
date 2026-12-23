@@ -162,6 +162,7 @@ force:**
 | | Question | Decided | Where |
 |---|---|---|---|
 | **W53, W53a–e** | What is worn over a garment that keeps no source? | It is built over that garment's mesh as fitted to the body: an outer garment, an accessory, a skirt, and a top made to go over a top. A source that does not build its model counts as none. A tail, and a top over a skirt or trousers without a source, stay as they were made | VRMX-W §7, §15; FITTING.md §5.8 rule 7, §12.17 |
+| **W54** | Does a robe or an apron made to swing go on swinging over a dress or a skirt that does not? | No: it keeps still there, as when the two are made together, and keeps its bones. Accepted by the operator the same day, in force | VRMX-W §15; FITTING.md §5.8 rule 8, §12.18 |
 
 **Proposed 2026-12-17 for review, and accepted by the operator as written the same day; in force** (from the
 operator's decision of that day that underwear and swimwear are one kind of clothing, made alike, the look saying

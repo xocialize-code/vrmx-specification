@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.28 (2026-12-22): in force, with VRMX-W W53, accepted by the operator the same day: what lies over a
+**Status:** version 0.29 (2026-12-22): a robe or an apron made to swing keeps still over a dress or a skirt that does
+not swing (§5.8 rule 8; VRMX-W W54, accepted by the operator the same day, in force). 0.28 (2026-12-22): in force, with VRMX-W W53, accepted by the operator the same day: what lies over a
 garment with no source is built over that garment's mesh as fitted, in place of staying as it was made (§5.8 rule 7); a
 top made to go over a top was added on acceptance. 0.27 proposed it. 0.26 (2026-12-17): an item in `inner` (underwear and swimwear) is fitted first and lies under
 every other garment (§5.5, §5.8; VRMX-A D51c and D51d, accepted by the operator as written the same day). 0.25
@@ -614,10 +615,10 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
    eight swinging garments stays where it was built (0.00 mm, springs running). An outer garment or an accessory
    built over a dress or a skirt (rule 7) keeps the bones it was made with: where the cloth now under it swings
    otherwise than the cloth it was made over, the two part in a walk, and the fit report says so.
-   **Proposed 2026-12-22, not in force:** where the dress or skirt now under it does not swing at all, by its source or
-   by its mesh, none of the item's cloth hangs from its own bones, as when the two are made together; it keeps the bones.
-   Nothing in a file changes. (Alternative: leave it to part, as now. Measured on a wide dress in a walk: up to 22 % of
-   the dress showed through a swinging robe, 0 to 0.3 % with the proposal.)
+   But where the dress or skirt now under it does not swing at all, by its source or by its mesh, none of the cloth of
+   an apron or a robe hangs from its own bones, as when the two are made together; it keeps the bones, and nothing in a
+   file changes (VRMX-W W54, accepted by the operator 2026-12-22. Measured on a wide dress in a walk: up to 22 % of the
+   dress showed through a swinging robe before, 0 to 0.3 % after).
 
    *What may be kept between draws.* Whether an item's bones are its source's, and which of the character's
    nodes they are, is read at every draw. Only the build and the pairing of parts may be kept under the item's
@@ -891,6 +892,14 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.18 Changes from version 0.28
+
+2026-12-22, accepted by the operator the same day, in force (VRMX-W W54). No file changes.
+
+| | Where | 0.28 | 0.29 |
+|---|---|---|---|
+| W54 | §5.8 rule 8 | an apron or a robe made to swing swung over any dress or skirt; where that swung otherwise the two parted in a walk, and the fit report said so | over a dress or a skirt that does not swing, it keeps still; over one that swings otherwise, as before |
 
 ## 12.17 Changes from version 0.26
 
