@@ -1,6 +1,6 @@
 # Item fixtures (VRMX-I, and VRMX-W with a world form)
 
-Test files for VRMX-I 0.3 ([`vrmx-i/VRMX-I.md`](../vrmx-i/VRMX-I.md)), on the [item core](../shared/ITEM.md): one
+Test files for VRMX-I (0.3 and 0.4: 0.4 changes no file) ([`vrmx-i/VRMX-I.md`](../vrmx-i/VRMX-I.md)), on the [item core](../shared/ITEM.md): one
 valid item of each M1 type and a plain prop, a VRMX-W with a world form ([VRMX-W §5.6](../vrmx-w/VRMX-W.md#56-the-world-form-worldglb)),
 and files a reader must refuse, each breaking one rule of [VRMX-I §13](../vrmx-i/VRMX-I.md#13-checks) or VRMX-W §13
 World form.
@@ -63,7 +63,8 @@ form has (item core §7).
 
 ## Invalid files
 
-Each breaks one rule and must be refused. Each is made from one of the valid items above, with one change, so it
+Each breaks one rule and must be refused, with one exception: `embedded-wearable.vrmxi` is never valid, but a reader may
+place it without the wearable inside it, by [VRMX-I §10](../vrmx-i/VRMX-I.md#10-bringing-things-in) (I25). Each is made from one of the valid items above, with one change, so it
 fails only for its own rule. The last column lists the codes `tools/check` reports.
 
 | File | Bytes | Breaks | Section | `tools/check` reports |

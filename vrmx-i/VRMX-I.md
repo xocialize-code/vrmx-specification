@@ -2,12 +2,14 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.3 (2026-12-02), a proposal for review as a whole; how it carries out I20–I22 was accepted by the operator the same day (I23–I25). 0.3 rewrites the draft on the item core: VRMX-I is the
+**Status:** draft 0.4 (2026-12-22), a proposal for review as a whole; how it carries out I20–I22 was accepted by the operator on 2026-12-02 (I23–I25). 0.4 fills three
+gaps in taking (§9) that the VRMX Engine met when it moved to 0.3: a character without a closet, a state her own copy of the item lacks, and what a saved game keeps
+(I26–I28, proposed for review). No file changes: every 0.3 file is a 0.4 file. 0.3 rewrote the draft on the item core: VRMX-I is the
 general item, and a VRMX-W is a VRMX-I with an equip section (I20–I22, decided by the operator). What the item core
 now says is cited, not repeated; `takeable` and the embedded wearable are withdrawn, and taking is rewritten (§9).
 0.2 added the KHR form of each joint (§6.1). Proposed as **game item format version 1**, which has not been released.
-Details are expected to change as VRMXG, the three.js game engine for these formats, is built (its M1 items
-workstream builds on this draft and its fixtures, brought in step with 0.3 the same day: §13).
+Details are expected to change as VRMXG, the three.js game engine for these formats, is built (its items
+follow this draft, and its tests read these fixtures, since 2026-12-22: §13).
 **Builds on:** [`shared/ITEM.md`](../shared/ITEM.md) (the item core), [`vrmx-w/VRMX-W.md`](../vrmx-w/VRMX-W.md)
 (the equip profile, which may carry this draft's world sections), [`vrmx-a/VRMX-A.md`](../vrmx-a/VRMX-A.md) (the
 character: its closet, §7, and its animation slots, §8), [`CLOSET.md`](../vrmx-a/CLOSET.md) (the closet protocol)
@@ -25,7 +27,7 @@ lies on a counter, is taken, and goes into the closet as it is (VRMX-W §5.6, §
 
 **Decided** (§15): VRMX-I is specified here (I1, 2026-11-17). On 2026-12-02 the operator decided that VRMX-I is the
 general item, that a VRMX-W is a VRMX-I with an equip section, and that both are written on one core (I20–I22). That
-supersedes the embedded wearable (I2, AB-D-0252) and withdraws I13–I15; the operator also accepted how this draft carries that out (I23–I25). I3–I19 are proposed by this draft,
+supersedes the embedded wearable (I2, AB-D-0252) and withdraws I13–I15; the operator also accepted how this draft carries that out (I23–I25). I3–I19 and I26–I28 are proposed by this draft,
 for review. The open questions are in §16.
 
 ---
@@ -522,14 +524,19 @@ with its rules 1 to 7 and I13 to I15: no item embeds another. A character takes 
    a spare (`CLOSET.md` §6). Either way its clips and sets come with it (VRMX-W §9, §12) and its tags
    count once it is worn.
 3. **The instance leaves the world.** The scene removes it, and a saved game records that. What the
-   item was in that game stays the game's.
+   item was in that game stays the game's. A game that doesn't write the character's file back also
+   records what was taken, worn or not, so that loading the save gives her closet back (I28).
 4. **An item already in the closet.** If the closet already holds an item with the same `id`, taking
    follows `CLOSET.md` §5.11: a newer `revision` updates it, the same or an older one leaves the
-   closet as it is. The closet holds one copy of an item (C3).
+   closet as it is. The closet holds one copy of an item (C3). Either way that copy is then put on
+   (rule 2) and the instance leaves the world (rule 3); if the copy doesn't have the state `to`
+   names, it is put on in its default state (I27).
 5. **Base.** The item names its base, Spec, as every `.vrmxw` does. If the taking character's base is
    another, the item is moved onto it first (`CLOSET.md` §5.1 step 3), or taking is refused.
 6. **Terms.** One file carries one `meta`, the item's own, into the closet. There is no second
    wrapper whose terms could differ, so draft 0.2's rule 7 has nothing left to say.
+7. **No closet.** A character may have none: a plain `.vrm`, or a game that has no closets. `take`
+   then puts the item in the game's own inventory, as it does a `.vrmxi` (I26).
 
 **Putting it back.** A `.vrmxw` copied out of a closet (`CLOSET.md`) and placed in a scene is placed
 by its world form, as it was before it was taken. One without a world form isn't placed by this
@@ -669,6 +676,15 @@ and the fixtures follow 0.3 (§13).
 | **I24** | What does taking do, now that no item embeds a wearable? | A `.vrmxi` is taken into the game's inventory only. A `.vrmxw` with a world form is added to the closet as it is, world form included, and put on in the state its `take` verb's `to` names, which replaces 0.2's `wearable.state` (§9). | A separate `takeState` key; or let a `.vrmxi` name a `.vrmxw` by `id` and hash. |
 | **I25** | What happens to items written to 0.2? | `takeable: false` is kept as an unknown key. An item with an embedded wearable is brought in as that wearable with a world form, where its terms allow editing, carrying the stricter of the two `meta`s (W23); otherwise it is placed as a `.vrmxi` with the wearable ignored, and never saved with it (§10). Version 1 was never released, so the version stays 1. | Refuse 0.2 items with a wearable; or raise the version to 2. |
 
+**Proposed 2026-12-22, for review**, from the VRMX Engine's move to 0.3. The engine works this way today
+(`vrmx-engine`, `engine/packages/closet` and `interact`).
+
+| | Question | Proposed | Alternative |
+|---|---|---|---|
+| **I26** | Where does a `.vrmxw` go when the character taking it has no closet? | In the game's own inventory, as a `.vrmxi` does (§9 rule 7). A sword on a counter can be picked up by any character. | Taking is refused, and the item stays where it lies. |
+| **I27** | In which state is an item put on when the closet keeps its own copy, and that copy has no state of the name `to` gives? | In that copy's default state, as `CLOSET.md` §5.11 falls back when a revision drops a state (§9 rule 4). | It is added or kept, and not put on. |
+| **I28** | What does a saved game keep of a taken item? | That it was taken, worn or not, when the game doesn't write the character's file back (§9 rule 3). Recording only what is worn loses an item taken and put away. | Leave it to the game: say nothing. |
+
 ## 16. Open questions
 
 | | Question | Where it stands |
@@ -682,4 +698,5 @@ and the fixtures follow 0.3 (§13).
 | **Q7** | **Where the fixtures live.** VRMX-I's fixtures are in `fixtures-vrmxi/`, with their own `expected.json` and generator, because the reference library regenerates `fixtures/` byte for byte and doesn't know VRMX-I yet. | Fold them into `fixtures/` once the library writes them (or leaves a `vrmxi/` folder alone). |
 | **Q8** | **Item-brought character clips.** Should a seat or a lever bring its own `sit` or `use` clip for characters that have none, as a wearable brings sets (VRMX-W §9)? | Not in version 1: a `.vrmxi` never enters a closet, so there is nowhere to transfer them to. A game can fall back to its own default clips. A `.vrmxw` lying in the world already brings its sets when it is taken. |
 | **Q9** | **Scale.** May a scene scale an item instance, and what happens to its joints' anchors, motors and the seat points? | Proposed: uniform scale only, everything in the item's frame scales with it, masses don't. Decide with the scene format (`.vrmxs`). |
-| **Q10** | **A scene-only flag.** Should a `.vrmxw` be able to say it may lie in a scene but never enter a closet? | Open (OPEN-ISSUES §6). Without one, an item that offers no `take` can't be taken, and a scene's instance may remove `take` (§9, §12). A flag would let a maker, not a scene, say so. |
+| **Q10** | **A scene-only flag.** Should a `.vrmxw` be able to say it may lie in a scene but never enter a closet? | Open (OPEN-ISSUES §6). Without one, an item that offers no `take` can't be taken, and a scene's instance may remove `take` (§9, §12). A flag would let a maker, not a scene, say so. The VRMX Engine's view (2026-12-22): it needs none. A maker who leaves out `take` already gets it: the engine offers nothing to press, and no other way leads from a scene into a closet. |
+| **Q11** | **Vehicles.** I18 keeps `vehicle` for when the engine reaches it. It has: the VRMX Engine drives a two-seat cart written with a `vehicle` section (chassis, wheels, suspension, grip, engine, driver's seat). | Its text for §2, §4, §8.4 and §13 is written out in the engine's repository ([`VRMXI-vehicle-proposal.md`](https://github.com/xocialize-code/vrmx-engine/blob/main/VRMXI-vehicle-proposal.md), 2026-11-19), against draft 0.1. To bring in here: that text on the item core, a schema, the checker's rows and a fixture. Until then the checker reads such a file as a reserved type with an unknown key. |
