@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check the published assets against assets/spec/bases.json: every base with a file is present (not a Git LFS
 pointer), has the listed size and SHA-256, is a VRM 1.0 GLB, and its measurements document parses and names it.
-Exactly one base is the standard. Standard library only; CI runs it on every push (.github/workflows/check.yml).
+Exactly one base is the standard. The published figures (figures.json) stand on it, each with its measurements.
+Standard library only; CI runs it on every push (.github/workflows/check.yml).
 
 usage: tools/check-assets.py [ASSETS_SPEC_DIR]
 """
@@ -52,6 +53,21 @@ for b in bases['bases']:
             check(f"{label} measurements {b['measurements']} parse", True)
         except (OSError, ValueError) as e:
             check(f"{label} measurements {b['measurements']} parse", False, str(e))
+
+figures = json.loads((root / 'figures.json').read_text())
+check('figures.json is format vrmxa-figures', figures.get('format') == 'vrmxa-figures')
+check('the figures stand on the standard Spec', figures['base']['sha256'] in {b['sha256'] for b in standard})
+ids = [f['id'] for f in figures['figures']]
+check('every figure has an id of its own, and the first is Spec as she is', len(set(ids)) == len(ids) and figures['figures'][0]['body'] == {}, ', '.join(ids))
+for f in figures['figures']:
+    label = f"{f['name']} ({f['status']})"
+    check(f'{label} leaves the head as it is', not {'headSize', 'headWidth'} & set(f['body']))
+    try:
+        m = json.loads((root / f['measurements']).read_text())
+        of = m.get('of', {})
+        check(f"{label} measurements {f['measurements']}", not f['body'] or (of.get('figure') == f['id'] and of.get('base') == figures['base']['sha256']), str(of))
+    except (OSError, ValueError, TypeError) as e:
+        check(f'{label} measurements', False, str(e))
 
 print(f"\n{len(failures)} failed" if failures else '\nall passed')
 sys.exit(1 if failures else 0)

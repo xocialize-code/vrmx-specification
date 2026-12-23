@@ -2,8 +2,10 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.55 (2026-12-17). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed. 0.55: underwear and swimwear in force
+**Status:** draft 0.56 (2026-12-23). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.56: Spec is published in three figures,
+the android, Spec-F and Spec-M (§5.1, D52, which replaces D14); the two new ones are shapes of Spec and not bases of their
+own, so no item and no character changes; `body` gains three sliders (EDITS.md §4). 0.55: underwear and swimwear in force
 (D51a to D51f accepted by the operator as written, the same day): the slot `inner` (§7.2), in the schemas, the closet
 protocol (CLOSET.md 0.12) and the fitting order (FITTING.md 0.26). 0.54 records the operator's decision
 that underwear and swimwear are one kind of clothing, made alike, with the look saying which (D51), and proposes
@@ -380,10 +382,18 @@ Both are UUIDs.
   specification in `assets/spec/`.
 - The manifest names the base by `name` and `sha256`. `assets/spec/bases.json` lists every
   published Spec with its hash and status, with `spec.measurements.json` beside it (FITTING.md §4.2).
-- **Spec is a baseline for measurement, and nothing more.** It exists so that every body and every
-  item is described against the same figure. The specification provides no male or female
-  versions of it: an editor app offers those as it sees fit, as edits on Spec like any other
-  body (D14).
+- **Spec is the baseline for measurement.** It exists so that every body and every item is described
+  against the same figure.
+- **Three figures are published** (D52): **Spec**, the android; **Spec-F**, female; and **Spec-M**, male.
+  `assets/spec/figures.json` lists them. Spec-F and Spec-M are *shapes* of Spec: values of the edit
+  document's `body` (EDITS.md §4), with the measurements that come out beside them.
+  - They are not bases. A character on Spec-F names Spec as its base and holds the values in its
+    `body`; an item is always made on Spec, and is fitted to them like to any other body (FITTING.md).
+  - All three have the same head, mesh, skeleton, materials and expressions: neither figure uses a
+    head slider.
+  - A figure is a starting point. An app may offer others, and a user may change every slider after.
+  - `status` is `standard`, `provisional` (its values may still change: Spec-M today) or `retired`.
+    A character keeps the values it was saved with, whatever becomes of the figure.
 - **Spec is gender-neutral.** The first Spec was a VRoid female figure. The standard Spec, adopted
   on 2026-11-13 (D10), is that model with its shape modified: the skeleton, mesh layout, materials,
   face shapes and expressions are the same, so the edit document keeps its keys. Against the first
@@ -506,7 +516,7 @@ closet items.*
 | Part | Stored as | Notes |
 |---|---|---|
 | Face, eyes, head shape, colours | `appearance/edits.json` → `face` | edit document version 7, as it is today (`EDITS.md`) |
-| Body shape | `appearance/edits.json` → `body` | the 17 Body page sliders |
+| Body shape | `appearance/edits.json` → `body` | the 20 Body page sliders |
 | Drawn hair | `appearance/edits.json` → `hairDesign` | strokes in head space |
 | Hair pieces | `appearance/hair/hair-<id>.vrmxw` | listed in `closet.json`; the one worn is its `hair` key (§7.4) |
 | **Layers** | the documents below; pictures in `appearance/layers/` and `appearance/baked/` | one definition for every layered document, §6.0 |
@@ -1922,7 +1932,7 @@ at whichever level it implements. One that writes bundles writes them to this sp
 | **D9** | Encrypt memory at rest? | Superseded by D15: memory is not in the bundle, so each app stores and protects it as it sees fit. |
 | **D10** | The gender-neutral base. | Adopted 2026-11-13: the first Spec with its shape modified, in `assets/spec/spec.vrm`. It carries the same licence terms as the Twist sample: the VRM Public License 1.0 with the same usage flags (§5.1). |
 | **D12** | What form do closet items take, and where is their fit kept? | Always `.vrmxw` (decided 2026-11-14). An item is always based on Spec and what it holds is internal to that. The optional fine-tuning of an item on this body is stored in the bundle, in `closet.json`, because it is specific to this character (§7.1, §7.5). The bundle may also store an item's fitted shape for this body, as a cache for closet-compliant apps; kept for now and to be revisited once apps are in development (§7.5). Items are identified by `id`. |
-| **D14** | Male and female versions of Spec? | None in the specification (decided 2026-11-14). `spec.vrm` is provided only as the baseline for measurements. Male and female figures are left to the editor apps. |
+| **D14** | Male and female versions of Spec? | **Replaced by D52 on 2026-12-23.** Until then: none in the specification (decided 2026-11-14). `spec.vrm` is provided only as the baseline for measurements. Male and female figures are left to the editor apps. |
 | **D13** | Who may change what a character wears? | Only an app that implements the fitting code (decided 2026-11-14, closing open issue G1). Any app may read a closet and add to it. Formalised as the closet protocol, `CLOSET.md`. `avatar.vrm` is therefore never left out of date. This holds for game engines: an item equipped in a game is fitted like any closet item and becomes part of the closet. |
 | **D15** | Does memory travel? | No (decided 2026-11-14, reversing the earlier drafts). It is too sensitive to move with a file. Each app keeps its own, linked by the character's `id` (§11). |
 | **D16** | One identifier or two? | Two: `id` for the character and `fileId` for the file. Different files of one character share the `id`; a clone gets a new one; an `id` can be regenerated (§4.1). |
@@ -2074,6 +2084,27 @@ in construction", and "let textures decide if they are swimwear or underwear")
 | D51d | What lies over what among items built again from their sources (FITTING.md §5.8): an item in `inner` lies under every other garment, whenever it was put on, as legwear under a skirt does | the list's order decides |
 | D51e | Putting on (CLOSET.md §5.2): an item put on in `inner` takes off only what it clashes with in `inner` (D51b); an item put on in another slot takes nothing off `inner` | a one-piece put on (a dress) takes the `inner` items off, as it takes `bottoms` |
 | D51f | Items made before are left as they are: none is in `inner`. A reader made before this reads a closet with an item in `inner` as an error, as D48a says for `legwear` | none: a new slot cannot be added without older readers refusing it |
+
+**Decided 2026-12-23 by the operator** (so that sewing patterns made elsewhere fit better: "I would be ok with spec
+(android) spec-f (Female) and spec-m (Male)", and "It would be important to retain the head style since we are anime
+first in our apps")
+
+| | Decision | Outcome |
+|---|---|---|
+| **D52** | Male and female figures of Spec? (D14 again) | Yes: Spec, Spec-F and Spec-M (§5.1), all with Spec's head. How they are made and written is D52a–f below |
+
+**Ours, in force since 0.56, open to review** (how D52 is written. The operator, the same day: "You are authorized to
+proceed for any changes recommended for garments to our spec", and "We can also decide on defaults based on fit
+findings". Each has the alternative named)
+
+| | What we chose | Alternative |
+|---|---|---|
+| D52a | Spec-F and Spec-M are shapes of Spec, written as `body` values, not bases. Every item stays based on Spec (D12), no item is made three times, and a character can go from one figure to another | a base of its own for each, with its own SHA-256: a body modelled freely, but every item belongs to one figure, or has to be moved between them |
+| D52b | Three new sliders: Upper Body Length, Chest Size, Hip Size; and Waist Size to 2. No older slider reaches those shapes: Spec's back is 26.5 cm from neck to waist where a figure of her size that patterns are drawn for has 31.8, and Waist Length at its end gives 27.3 | leave the sliders and accept the nearest figure they reach. Sewn on that, a close-fitting pattern was strained as much as on Spec, or more |
+| D52c | Spec-F has the proportions of a published female figure at 0.866 of its size, but keeps Spec's legs, which are longer. The operator chose the legs. Her upper body's length is what makes such patterns sit better; her hips follow the figure and made no difference to the fit. | legs as short as the figure's: 160 cm tall instead of 167 |
+| D52d | Spec-M is `provisional`. His chest, waist and hips are those of a published male figure at the same 0.866; his lengths, neck and arms are our estimate | hold him back until a male figure with all its measurements is at hand |
+| D52e | The figures' values and measurements are one list, `assets/spec/figures.json` (`vrmxa-figures`, version 1), apart from `bases.json` | a `figures` key in `bases.json`, which older readers would skip |
+| D52f | The edit document stays version 7 (EDITS.md §1). An older editor ignores the three keys, reports them, and shows his Waist Size as 1; `avatar.vrm` shows the right body everywhere | version 8, and an older editor opens such a character without any of its edits |
 
 **Proposed for review** (how D42 is written; each has the alternative named)
 

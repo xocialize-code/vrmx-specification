@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xocialize-code/vrmxa-spec/raw/main/schemas/vrmxa-figures.schema.json",
+  "title": "The published figures (assets/spec/figures.json), format vrmxa-figures version 1",
+  "description": "VRMX-A §5.1, D52: Spec and the shapes of her that are published under a name. A figure is a set of `body` values of the edit document (EDITS.md §4) on the base named here; it is not a base of its own.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "base",
+    "figures"
+  ],
+  "properties": {
+    "format": {
+      "const": "vrmxa-figures"
+    },
+    "version": {
+      "const": 1
+    },
+    "base": {
+      "type": "object",
+      "required": [
+        "name",
+        "sha256"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "defs.schema.json#/$defs/sha256"
+        }
+      }
+    },
+    "figures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status",
+          "body"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "standard",
+              "provisional",
+              "retired"
+            ]
+          },
+          "adopted": {
+            "type": "string"
+          },
+          "body": {
+            "$ref": "vrmxa-edits.schema.json#/properties/body"
+          },
+          "measurements": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

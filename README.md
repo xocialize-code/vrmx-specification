@@ -53,7 +53,7 @@ proven they will be hardened and versioned together.
 | [`fixtures/`](fixtures/), [`fixtures-vrmxi/`](fixtures-vrmxi/) | test files, valid and invalid, for characters, worn items and world items |
 | [`conformance/`](conformance/) | the conformance kit: inputs, operations and expected results |
 | [`tools/`](tools/) | the checker (`tools/check`, Node), the asset check, the VRMX-I fixture generator and the eye-mesh tool |
-| [`assets/spec/`](assets/spec/) | the base model Spec, its measurements and the list of bases |
+| [`assets/spec/`](assets/spec/) | the base model Spec, its measurements, the list of bases, and the figures Spec-F and Spec-M |
 
 Model files are kept in Git LFS (`.gitattributes`). Install it before cloning (`git lfs install`).
 

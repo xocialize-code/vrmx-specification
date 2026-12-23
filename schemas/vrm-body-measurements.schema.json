@@ -169,6 +169,10 @@
             }
           ]
         },
+        "figure": {
+          "type": "string",
+          "x-rule": "a published figure's own measurements name the figure (VRMX-A §5.1, D52)"
+        },
         "edits": {
           "anyOf": [
             {

@@ -2,7 +2,7 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 7, as the editor implements it today (2026-11-13; §5's key clarified, and §3.1, §3.2, §3.7 and §6 settled from building the reference library, 2026-11-16; §3.2 and §3.7 clarified for layered skin, 2026-11-18, without a version raise; §3.2, §3.4, §3.7, §4 and §6 restated on this format's own grounds, 2026-11-26 (VRMX-A D38), without a version raise; §3.5 says a worn hair piece moves with the head, 2026-12-05 (VRMX-W W35), without a version raise: the document is unchanged; §3.7 says how the blush is written into a VRM, 2026-12-06 (VRMX-A D45), likewise; §4's Bust Size reaches 1.5, half again past its old top, at the operator's request, 2026-12-17, without a version raise (§1)). This is a description of a
+**Status:** version 7, as the editor implements it today (2026-11-13; §5's key clarified, and §3.1, §3.2, §3.7 and §6 settled from building the reference library, 2026-11-16; §3.2 and §3.7 clarified for layered skin, 2026-11-18, without a version raise; §3.2, §3.4, §3.7, §4 and §6 restated on this format's own grounds, 2026-11-26 (VRMX-A D38), without a version raise; §3.5 says a worn hair piece moves with the head, 2026-12-05 (VRMX-W W35), without a version raise: the document is unchanged; §3.7 says how the blush is written into a VRM, 2026-12-06 (VRMX-A D45), likewise; §4's Bust Size reaches 1.5, half again past its old top, at the operator's request, 2026-12-17, without a version raise (§1); §4 gains Upper Body Length, Chest Size and Hip Size, and Waist Size reaches 2, for the published figures Spec-F and Spec-M, 2026-12-23 (VRMX-A D52), without a version raise (§1)). This is a description of a
 working format, brought into the repository so the VRMX-A draft no longer depends on a document
 outside it. §7 lists what changed on the way in; everything else is the wording of the bundle
 version 3 specification.
@@ -29,7 +29,7 @@ The document has its own version, separate from the bundle's. Current: **7**.
   apply wrongly. Adding new optional keys that older readers can safely ignore doesn't need a raise.
 - Nor does widening a value's range: an older reader clamps a value past its old end to that end, the
   nearest it can show, and says so, where a raise would make it open the character without any of
-  its edits. (Bust Size, 2026-12-17: from −1 … 1 to −1 … 1.5; a reader made before shows 1.5 as 1.)
+  its edits. (Bust Size, 2026-12-17: from −1 … 1 to −1 … 1.5; a reader made before shows 1.5 as 1. Waist Size, 2026-12-23: from −1 … 1 to −1 … 2.)
 
 | Version | Adds |
 |---|---|
@@ -228,7 +228,7 @@ is drawn as the first layer of the skin's band 3: above the tone, below make-up 
 Version 3 adds `body` (the Body page) and moves Head Size there: a version 1 or 2 `face.bones.head`
 scale `s` reads as `body.headSize = (s − 1) / 0.15`.
 
-**`body`** — the Body page, each value −1 … 1 (Bust Size −1 … 1.5), 0 = the body as it came:
+**`body`** — the Body page, each value −1 … 1 (Bust Size −1 … 1.5, Waist Size −1 … 2), 0 = the body as it came:
 
 | Key | Slider | At ±1 |
 |---|---|---|
@@ -237,6 +237,8 @@ scale `s` reads as `body.headSize = (s − 1) / 0.15`.
 | `slender` | Slender | torso, upper / lower arm and leg skin ×(1 ∓ 0.14) across |
 | `headSize` | Head Size | head ×(1 ± 0.15) |
 | `headWidth` | Head Narrow / Wide | head ×(1 ± 0.12) sideways |
+| `chestLength` | Upper Body Length | the offsets of whatever hangs on the chest and the upper chest (upper chest, neck, shoulders, bust) ×(1 ± 0.4) up, the skin of both with them. The waist stays where it is |
+| `chestSize` | Chest Size | chest and upper-chest skin ×(1 ± 0.25) across. The bust keeps its own size (`bustSize`) |
 | `neckLength` | Neck Length | head offset ×(1 ± 0.4), neck skin along it |
 | `neckWidth` | Neck Width | neck skin ×(1 ± 0.25) across |
 | `shoulderWidth` | Shoulder Width | upper-arm offset ×(1 ± 0.15) sideways, shoulder skin with it |
@@ -246,7 +248,8 @@ scale `s` reads as `body.headSize = (s − 1) / 0.15`.
 | `bustY` | Bust Up / Down | those bones ±1.2 cm up |
 | `bustOpen` | Bust Open / Close | those bones ±1 cm outward |
 | `waistLength` | Waist Length | chest offset ×(1 ± 0.25) up, spine skin with it |
-| `waistSize` | Waist Size | spine skin ×(1 ± 0.18) across |
+| `waistSize` | Waist Size | spine skin ×(1 + 0.18 × the value) across: ×0.82 at −1, ×1.18 at 1, ×1.36 at 2, the top |
+| `hipSize` | Hip Size | hips skin ×(1 ± 0.15) across, upper-leg skin half as much. The legs stay where they stand |
 | `legLength` | Leg Length | lower-leg and foot offsets ×(1 ± 0.12), leg skin along it |
 | `footSize` | Foot Size | feet ×(1 ± 0.18) |
 
@@ -368,7 +371,7 @@ Ranges, from the editor's code (`params` first, then the three texture settings)
 | Blush between its three points | a canvas gradient | linear in the ellipse's units, per pixel (§3.7, 2026-11-16) |
 
 Checked against the editor's code on 2026-11-13: the version (7), the colour roles, the bone role,
-the 21 shape keys and their ranges, the six head shapes, the 17 body sliders, the five item fit
+the 21 shape keys and their ranges, the six head shapes, the 20 body sliders, the five item fit
 controls and their ranges, and the hair settings and limits all agree with this text.
 
 ## 8. Planned, not in version 7
@@ -379,4 +382,4 @@ controls and their ranges, and the hair settings and limits all agree with this 
 | The per-item automatic-fit switch | once planned here as `items[<sha256>].auto` | none: it is `fitting.auto` in the closet document (VRMX-A §7.5) |
 | Other humanoid types | The format will open to other humanoids, each with its own base, keyed off `species` (VRMX-A §5.1). The controls here are for the human base | to be decided per species: some keys will differ |
 | Drawn hair that sways in any app | each strand written as a spring chain, from `bounce` and `gravity` (§6); to be settled with the hair locks work, which already writes chains | none: the keys are unchanged; only what a writer puts in `avatar.vrm` |
-| Female and male figures | Spec is gender-neutral and is only the baseline for measurements, so every slider's 0 is the neutral figure. The specification defines no male or female presets: an editor app offers them as it sees fit, as ordinary values of the `body` sliders (VRMX-A D14). For reference, measured on Spec: Bust Size +1 gives a chest close to the first Spec's (bust 71.6 cm, underbust 53.9 cm, against 71.9 and 52.7) | none: the keys are unchanged. The amounts each slider moves were tuned on the first Spec and may need retuning |
+| Female and male figures | Spec is gender-neutral, so every slider's 0 is the neutral figure. Two more figures are published, Spec-F and Spec-M (VRMX-A §5.1, D52), as ordinary values of the `body` sliders in `assets/spec/figures.json`: an app that offers a figure writes its values into `body`, and nothing in the document says which figure it was. For reference, measured on Spec: Bust Size +1 gives a chest close to the first Spec's (bust 71.6 cm, underbust 53.9 cm, against 71.9 and 52.7) | three keys added and one range widened (§4, 2026-12-23). The amounts of the older sliders were tuned on the first Spec and may need retuning |

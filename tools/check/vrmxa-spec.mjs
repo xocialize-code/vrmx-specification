@@ -107,7 +107,8 @@ if (command === 'schemas') {
   for (const f of Object.keys(schemas)) {
     try { S.check({}, f); rows.push({ file: f, ok: true }); } catch (e) { rows.push({ file: f, ok: false, error: e.message }); }
   }
-  for (const [file, schema] of [['assets/spec/bases.json', 'vrmxa-bases.schema.json'], ['assets/spec/spec.measurements.json', 'vrm-body-measurements.schema.json']]) {
+  for (const [file, schema] of [['assets/spec/bases.json', 'vrmxa-bases.schema.json'], ['assets/spec/spec.measurements.json', 'vrm-body-measurements.schema.json'],
+    ['assets/spec/figures.json', 'vrmxa-figures.schema.json'], ['assets/spec/spec-f.measurements.json', 'vrm-body-measurements.schema.json'], ['assets/spec/spec-m.measurements.json', 'vrm-body-measurements.schema.json']]) {
     const P = S.check(JSON.parse(readFileSync(join(REPO, file), 'utf8')), schema, { where: file });
     rows.push({ file, ok: !P.length, problems: P });
   }

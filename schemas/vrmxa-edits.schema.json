@@ -321,6 +321,12 @@
             "headWidth": {
               "$ref": "#/$defs/signed"
             },
+            "chestLength": {
+              "$ref": "#/$defs/signed"
+            },
+            "chestSize": {
+              "$ref": "#/$defs/signed"
+            },
             "neckLength": {
               "$ref": "#/$defs/signed"
             },
@@ -351,6 +357,11 @@
               "$ref": "#/$defs/signed"
             },
             "waistSize": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 2
+            },
+            "hipSize": {
               "$ref": "#/$defs/signed"
             },
             "legLength": {
@@ -362,7 +373,7 @@
           },
           "x-severity": "warning",
           "x-section": "EDITS §4",
-          "x-rule": "body holds the Body page's 17 sliders, each −1 to 1 (clamped)"
+          "x-rule": "body holds the Body page's 20 sliders, each −1 to 1, bustSize to 1.5 and waistSize to 2 (clamped)"
         },
         {
           "propertyNames": {
@@ -372,6 +383,8 @@
               "slender",
               "headSize",
               "headWidth",
+              "chestLength",
+              "chestSize",
               "neckLength",
               "neckWidth",
               "shoulderWidth",
@@ -382,6 +395,7 @@
               "bustOpen",
               "waistLength",
               "waistSize",
+              "hipSize",
               "legLength",
               "footSize"
             ]

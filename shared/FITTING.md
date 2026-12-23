@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.29 (2026-12-22): a robe or an apron made to swing keeps still over a dress or a skirt that does
+**Status:** version 0.30 (2026-12-23): §4.3 measures the sliders and figures added with VRMX-A D52 (Spec-F and Spec-M);
+the method is unchanged. 0.29 (2026-12-22): a robe or an apron made to swing keeps still over a dress or a skirt that does
 not swing (§5.8 rule 8; VRMX-W W54, accepted by the operator the same day, in force). 0.28 (2026-12-22): in force, with VRMX-W W53, accepted by the operator the same day: what lies over a
 garment with no source is built over that garment's mesh as fitted, in place of staying as it was made (§5.8 rule 7); a
 top made to go over a top was added on acceptance. 0.27 proposed it. 0.26 (2026-12-17): an item in `inner` (underwear and swimwear) is fitted first and lies under
@@ -207,7 +208,7 @@ Female / Male Physique at +1.
 
 ### 4.3 What Body page edits do to Spec's measurements
 
-Each body was made with one slider at its end, written into the mesh, then measured the same way. Girths and
+Each body was made with one slider at its end (the last two are the published figures, VRMX-A §5.1), written into the mesh, then measured the same way. Girths and
 heights are in cm.
 
 | Body | Bust | Underbust | Waist | Hip | Thigh | Shoulder breadth | Stature | Crotch height |
@@ -221,6 +222,15 @@ heights are in cm.
 | Slender +1 | 61.7 | 47.4 | 44.8 | 71.1 | 39.5 | 17.8 | 157.5 | 80.1 |
 | Shoulder Width +1 | 69.5 | 58.8 | 51.0 | 77.1 | 44.8 | 21.7 | 157.8 | 80.1 |
 | Leg Length +1 | 67.5 | 58.6 | 51.0 | 77.1 | 44.9 | 19.5 | 167.0 | 89.3 |
+| Waist Size +2 | 67.5 | 59.2 | 54.8 | 77.1 | 44.8 | 19.5 | 157.8 | 80.1 |
+| Upper Body Length +1 | 67.6 | 65.7 | 51.2 | 77.1 | 44.8 | 19.8 | 167.3 | 80.1 |
+| Upper Body Length −1 | 68.9 | 51.1 | 50.8 | 77.1 | 44.8 | 19.4 | 148.3 | 80.1 |
+| Chest Size +1 | 78.0 | 65.0 | 57.8 | 77.1 | 44.8 | 20.5 | 157.8 | 80.1 |
+| Chest Size −1 | 58.1 | 46.2 | 41.8 | 77.1 | 44.8 | 19.0 | 157.8 | 80.1 |
+| Hip Size +1 | 67.5 | 58.6 | 51.9 | 82.6 | 48.1 | 19.5 | 157.8 | 80.1 |
+| Hip Size −1 | 67.5 | 58.6 | 49.9 | 72.9 | 41.5 | 19.5 | 157.8 | 80.1 |
+| **Spec-F** | 69.8 | 57.1 | 53.1 | 82.5 | 48.6 | 20.4 | 167.3 | 80.1 |
+| **Spec-M** | 84.0 | 82.7 | 70.0 | 79.9 | 47.7 | 23.7 | 169.1 | 82.4 |
 
 - Bust Size +1 changes the bust by +6 % while bones stay put, and moves the bust and underbust
   stations 3 cm down. A bone-following garment can't fit that; a measured fit can.

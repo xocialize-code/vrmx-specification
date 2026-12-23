@@ -17,9 +17,8 @@ and testing. This is the third Spec:
 Spec is the base for **humans**, the only humanoid type defined so far. Other types will each
 have a base of their own, listed in `bases.json` by `species` (VRMX-A §5.1).
 
-Spec is provided **only as the baseline for measurements**: the one figure every body and every
-item is described against. There are no male or female versions of it here. Editor apps offer
-those as they see fit, as edits on Spec.
+Spec is **the baseline for measurements**: the one figure every body and every item is described
+against. A female and a male figure are published beside it, as shapes of it. See "The figures" below.
 
 ## Files
 
@@ -28,6 +27,8 @@ those as they see fit, as edits on Spec.
 | `spec.vrm` | the base model: VRM 1.0, made in VRoid Studio 2.13.0 with eye meshes from a 2.16.0 export, 54 humanoid bones, 14 expressions |
 | `spec.measurements.json` | its body measurements (`vrm-body-measurements`, version 1) |
 | `bases.json` | the list of bases by name, humanoid type (`species`), status and SHA-256, including retired ones |
+| `figures.json` | Spec, Spec-F and Spec-M: the `body` values that make each of them from Spec, and their status |
+| `spec-f.measurements.json`, `spec-m.measurements.json` | the measurements of the two figures |
 | `eye-meshes-expressions.png`, `eye-meshes-coverage.png` | the second and third Spec side by side in a browser |
 | `eye-meshes-build-report.json` | the numbers from building the third Spec |
 | [`TEXTURES.md`](TEXTURES.md), `spec-textures.png` | Spec's 16 textures: what each does, and which parts are VRM's and which VRoid Studio's |
@@ -148,10 +149,40 @@ for the third Spec on 2026-11-16: every number is identical to the second Spec's
 not change. The measurer was
 checked first: run on the first Spec, it reproduced that model's measurements exactly.
 
+## The figures
+
+Spec is published in three figures (VRMX-A §5.1, D52): **Spec**, the android; **Spec-F**, female; **Spec-M**, male. The
+last two are Spec with `body` values of the edit document (EDITS.md §4), so they have her head, mesh, skeleton and
+materials, and there is no model file for them. Every item stays based on Spec.
+
+| cm | Spec | Spec-F | Spec-M |
+|---|---|---|---|
+| Stature | 157.8 | 167.3 | 169.1 |
+| Back, neck to waist | 26.5 | 32.0 | 35.0 |
+| Crotch height | 80.1 | 80.1 | 82.4 |
+| Bust or chest | 67.5 | 69.8 | 84.0 |
+| Under the bust | 58.6 | 57.1 | 82.7 |
+| Waist | 51.0 | 53.1 | 70.0 |
+| Hip | 77.1 | 82.5 | 79.9 |
+| Thigh | 44.8 | 48.6 | 47.7 |
+| Shoulder joints | 22.7 | 23.8 | 26.5 |
+
+- **They were made so that sewing patterns drawn for an adult fit better.** Spec's upper body is short for that: a
+  pattern scaled to her girths is about 5 cm too long in the back.
+- **Spec-F** has the proportions of a published female figure that patterns are drawn for, at 0.866 of its size: within
+  1 cm in all but two of the measurements compared: her knee is 1.8 cm thinner and her calf 1.4 cm thicker. Her legs
+  are Spec's, 7 cm longer than that figure's.
+- **What it does for a garment.** A close-fitting garment drawn for that figure had 54 places in 100 stretched by more
+  than 5 % on Spec-F, against 63 on Spec, over 15 runs each (standard errors 1.9 and 1.5). Without her longer upper body
+  it was no better than on Spec. A loose one showed no difference. 24 garments drawn for a stockier average body fitted her no better than Spec.
+- **Spec-M is provisional.** His chest, waist and hips are a published male figure's at the same 0.866. The lengths of
+  his upper body, his neck and his arms are an estimate, and no garment drawn for a man has been tried on him.
+- The measurements were made with the reference library (`scripts/measure-figures.mjs` in `vrmx-core`), as Spec's were.
+
 ## If the base changes again
 
 - the SHA-256 changes, so it is a different base (FITTING.md, A1);
-- `spec.measurements.json` is measured again;
+- `spec.measurements.json` is measured again, and so are the figures, whose values may need fitting again;
 - items are refitted to the new shape;
 - `bases.json` gets a new entry, and the old one stays listed as `retired` so older files can still
   be recognised.
