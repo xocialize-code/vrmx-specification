@@ -6,7 +6,7 @@
   "type": "module",
   "license": "MIT",
   "bin": { "vrmxa-spec": "./vrmxa-spec.mjs" },
-  "scripts": { "test": "node vrmxa-spec.mjs fixtures && node vrmxa-spec.mjs fixtures --dir ../../fixtures-vrmxi && node vrmxa-spec.mjs schemas" },
+  "scripts": { "test": "node vrmxa-spec.mjs fixtures && node vrmxa-spec.mjs fixtures --dir ../../fixtures-vrmxi && node vrmxa-spec.mjs fixtures --dir ../../fixtures-vrmxs && node vrmxa-spec.mjs schemas" },
   "dependencies": { "@cfworker/json-schema": "4.1.1" },
   "engines": { "node": ">=20" }
 }

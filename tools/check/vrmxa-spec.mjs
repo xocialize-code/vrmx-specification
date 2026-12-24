@@ -2,9 +2,10 @@
 // The specification's own checker, for app developers and for this repository's `check` workflow. It needs
 // Node 20 or later and one dependency (@cfworker/json-schema); it does not need the reference app.
 //
-//   node tools/check/vrmxa-spec.mjs validate <file.vrmxa|file.vrmxw|file.vrmxi|doc.json>…   container, schemas, references, item models
+//   node tools/check/vrmxa-spec.mjs validate <file.vrmxa|file.vrmxw|file.vrmxi|file.vrmxs|doc.json>…   container, schemas, references, item models
 //   node tools/check/vrmxa-spec.mjs fixtures [--dir <fixtures>]                  every fixture behaves as fixtures/expected.json says
-//                                                                                 (fixtures-vrmxi/ for the game items: --dir fixtures-vrmxi)
+//                                                                                 (fixtures-vrmxi/ for the game items: --dir fixtures-vrmxi;
+//                                                                                 fixtures-vrmxs/ for the scenes)
 //   node tools/check/vrmxa-spec.mjs schemas                                      the schemas load, and the published data files pass them
 //   node tools/check/vrmxa-spec.mjs kit                                          the conformance kit is well formed: each case's inputs
 //                                                                                 exist, its summary is known, its expected results are there
@@ -19,6 +20,7 @@ import { createChecker, specBinds } from './lib/check.js';
 import { createSchemaChecker, FORMAT_SCHEMAS } from './lib/validate.js';
 import { runConformance, SUMMARY_KINDS } from './lib/conformance.js';
 import { createGameItemChecker, VRMXI_SCHEMA } from './lib/vrmxi.js';
+import { createSceneChecker } from './lib/vrmxs.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(here, '..', '..');
@@ -39,13 +41,21 @@ const checker = createChecker({ schemas, bases, specBinds: binds });
 const gameItems = createGameItemChecker({ schemas, itemChecker: checker });
 // A .vrmxi (VRMX-I §13) by its name or its first entry; a .vrmxw through check.js and then its world form (VRMX-W §13);
 // anything else goes to the VRMX-A and VRMX-W checker.
+// a scene (VRMX-S §12) in its container or as a project's document, by its name or its first entry.
 const checkAny = (bytes, name) => {
+  if (name.endsWith('.vrmxs') || (!/\.vrmx[awi]$/.test(name) && new TextDecoder().decode(bytes.subarray(30, 40)) === 'vrmxs.json')) return checkScene(bytes, name);
   const first = bytes.length > 38 ? new TextDecoder().decode(bytes.subarray(30, 40)) : '';
   const isGameItem = name.endsWith('.vrmxi') || (!/\.vrmx[aw]$/.test(name) && first === 'vrmxi.json');
   if (isGameItem) return gameItems.checkGameItem(bytes);
   const isWearable = name.endsWith('.vrmxw') || (!/\.vrmxa$/.test(name) && first === 'vrmxw.json');
   return isWearable && first === 'vrmxw.json' ? gameItems.checkWearable(bytes) : checker.checkFile(bytes, { name });
 };
+
+const scenes = createSceneChecker({ schemas, checkInside: checkAny });
+function checkScene(bytes, name) {
+  if (bytes[0] === 0x50 && bytes[1] === 0x4b) return scenes.checkScene(bytes);
+  try { return scenes.checkDocument(JSON.parse(new TextDecoder().decode(bytes))); } catch (e) { return [{ severity: 'error', code: 'doc.json', where: name, rule: 'a scene is a container (a ZIP) or a JSON document', section: 'VRMX-S §2', message: e.message }]; }
+}
 
 const line = (p) => `  ${p.severity.padEnd(7)} ${p.code.padEnd(26)} ${p.where}\n          ${p.message}${p.section ? `\n          rule: ${p.rule} (${p.section})` : ''}`;
 const out = (obj, text) => { process.stdout.write(asJson ? `${JSON.stringify(obj, null, 2)}\n` : `${text}\n`); };
@@ -57,6 +67,7 @@ function checkPath(path) {
     let doc;
     try { doc = JSON.parse(new TextDecoder().decode(bytes)); } catch (e) { return [{ severity: 'error', code: 'doc.json', where: path, rule: 'a document is JSON', section: 'VRMXA §2 rule 3', message: e.message }]; }
     if (doc?.format === 'vrmxi') return checker.schemaChecker.check(doc, VRMXI_SCHEMA, { where: basename(path) }).map((p) => (p.code === 'schema' ? { ...p, code: 'schema.vrmxi' } : p));
+    if (doc?.format === 'vrmxs') return scenes.checkDocument(doc, { where: basename(path) });
     const file = checker.schemaChecker.schemaForFormat(doc);
     if (!file) return [{ severity: 'error', code: 'doc.format', where: path, rule: 'a document says its format', section: 'VRMXA §2 rule 3', message: `format "${doc?.format}" is not one this checker has a schema for (${Object.keys(FORMAT_SCHEMAS).join(', ')})` }];
     return checker.schemaChecker.check(doc, file, { where: basename(path) });
@@ -152,4 +163,4 @@ if (command === 'conformance') {
   process.exit(r.ok ? 0 : 1);
 }
 
-fail(2, `usage: vrmxa-spec validate <file.vrmxa|.vrmxw|.vrmxi|.json>… | fixtures [--dir <folder>] | schemas | kit | conformance <their-output-dir> [--kit <folder>] [--only id,id]   [--json]`);
+fail(2, `usage: vrmxa-spec validate <file.vrmxa|.vrmxw|.vrmxi|.vrmxs|.json>… | fixtures [--dir <folder>] | schemas | kit | conformance <their-output-dir> [--kit <folder>] [--only id,id]   [--json]`);

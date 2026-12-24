@@ -3,7 +3,7 @@
 #               pointers; sizes and SHA-256s match; each base is a VRM GLB
 #   fixtures    the JSON Schemas load and the published data files pass them; every fixture behaves as
 #               fixtures/expected.json says (valid ones pass with nothing to report, each invalid one fails for the rule
-#               it names); the game items in fixtures-vrmxi/ likewise, and they are what their generator makes; the
+#               it names); the items in fixtures-vrmxi/ and scenes in fixtures-vrmxs/ likewise, and they are what their generators make; the
 #               conformance kit's cases and expected results are well formed. tools/check only: this does
 #               not depend on the reference app.
 name: check
@@ -52,5 +52,7 @@ jobs:
         run: |
           node vrmxa-spec.mjs fixtures --dir ../../fixtures-vrmxi
           node ../make-vrmxi-fixtures/make.mjs --check
+          node vrmxa-spec.mjs fixtures --dir ../../fixtures-vrmxs
+          node ../make-vrmxs-fixtures/make.mjs --check
       - name: The conformance kit is well formed
         run: node vrmxa-spec.mjs kit

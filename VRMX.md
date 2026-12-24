@@ -12,13 +12,13 @@ text here, so each format cites VRMX.md instead of VRMX-A, is the next revision 
 | **VRMX-A** `.vrmxa` | a character | a VRM 1.0 made from the base Spec, plus deltas | holds VRMX-W items in its closet |
 | **VRMX-W** `.vrmxw` | an item worn or held | the [item core](shared/ITEM.md) with an equip section, fitted to Spec (W30); optionally a world form, `world.glb` (W32) | added to a VRMX-A by the closet protocol; with a world form, also lies in a scene and is taken as it is |
 | **VRMX-I** `.vrmxi` | an item | the [item core](shared/ITEM.md): any glTF GLB with its metadata; colliders, joints, states and verbs optional (I20) | placed in scenes; taken only into a game's inventory |
-| **VRMX-S** `.vrmxs` | a scene | a three.js scene | expected to place VRMX-I items, VRMX-W items that have a world form, and VRMX-A characters (not drafted; dashed below) |
+| **VRMX-S** `.vrmxs` | a scene | the VRMX Engine's scene document, with the files it uses | holds VRMX-I items, VRMX-W items that have a world form, and VRMX-A characters, each whole and unchanged (draft 0.1, proposed) |
 
 ```mermaid
 flowchart LR
-  S["VRMX-S scene (not drafted)"] -. "places (expected)" .-> I
-  S -. "places (expected)" .-> A["VRMX-A character"]
-  S -. "places by its world form (expected)" .-> W
+  S["VRMX-S scene"] -- "places" --> I
+  S -- "places" --> A["VRMX-A character"]
+  S -- "places by its world form" --> W
   W["VRMX-W worn item"] -- "is a VRMX-I with an equip section" --> I["VRMX-I item"]
   I -- "written on" --> Core["item core (shared/ITEM.md)"]
   A -- "closet holds" --> W
@@ -28,7 +28,7 @@ flowchart LR
 
 ## 2. Rules every format shares
 
-F1–F6 and F8 are followed today by VRMX-A, VRMX-W and VRMX-I, as the cited sections say (VRMX-W and VRMX-I through the [item core](shared/ITEM.md), which mostly cites VRMX-A). F7 is followed by VRMX-A and VRMX-W (an item's clips are `<sha12>.vrma`). F9 applies to the formats fitted to a body, VRMX-A and VRMX-W. F10–F12 are written for VRMX-A only and are **proposed** for the family. VRMX-S is expected to follow all of them once drafted.
+F1–F6 and F8 are followed today by VRMX-A, VRMX-W and VRMX-I, as the cited sections say (VRMX-W and VRMX-I through the [item core](shared/ITEM.md), which mostly cites VRMX-A). F7 is followed by VRMX-A and VRMX-W (an item's clips are `<sha12>.vrma`). F9 applies to the formats fitted to a body, VRMX-A and VRMX-W. F10–F12 are written for VRMX-A only and are **proposed** for the family. VRMX-S 0.1 follows F1 to F8, F11 and F12 (proposed); F9 doesn't apply to a scene, and what F10 means for one isn't settled.
 
 | | Rule | Written in |
 |---|---|---|
@@ -59,6 +59,6 @@ them. V4 has a proposal (VRMX-I I29); V5 and a scene-only flag for a `.vrmxw` (V
    2026-12-02. The core's keys are still written out in both schemas; a shared item-core schema is left for later.
 2. Lift F1–F12 into this document as normative text, and replace each format's copy with a citation, leaving the
    old headings in place with a pointer so existing section citations still resolve.
-3. Give VRMX-I its file identity (F3) and VRMX-S its own once drafted.
+3. ~~Give VRMX-I its file identity (F3) and VRMX-S its own once drafted.~~ Proposed: VRMX-I I29, VRMX-S S6.
 4. Bring the machine-readable files' wording in step: schema descriptions, fixture notes and checker messages still
    say VRMXA, VRMXW and VRMXI.

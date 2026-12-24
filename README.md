@@ -9,7 +9,7 @@ place for.
 | **VRMX-A** | `.vrmxa` | one character (avatar): a VRM built on the shared base Spec, with its appearance, closet, animations, voice and core persona. Carries a plain VRM 1.0 any VRM app can open | [`vrmx-a/VRMX-A.md`](vrmx-a/VRMX-A.md) | draft 0.38, bundle version 5 |
 | **VRMX-W** | `.vrmxw` | one item a character wears or holds (clothes, hair, shoes, a hat, a sword), fitted to Spec: a VRMX-I with an equip section. With a world form, the same file lies in a scene and is taken into the closet as it is | [`vrmx-w/VRMX-W.md`](vrmx-w/VRMX-W.md) | draft 0.18, version 1 |
 | **VRMX-I** | `.vrmxi` | one item: any glTF model with its metadata. Colliders, joints, states and verbs are optional, for items with behaviour (a door, a chest, a switch, a seat) | [`vrmx-i/VRMX-I.md`](vrmx-i/VRMX-I.md) | draft 0.3, a proposal |
-| **VRMX-S** | `.vrmxs` | one scene: a three.js scene with the context apps and games need (its name, ambient audio, where things are placed) | [`vrmx-s/VRMX-S.md`](vrmx-s/VRMX-S.md) | not drafted: an outline |
+| **VRMX-S** | `.vrmxs` | one scene: a place with everything that stands in it, its light, its sounds and its entrance, in one file | [`vrmx-s/VRMX-S.md`](vrmx-s/VRMX-S.md) | draft 0.1, a proposal |
 
 Rules every format shares (container, untrusted input, file identity, licences, the base, versions) are listed in
 [`VRMX.md`](VRMX.md). VRMX-I and VRMX-W are both written on one [item core](shared/ITEM.md): a `.vrmxi` is an item
@@ -44,15 +44,15 @@ proven they will be hardened and versioned together.
 | [`vrmx-a/`](vrmx-a/) | the character: [`VRMX-A.md`](vrmx-a/VRMX-A.md), the closet protocol [`CLOSET.md`](vrmx-a/CLOSET.md), the edit document [`EDITS.md`](vrmx-a/EDITS.md), and the original outline [`OUTLINE.md`](vrmx-a/OUTLINE.md) |
 | [`vrmx-w/`](vrmx-w/) | the worn item: [`VRMX-W.md`](vrmx-w/VRMX-W.md) and its outline |
 | [`vrmx-i/`](vrmx-i/) | the item and its world sections: [`VRMX-I.md`](vrmx-i/VRMX-I.md) |
-| [`vrmx-s/`](vrmx-s/) | the scene: [`VRMX-S.md`](vrmx-s/VRMX-S.md), an outline |
+| [`vrmx-s/`](vrmx-s/) | the scene: [`VRMX-S.md`](vrmx-s/VRMX-S.md) |
 | [`shared/ITEM.md`](shared/ITEM.md) | the item core: what every `.vrmxi` and `.vrmxw` shares (container, manifest basics, model, node names, tags, states, licence and origin) |
 | [`shared/FITTING.md`](shared/FITTING.md) | Spec-fit: how a body is measured and an item adjusted to it, used by VRMX-A and VRMX-W |
 | [`OPEN-ISSUES.md`](OPEN-ISSUES.md) | gaps found on review, and the family's open questions (§6) |
 | [`DEVELOPERS.md`](DEVELOPERS.md) | for app developers: reading a character and an item, what to keep, how to check your work |
 | [`schemas/`](schemas/) | JSON Schema 2020-12 for every manifest and section document |
-| [`fixtures/`](fixtures/), [`fixtures-vrmxi/`](fixtures-vrmxi/) | test files, valid and invalid, for characters, worn items and world items |
+| [`fixtures/`](fixtures/), [`fixtures-vrmxi/`](fixtures-vrmxi/), [`fixtures-vrmxs/`](fixtures-vrmxs/) | test files, valid and invalid, for characters, worn items, world items and scenes |
 | [`conformance/`](conformance/) | the conformance kit: inputs, operations and expected results |
-| [`tools/`](tools/) | the checker (`tools/check`, Node), the asset check, the VRMX-I fixture generator and the eye-mesh tool |
+| [`tools/`](tools/) | the checker (`tools/check`, Node), the asset check, the VRMX-I and VRMX-S fixture generators and the eye-mesh tool |
 | [`assets/spec/`](assets/spec/) | the base model Spec, its measurements, the list of bases, and the figures Spec-F and Spec-M |
 
 Model files are kept in Git LFS (`.gitattributes`). Install it before cloning (`git lfs install`).
@@ -65,6 +65,7 @@ cd tools/check && npm ci
 node vrmxa-spec.mjs schemas
 node vrmxa-spec.mjs fixtures
 node vrmxa-spec.mjs fixtures --dir ../../fixtures-vrmxi && node ../make-vrmxi-fixtures/make.mjs --check
+node vrmxa-spec.mjs fixtures --dir ../../fixtures-vrmxs && node ../make-vrmxs-fixtures/make.mjs --check
 node vrmxa-spec.mjs kit
 ```
 
@@ -98,7 +99,7 @@ JSON files, schemas, fixture files and code were not touched (the READMEs inside
 
 - **Specification text:** CC-BY-4.0.
 - **The base model** (`assets/spec/spec.vrm`): VRM Public License 1.0.
-- **The checker** (`tools/check/`) **and the VRMX-I fixture generator** (`tools/make-vrmxi-fixtures/`): MIT.
+- **The checker** (`tools/check/`) **and the VRMX-I and VRMX-S fixture generators** (`tools/make-vrmxi-fixtures/`, `tools/make-vrmxs-fixtures/`): MIT.
 - **The test files:** VRM Public License 1.0, as Spec.
 
 See [`LICENSE.md`](LICENSE.md).

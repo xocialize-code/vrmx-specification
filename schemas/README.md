@@ -26,6 +26,8 @@ written (VRMX-A D36, VRMX-W W28, FITTING §12.3) and the appearance editors' lay
 | [`vrmxa-hidden.schema.json`](vrmxa-hidden.schema.json) | skin hidden under worn items: a skin material's `extras.vrmxaHidden` in `avatar.vrm` | VRMX-A §5.2, D37 |
 | [`vrmxw.schema.json`](vrmxw.schema.json) | the item manifest, `vrmxw.json` (item format version 1) | VRMX-W §4–§11 |
 | [`vrmxi.schema.json`](vrmxi.schema.json) | the item manifest, `vrmxi.json` (game item format version 1, draft 0.3); findings are `schema.vrmxi` | VRMX-I §4–§12; item core §3 |
+| [`vrmxs.schema.json`](vrmxs.schema.json) | the scene document in both forms, a project's and a container's (scene format version 1, draft 0.1); findings are `schema.vrmxs` | VRMX-S §4–§11 |
+| [`vrmxs-container.schema.json`](vrmxs-container.schema.json) | the same as `vrmxs.json` in a container: what a scene that is passed on needs besides | VRMX-S §4 |
 | [`vrmxa-bases.schema.json`](vrmxa-bases.schema.json) | the list of published bases, `assets/spec/bases.json` | VRMX-A §5.1 |
 | [`vrmxa-figures.schema.json`](vrmxa-figures.schema.json) | the published figures, `assets/spec/figures.json` | VRMX-A §5.1, D52 |
 | [`defs.schema.json`](defs.schema.json) | shared pieces: identifiers, hashes, times, tags, slots, item types, VRM 1.0's humanoid bones, the licence block, clips and sets, and the layers the appearance editors share (a layer, a fill, a layer's source, `baked.of`) | VRMX-A §6.0 |
