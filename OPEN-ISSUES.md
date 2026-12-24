@@ -176,6 +176,7 @@ force:**
 |---|---|---|---|
 | **W55, W55a–d** | Is a garment made on Spec-F fitted when Spec-F wears it, and what becomes of cloth that hangs between the legs? | It is worn as made, by the optional `fit.madeOn`; and in the character's model the weights of such cloth are blended along it, so it doesn't tear | VRMX-W §7, §15; FITTING.md §5.6, §12.19 |
 | **W56** | How does a closet know that an item is an app's ready-made garment, or comes from a saved project? | By the optional `origin.wardrobe` and `origin.library` (2026-12-24) | VRMX-W §11, §15 |
+| **W57, W57a** | Which gives way where a garment with no source is worn with clothes that have one? | Over them, its cloth is moved clear of them where it is drawn; under a top, the top is built out over it (2026-12-24) | VRMX-W §7, §15; FITTING.md §5.8 rule 7, §12.20 |
 
 **Proposed 2026-12-17 for review, and accepted by the operator as written the same day; in force** (from the
 operator's decision of that day that underwear and swimwear are one kind of clothing, made alike, the look saying

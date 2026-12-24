@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.49 (2026-12-24). 0.49: an item may say which ready-made garment it is and which saved project it was
+**Status:** draft 0.50 (2026-12-24). 0.50: a garment with no source is drawn clear of the clothes under it that have one, and
+a top hangs out over a skirt or trousers with no source (§7; W57, W57a; FITTING.md §5.8 rule 7). No file changes. 0.49 (the same day): an item may say which ready-made garment it is and which saved project it was
 made from, `origin.wardrobe` and `origin.library` (§11; W56). Two optional keys, which a reader may leave alone. 0.48 (2026-12-23): a garment may say which figure it was made on, `fit.madeOn`, and a character with
 that body wears it exactly as made; and in a character's model a garment that hangs between the legs no longer tears there
 (§7, §15; W55, W55a to W55d; FITTING.md §5.6). One optional key; a reader that doesn't know it fits the item as before. 0.47 (2026-12-22): a robe or an apron made to swing keeps still over a dress or a skirt that does
@@ -559,8 +560,9 @@ For `spec-fit`, four more keys (FITTING.md §6), the last optional:
   socks under it: carried by its bones a boot came through closer trousers at the calf on a taller body, and built in
   the order it lies as on Spec. Its `fit.lift` is unchanged.
   While a worn garment that keeps no source could lie under such an item, an outer garment, an accessory, a skirt or
-  a top made to go over a top is built over that garment's mesh as fitted (W53); a tail, and a top over a skirt or
-  trousers that keep no source, stay as they were made (W40).
+  a top made to go over a top is built over that garment's mesh as fitted (W53), and a top over a skirt or trousers
+  that keep no source is built out over them (W57a); a tail stays as it was made (W40). The other way round, a garment
+  that keeps no source is moved clear of the clothes under it that keep theirs (W57).
   A skirt is built over the top worn into it, and a top whose source says it is worn out over the skirt or the
   trousers under it, the same way (W43): a top and a skirt made apart are then the two made together.
 - **The model is never changed.** `model.glb` always holds the Spec-fitted shape, and the item's
@@ -974,7 +976,7 @@ source the builder can read, so by W40 everything over it stayed as it was made:
 | W53b | Which mesh? | The garment as its own method fits it on this body, before any hand adjustment, as W39 has for a garment with a source | with its hand adjustment, which is closer to what is seen, but then the two kinds of garment follow different rules |
 | W53c | A top without a source: worn in or out? | **Worn in**, so a skirt is built over it. The format gains nothing | an optional `fit.tuck: "out"`, which leaves the skirt as made; or skirts left out of W53 |
 | W53d | How thick is its cloth? | Middling, 0.5 on the outfit recipe's scale, for every such garment | an optional thickness in the manifest |
-| W53e | What stays as W40 has it? | **A tail** (tried, and not cleared); a top over a skirt or trousers without a source, whether worn out or made to go over a top (not tried); anything whose vertices and triangles would change | a tail too, once the builder can find the opening in a mesh that doesn't name its parts |
+| W53e | What stays as W40 has it? | **A tail** (tried, and not cleared); a top over a skirt or trousers without a source, whether worn out or made to go over a top (not tried; W57a changes this); anything whose vertices and triangles would change | a tail too, once the builder can find the opening in a mesh that doesn't name its parts |
 | W54 | Does a robe or an apron made to swing go on swinging over a dress or a skirt that does not? (found in a walk in Studio, 2026-12-22; proposed and accepted by the operator the same day, in force) | **No.** None of its cloth then hangs from its own bones, as when the two are made together, whether the dress or skirt is known by its source or by its mesh (FITTING.md §5.8 rule 8). It keeps its bones, and swings as before on its own, over other garments, and over a dress or a skirt that swings. No file change | it goes on swinging, and the two part in a walk, as before |
 | W55 | A garment made on another figure than Spec, worn on that figure: is it fitted? (found with garments sewn from patterns, 2026-12-23. Ours, in force, open to review. The operator, the same day: "You are authorized to proceed for any changes recommended for garments to our spec") | **No: it is worn as it was made** (§7). The item names the figure in an optional `fit.madeOn`, as Spec's body values | an item for each figure; or fitted from Spec as before, up to 34 mm from what was made |
 | W55a | How is the figure named? | By its body values, not by "Spec-F": any body can be one, and a figure whose values change is no longer the one it was made on | the name of a published figure, which leaves out every other body |
@@ -982,6 +984,26 @@ source the builder can read, so by W40 everything over it stayed as it was made:
 | W55c | What lies over such cloth, a shirt's hem on a skirt? | It moves with that cloth where the two lie together, within 15 mm, and less and less up to 45 mm | each by the skin under it, and the two cross with every step |
 | W55d | How far does the blending reach? | Cloth is held where it lies on the skin and let go over about 7 cm. The less it stretches the more of a leg comes out through it in mid-stride, so this is a middle: walking in a straight skirt, at most 2 % of the leg it covers | 3.5 cm: half the stretch, and up to 23 % of the leg out; 6 cm: 5 % |
 | W56 | How does a closet know that an item is one of an app's ready-made garments, or comes from a project somebody saved? (found with a wardrobe that shows both beside each other, 2026-12-24. Ours, in force, open to review, under the operator's words quoted in W55) | **`origin.wardrobe` and `origin.library`** (§11), both optional: the garment's name in that app, and the project's id with a print of what was made. The closet entry copies `origin`, so a list needs no item opened | tell them by name, which two garments can share; or a record of the app's own, which is lost with the character's file |
+| W57 | A garment with no source is worn over clothes that have one, a sewn jacket over a T-shirt from a recipe: which gives way? (measured with a wardrobe that offers both, 2026-12-24. Ours, in force, open to review, under the operator's words quoted in W55) | **The one with no source, where it is drawn** (§7; FITTING.md §5.8 rule 7): its cloth is moved out of what is under it, and nothing else about it changes. No file changes | the clothes under it are made smaller, which shows wherever the jacket is open; or the jacket is sewn again over them, which only the tool that sewed it can do, and a file from elsewhere has none |
+| W57a | And a top over a skirt or trousers with no source, which W53e left as made? | **It hangs out over them**, whatever its source says and whichever was put on first | it stays as made: up to a fifth of the waistband came through; or it is worn in, for which the waistband would have to give way |
+
+**Measured** 2026-12-24 for W57, through the real fitting, looked at from outside as below: the share of the lower garment that
+shows through the upper, on Spec, Spec-F and Spec-M. The garments with no source were sewn from patterns on each figure.
+
+| Over | Under | Before | After |
+|---|---|---|---|
+| sewn jacket | T-shirt | 56 to 68 % | 0 % |
+| sewn jacket | hoodie | 88 to 89 % | 0 to 0.1 % |
+| sewn jacket | dress | 55 to 68 % | 0 % |
+| sewn jacket | flared skirt | 62 to 65 % | 0 % |
+| sewn trousers | boots | 58 to 63 % | 0.1 to 0.2 % |
+| sewn T-shirt | trousers | 57 to 77 % | 0 % |
+| T-shirt | sewn skirt | 0.5 to 20 % | 0 to 0.7 % |
+| shirt | sewn trousers | 3.4 to 19 % | 0 % |
+
+With the arms down, on Spec-F and Spec-M: 0 to 0.6 %, a T-shirt under the jacket up to 1.9 % and a hoodie 2.6 to 3.2 %, at the
+armpit. Not measured in a step or seated. A sewn jacket over a hoodie is moved up to 73 mm and nearly half of its edges come out more than
+15 % longer: it looks padded, as a jacket over a hoodie does.
 
 **Measured** 2026-12-22 for the proposal, in a script beside the reference library, with the builder's own push: garments sewn from flat
 patterns and draped, under the builder's, on Spec and on thin, heavy and tall bodies. The share is of the upper garment's vertices

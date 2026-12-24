@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.31 (2026-12-23): a garment is worn as made on the figure it was made on, and cloth that hangs between
+**Status:** version 0.32 (2026-12-24): a garment without a source is cleared of the clothes under it that have one, and a
+top is built out over a skirt or trousers without a source (§5.8 rule 7; VRMX-W W57, in force, open to review). 0.31 (2026-12-23): a garment is worn as made on the figure it was made on, and cloth that hangs between
 the legs is not torn there (§5.6; VRMX-W W55, in force, open to review). 0.30 (2026-12-23): §4.3 measures the sliders and figures added with VRMX-A D52 (Spec-F and Spec-M);
 the method is unchanged. 0.29 (2026-12-22): a robe or an apron made to swing keeps still over a dress or a skirt that does
 not swing (§5.8 rule 8; VRMX-W W54, accepted by the operator the same day, in force). 0.28 (2026-12-22): in force, with VRMX-W W53, accepted by the operator the same day: what lies over a
@@ -601,8 +602,25 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
        from its source, a hand adjustment of it is not seen (W53b).
      - Which lies under which is read from the slot and `layer`, as above. A top without a source counts as worn into
        a skirt (W53c), and its cloth as of middling thickness, 0.5 on the outfit recipe's scale (W53d).
-     - The point above still holds for a tail, for any top over a skirt or trousers without a source, and for
-       anything that cannot be built so with its own vertices and triangles (W53e).
+     - **A top hangs out over a skirt or trousers without a source,** whatever its own source says about how it is worn
+       and whichever was put on first: such cloth can't be made to go over the top. A top made to go over a top hangs
+       out over a dress without a source too (W57a).
+     - The point above still holds for a tail, and for anything that cannot be built so with its own vertices and
+       triangles (W53e).
+   - **A garment without a source over clothes that have one** (VRMX-W W57). It can't be built again, so after its own
+     fit its cloth is moved out of the clothes under it, as they are now. Only the places in their way move, and those
+     beside them by less and less. Its vertices and triangles stay, and what does not move is as it was made, to the bit.
+     - What it lies over is read from its slot. A top: underwear, and trousers, over which it hangs out; a skirt is built
+       over the top (W53c). Trousers, a skirt or a one-piece: underwear, leggings, socks, a band on the leg and
+       footwear. An outer garment: all of these but socks and footwear, and a top, a skirt, a dress, an apron, a belt
+       and a band on an arm. Never a hat, gloves, a tie or a tail, nor a hood worn down, which lies outside.
+     - Two garments never each lie over the other: where one with a source is built over this one, this one is not
+       cleared of it.
+     - The way out is the cloth's own at the shoulders, level from the hips down, and out from the leg on trousers, where
+       what is on the other leg is not in the way. Places within 12 mm of each other move together, so a lapel stays on
+       its front; a button or a bow's knot moves whole with the cloth it is on.
+     - It is done where the clothes are drawn, at each write and in the live view, on Spec's body too. The item is not
+       changed. Not when the character switched the automatic fit off for it.
    - **Only where it differs.** Where the worn items under it are the builds its source records (the same sources,
      over the same builds, in any order), it is the item as rules 2 to 6 give it: on Spec, the model as written.
    - **The same mesh.** Built over what is worn it must give the item's vertices and triangles (rule 2; their
@@ -919,6 +937,16 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.20 Changes from version 0.31
+
+2026-12-24, in force, open to review (VRMX-W W57). No file changes; a character that wears clothes with a source and
+clothes without one together is drawn differently.
+
+| | Where | 0.31 | 0.32 |
+|---|---|---|---|
+| W57 | §5.8 rule 7 | a garment without a source stayed as it was made over clothes that have one, and they came through it | its cloth is moved clear of them |
+| W57a | §5.8 rule 7 | a top over a skirt or trousers without a source stayed as it was made (W53e) | it is built out over that mesh, as W53 has an outer garment |
 
 ## 12.19 Changes from version 0.30
 
