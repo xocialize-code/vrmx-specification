@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.33 (2026-12-24): what is pinned to the trunk is laid against the body and over what is worn (§5.7.1;
+**Status:** version 0.34 (2026-12-24): a garment without a source whose `layer` is 1 or more, a corset, lies over a top, a
+skirt, trousers and a dress (§5.8 rule 7; VRMX-W W59, in force, open to review). 0.33 (the same day): what is pinned to the trunk is laid against the body and over what is worn (§5.7.1;
 VRMX-W W58, in force, open to review). 0.32 (the same day): a garment without a source is cleared of the clothes under it that have one, and a
 top is built out over a skirt or trousers without a source (§5.8 rule 7; VRMX-W W57, in force, open to review). 0.31 (2026-12-23): a garment is worn as made on the figure it was made on, and cloth that hangs between
 the legs is not torn there (§5.6; VRMX-W W55, in force, open to review). 0.30 (2026-12-23): §4.3 measures the sliders and figures added with VRMX-A D52 (Spec-F and Spec-M);
@@ -621,7 +622,8 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
        a skirt (W53c), and its cloth as of middling thickness, 0.5 on the outfit recipe's scale (W53d).
      - **A top hangs out over a skirt or trousers without a source,** whatever its own source says about how it is worn
        and whichever was put on first: such cloth can't be made to go over the top. A top made to go over a top hangs
-       out over a dress without a source too (W57a).
+       out over a dress without a source too (W57a). Over a skirt or trousers whose `layer` is 1 or more, a corset with a
+       skirt, only a top made to go over a top hangs out (W59a).
      - The point above still holds for a tail, and for anything that cannot be built so with its own vertices and
        triangles (W53e).
    - **A garment without a source over clothes that have one** (VRMX-W W57). It can't be built again, so after its own
@@ -630,7 +632,9 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
      - What it lies over is read from its slot. A top: underwear, and trousers, over which it hangs out; a skirt is built
        over the top (W53c). Trousers, a skirt or a one-piece: underwear, leggings, socks, a band on the leg and
        footwear. An outer garment: all of these but socks and footwear, and a top, a skirt, a dress, an apron, a belt
-       and a band on an arm. Never a hat, gloves, a tie or a tail, nor a hood worn down, which lies outside.
+       and a band on an arm. One in `tops` or `bottoms` whose `layer` is 1 or more, a corset or a skirt sewn to one: underwear,
+       leggings, a band on the leg, a top, a skirt, trousers and a dress, and for one in `bottoms` socks and footwear; not a top
+       made to go over a top, which hangs out over it (W59). Never a hat, gloves, a tie or a tail, nor a hood worn down, which lies outside.
      - Two garments never each lie over the other: where one with a source is built over this one, this one is not
        cleared of it.
      - The way out is the cloth's own at the shoulders, level from the hips down, and out from the leg on trousers, where
@@ -954,6 +958,16 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.22 Changes from version 0.33
+
+2026-12-24, in force, open to review (VRMX-W W59). No file changes; a character that wears a corset with no source, or a
+skirt sewn to one, over clothes with a source is drawn differently.
+
+| | Where | 0.33 | 0.34 |
+|---|---|---|---|
+| W59 | §5.8 rule 7 | a garment without a source in `tops` or `bottoms` lay over the same clothes whatever its `layer` | with a `layer` of 1 or more it lies over tops, skirts, trousers and dresses, and is moved clear of them |
+| W59a | §5.8 rule 7 | a top hung out over every skirt or trousers without a source | not over one whose `layer` is 1 or more, unless it is made to go over a top |
 
 ## 12.21 Changes from version 0.32
 

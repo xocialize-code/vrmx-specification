@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.51 (2026-12-24). 0.51: what is pinned to the trunk and keeps no source, a backpack, lies against the
+**Status:** draft 0.52 (2026-12-24). 0.52: a corset, or a skirt sewn to one, is worn over a top by its `layer`, and is drawn
+clear of it (§4, §7; W59, W59a; FITTING.md §5.8 rule 7). No new key and no file changes. 0.51 (the same day): what is pinned to the trunk and keeps no source, a backpack, lies against the
 character's own body and over what is worn (§5.4, §7; W58; FITTING.md §5.7.1). No file changes. 0.50 (the same day): a garment with no source is drawn clear of the clothes under it that have one, and
 a top hangs out over a skirt or trousers with no source (§7; W57, W57a; FITTING.md §5.8 rule 7). No file changes. 0.49 (the same day): an item may say which ready-made garment it is and which saved project it was
 made from, `origin.wardrobe` and `origin.library` (§11; W56). Two optional keys, which a reader may leave alone. 0.48 (2026-12-23): a garment may say which figure it was made on, `fit.madeOn`, and a character with
@@ -273,7 +274,7 @@ core (W33). The **equip section**:
 | `slot` | yes | where it is worn (§6) |
 | `type` | yes | what it is (§6); decides the defaults for everything below |
 | `kind` | yes | `worn` or `pin` (§5.2) |
-| `layer` | no (0) | inner items are fitted first; an outer item clears the inner one; equal layers are fitted in slot order (FITTING.md §5.5) |
+| `layer` | no (0) | inner items are fitted first; an outer item clears the inner one; equal layers are fitted in slot order (FITTING.md §5.5). 1 or more in `tops` or `bottoms`: made to be worn over a top, as a cardigan is, a corset, or a skirt sewn to a corset (W46, W59) |
 | `base` | yes | the base it is fitted to, by name and SHA-256, and that base's humanoid type, `species` (absent: `human`). An item is for characters of that species (VRMX-A §5.1) |
 | `rig.humanBones` | yes | humanoid bone name → node index in `model.glb` |
 | `fit` | yes | the item's fit rule: how it is to be adjusted to a body (§7); shoes add `lift` (§7.1); any item may add `hideSkin: false` (§7) |
@@ -563,7 +564,9 @@ For `spec-fit`, four more keys (FITTING.md §6), the last optional:
   While a worn garment that keeps no source could lie under such an item, an outer garment, an accessory, a skirt or
   a top made to go over a top is built over that garment's mesh as fitted (W53), and a top over a skirt or trousers
   that keep no source is built out over them (W57a); a tail stays as it was made (W40). The other way round, a garment
-  that keeps no source is moved clear of the clothes under it that keep theirs (W57).
+  that keeps no source is moved clear of the clothes under it that keep theirs (W57). One in `tops` or `bottoms` with a
+  `layer` of 1 or more, a corset or a skirt sewn to one, lies over a top, a skirt, trousers and a dress as well, and a top
+  does not hang out over it (W59).
 - **What is pinned to the trunk** (W58; FITTING.md §5.7.1): an item of kind `pin` whose `attach.bone` is `hips`, `spine`,
   `chest`, `upperChest` or `neck`, and which keeps no source, is drawn against the character's own body and over the clothes
   worn, and follows its bone from there. Its bone alone would carry it as it lay on Spec: a backpack's straps went 19 mm into
@@ -993,6 +996,23 @@ source the builder can read, so by W40 everything over it stayed as it was made:
 | W57 | A garment with no source is worn over clothes that have one, a sewn jacket over a T-shirt from a recipe: which gives way? (measured with a wardrobe that offers both, 2026-12-24. Ours, in force, open to review, under the operator's words quoted in W55) | **The one with no source, where it is drawn** (§7; FITTING.md §5.8 rule 7): its cloth is moved out of what is under it, and nothing else about it changes. No file changes | the clothes under it are made smaller, which shows wherever the jacket is open; or the jacket is sewn again over them, which only the tool that sewed it can do, and a file from elsewhere has none |
 | W57a | And a top over a skirt or trousers with no source, which W53e left as made? | **It hangs out over them**, whatever its source says and whichever was put on first | it stays as made: up to a fifth of the waistband came through; or it is worn in, for which the waistband would have to give way |
 | W58 | A backpack is made against Spec's back. Where does it lie on another body, or over clothes? (found with a wardrobe that offers one, 2026-12-24. Ours, in force, open to review, under the operator's words quoted in W55) | **Against the character's own body and over what is worn** (§7; FITTING.md §5.7.1), where it is drawn. No file changes | by its bone alone, and its straps go into longer shoulders; or moved as a whole, tried: still 15 mm in on Spec-F and 36 on Spec-M, whose back is broader too; or made again for each body, which only the tool that made it can do |
+| W59 | A corset goes over a blouse, and a skirt may be sewn to it. How does such an item say so, and what does it lie over? (found with garments sewn from patterns, 2026-12-24. Ours, in force, open to review, under the operator's words quoted in W55) | **By `layer`**, 1 or more, as a top over a top does (W46), now in `bottoms` too. With no source it lies over tops, skirts, trousers and dresses, and is moved clear of those that have one (§7; FITTING.md §5.8 rule 7). A jacket, and a top made to go over a top, lie over it. No file changes | a slot of its own, which a reader would not know; or `outer`, which takes off the jacket |
+| W59a | A top hangs out over a skirt with no source (W57a). Over one with a corset too? | **No**: over one whose `layer` is 1 or more only a top made to go over a top does | it hangs out over the corset as well, which is then not seen |
+
+**Measured** 2026-12-24 for W59, through the real fitting: the share of the lower garment's points under the corset that lie
+outside it, on Spec, Spec-F and Spec-M. The corset, and the skirt sewn to it, were sewn from patterns on each figure.
+
+| Over | Under | As made | Moved clear |
+|---|---|---|---|
+| corset | T-shirt | 71 to 79 % | 0 % |
+| corset | shirt | 76 to 88 % | 0 % |
+| corset | blouse with puffed sleeves | 68 to 77 % | 0 % |
+| corset | dress | 68 to 74 % | 0 % |
+| corset with a skirt | T-shirt | 73 to 82 % | 0 % |
+| corset with a skirt | blouse with puffed sleeves | 71 to 81 % | 0 % |
+| corset with a skirt | long-sleeved top | 72 to 82 % | 0 % |
+
+The blouse under the corset with a skirt, moving: walking and dancing at most 0.9 % comes out, sitting down 1.5 %.
 
 **Measured** 2026-12-24 for W58, through the real fitting, with a backpack of two straps: the share of what lies against her
 (within 4 cm on Spec) that is under the cloth, on Spec, Spec-F and Spec-M, and the deepest of it in the skin.

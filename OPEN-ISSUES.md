@@ -182,6 +182,7 @@ force:**
 | **W56** | How does a closet know that an item is an app's ready-made garment, or comes from a saved project? | By the optional `origin.wardrobe` and `origin.library` (2026-12-24) | VRMX-W §11, §15 |
 | **W57, W57a** | Which gives way where a garment with no source is worn with clothes that have one? | Over them, its cloth is moved clear of them where it is drawn; under a top, the top is built out over it (2026-12-24) | VRMX-W §7, §15; FITTING.md §5.8 rule 7, §12.20 |
 | **W58** | Where does a thing pinned to the trunk lie on another body, or over clothes? | Against that body and over what is worn, where it is drawn (2026-12-24) | VRMX-W §7, §15; FITTING.md §5.7.1, §12.21 |
+| **W59, W59a** | How is a corset worn over a top, and a skirt that is sewn to one? | By `layer`, 1 or more; its cloth is moved clear of what is under it, and a top does not hang out over it (2026-12-24) | VRMX-W §4, §7, §15; FITTING.md §5.8 rule 7, §12.22 |
 
 **Proposed 2026-12-17 for review, and accepted by the operator as written the same day; in force** (from the
 operator's decision of that day that underwear and swimwear are one kind of clothing, made alike, the look saying
