@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.34 (2026-12-24): a garment without a source whose `layer` is 1 or more, a corset, lies over a top, a
+**Status:** version 0.35 (2026-12-24): what lies under a skirt or trousers without a source doesn't lie over the top that hangs
+out over them (§5.8 rule 7; VRMX-W W57b, in force, open to review). 0.34 (the same day): a garment without a source whose `layer` is 1 or more, a corset, lies over a top, a
 skirt, trousers and a dress (§5.8 rule 7; VRMX-W W59, in force, open to review). 0.33 (the same day): what is pinned to the trunk is laid against the body and over what is worn (§5.7.1;
 VRMX-W W58, in force, open to review). 0.32 (the same day): a garment without a source is cleared of the clothes under it that have one, and a
 top is built out over a skirt or trousers without a source (§5.8 rule 7; VRMX-W W57, in force, open to review). 0.31 (2026-12-23): a garment is worn as made on the figure it was made on, and cloth that hangs between
@@ -637,6 +638,9 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
        made to go over a top, which hangs out over it (W59). Never a hat, gloves, a tie or a tail, nor a hood worn down, which lies outside.
      - Two garments never each lie over the other: where one with a source is built over this one, this one is not
        cleared of it.
+     - Nor do three in a circle: what a skirt, trousers or a one-piece without a source lies over doesn't lie over a top
+       that hangs out over it, whatever their layers and order say. So socks named after a T-shirt, and boots over those
+       socks, are under the trousers, and the trousers are cleared of them (W57b).
      - The way out is the cloth's own at the shoulders, level from the hips down, and out from the leg on trousers, where
        what is on the other leg is not in the way. Places within 12 mm of each other move together, so a lapel stays on
        its front; a button or a bow's knot moves whole with the cloth it is on.
@@ -958,6 +962,15 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.23 Changes from version 0.34
+
+2026-12-24, in force, open to review (VRMX-W W57b). No file changes; a character that wears a top, socks or leggings, and
+a skirt or trousers without a source is drawn differently.
+
+| | Where | 0.34 | 0.35 |
+|---|---|---|---|
+| W57b | §5.8 rule 7 | socks and leggings named after a top lay over it, and so did boots over them, also where the top hung out over trousers without a source; those were then not cleared of the boots | they lie under the trousers only, and the trousers are cleared of them |
 
 ## 12.22 Changes from version 0.33
 
