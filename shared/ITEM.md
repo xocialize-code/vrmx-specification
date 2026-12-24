@@ -204,7 +204,7 @@ its own `meta`.
 | `source` | what it was made from: a file name, a tool, a model |
 | `sha256` | the source file's own SHA-256, as the person chose it (before any conversion) |
 
-All are optional. A profile adds keys (VRMX-W §11: `fit`, `lift`, `headScale`, `converted`); writers may add keys of
+All are optional. A profile adds keys (VRMX-W §11: `fit`, `lift`, `headScale`, `converted`, `withHair`, `wardrobe`, `library`); writers may add keys of
 their own, which readers keep.
 
 **`madeWith`** records the models that generated the item and on what terms, as a voice's does (VRMX-A §9.2, D35):

@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.48 (2026-12-23). 0.48: a garment may say which figure it was made on, `fit.madeOn`, and a character with
+**Status:** draft 0.49 (2026-12-24). 0.49: an item may say which ready-made garment it is and which saved project it was
+made from, `origin.wardrobe` and `origin.library` (§11; W56). Two optional keys, which a reader may leave alone. 0.48 (2026-12-23): a garment may say which figure it was made on, `fit.madeOn`, and a character with
 that body wears it exactly as made; and in a character's model a garment that hangs between the legs no longer tears there
 (§7, §15; W55, W55a to W55d; FITTING.md §5.6). One optional key; a reader that doesn't know it fits the item as before. 0.47 (2026-12-22): a robe or an apron made to swing keeps still over a dress or a skirt that does
 not (W54, accepted by the operator and in force, the same day; FITTING.md §5.8 rule 8); no file changes. 0.46: W53 accepted by the operator and in force, the same day, with a top made to
@@ -741,6 +742,13 @@ from another model carries that model's metadata as its own `meta`.
 | `headScale` | hair only: the ratio of Spec's head size to the donor's, applied when it was brought in (§7) |
 | `converted` | `true` when the source was a VRM 0.x, converted to 1.0 on a copy first |
 | `withHair` | an accessory pinned to the head that was made with a hairstyle: the `id` of that hair item (W36). An editor that changes the hair can then change this item with it, and a closet that changes hair can take it off with the old one |
+| `wardrobe` | which of an app's ready-made garments the item is, by the name that app has for it: `"socks/knee"` (W56) |
+| `library` | the saved project the item was made from: `{ "project", "made" }`, the project's `id` and a short print of what the garment was there (W56) |
+
+`wardrobe` and `library` let an app show an item as the ready-made or saved garment it came from, and make it again
+instead of keeping it. They say where it came from, not what it is now: an app that lets a person change the item says
+so in the closet entry's `source` (VRMX-A §7.4), or drops the key. When only `made` differs from the project's print, the
+project was changed since. Neither is a path or the name of a person's folder.
 
 All are optional; writers may add keys of their own, which readers keep (§4) (W17).
 
@@ -973,6 +981,7 @@ source the builder can read, so by W40 everything over it stayed as it was made:
 | W55b | A skirt, a dress or a long coat hangs between the legs, and in the character's model its weights came from the skin nearest to each point: one point followed the left leg, its neighbour the right | **Where neighbouring points follow opposite legs, the weights are blended along the cloth** (FITTING.md §5.6). Not on a garment from an outfit recipe, whose weights are made for hanging | keep each garment's own weights; then cloth that lies on the skin parts from it, as FITTING.md §5.6 says |
 | W55c | What lies over such cloth, a shirt's hem on a skirt? | It moves with that cloth where the two lie together, within 15 mm, and less and less up to 45 mm | each by the skin under it, and the two cross with every step |
 | W55d | How far does the blending reach? | Cloth is held where it lies on the skin and let go over about 7 cm. The less it stretches the more of a leg comes out through it in mid-stride, so this is a middle: walking in a straight skirt, at most 2 % of the leg it covers | 3.5 cm: half the stretch, and up to 23 % of the leg out; 6 cm: 5 % |
+| W56 | How does a closet know that an item is one of an app's ready-made garments, or comes from a project somebody saved? (found with a wardrobe that shows both beside each other, 2026-12-24. Ours, in force, open to review, under the operator's words quoted in W55) | **`origin.wardrobe` and `origin.library`** (§11), both optional: the garment's name in that app, and the project's id with a print of what was made. The closet entry copies `origin`, so a list needs no item opened | tell them by name, which two garments can share; or a record of the app's own, which is lost with the character's file |
 
 **Measured** 2026-12-22 for the proposal, in a script beside the reference library, with the builder's own push: garments sewn from flat
 patterns and draped, under the builder's, on Spec and on thin, heavy and tall bodies. The share is of the upper garment's vertices
