@@ -2,7 +2,7 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 7, as the editor implements it today (2026-11-13; §5's key clarified, and §3.1, §3.2, §3.7 and §6 settled from building the reference library, 2026-11-16; §3.2 and §3.7 clarified for layered skin, 2026-11-18, without a version raise; §3.2, §3.4, §3.7, §4 and §6 restated on this format's own grounds, 2026-11-26 (VRMX-A D38), without a version raise; §3.5 says a worn hair piece moves with the head, 2026-12-05 (VRMX-W W35), without a version raise: the document is unchanged; §3.7 says how the blush is written into a VRM, 2026-12-06 (VRMX-A D45), likewise; §4's Bust Size reaches 1.5, half again past its old top, at the operator's request, 2026-12-17, without a version raise (§1); §4 gains Upper Body Length, Chest Size and Hip Size, and Waist Size reaches 2, for the published figures Spec-F and Spec-M, 2026-12-23 (VRMX-A D52), without a version raise (§1)). This is a description of a
+**Status:** version 7, as the editor implements it today (2026-11-13; §5's key clarified, and §3.1, §3.2, §3.7 and §6 settled from building the reference library, 2026-11-16; §3.2 and §3.7 clarified for layered skin, 2026-11-18, without a version raise; §3.2, §3.4, §3.7, §4 and §6 restated on this format's own grounds, 2026-11-26 (VRMX-A D38), without a version raise; §3.5 says a worn hair piece moves with the head, 2026-12-05 (VRMX-W W35), without a version raise: the document is unchanged; §3.7 says how the blush is written into a VRM, 2026-12-06 (VRMX-A D45), likewise; §4's Bust Size reaches 1.5, half again past its old top, at the operator's request, 2026-12-17, without a version raise (§1); §4 gains Upper Body Length, Chest Size and Hip Size, and Waist Size reaches 2, for the published figures Spec-F and Spec-M, 2026-12-23 (VRMX-A D52), without a version raise (§1); §4 says that Upper Body Length leaves a pinned item with its bone, 2026-12-24, likewise). This is a description of a
 working format, brought into the repository so the VRMX-A draft no longer depends on a document
 outside it. §7 lists what changed on the way in; everything else is the wording of the bundle
 version 3 specification.
@@ -237,7 +237,7 @@ scale `s` reads as `body.headSize = (s − 1) / 0.15`.
 | `slender` | Slender | torso, upper / lower arm and leg skin ×(1 ∓ 0.14) across |
 | `headSize` | Head Size | head ×(1 ± 0.15) |
 | `headWidth` | Head Narrow / Wide | head ×(1 ± 0.12) sideways |
-| `chestLength` | Upper Body Length | the offsets of whatever hangs on the chest and the upper chest (upper chest, neck, shoulders, bust) ×(1 ± 0.4) up, the skin of both with them. The waist stays where it is |
+| `chestLength` | Upper Body Length | the offsets of whatever hangs on the chest and the upper chest (upper chest, neck, shoulders, bust) ×(1 ± 0.4) up, the skin of both with them. The waist stays where it is. An item pinned there (VRMX-W §5.4) isn't stretched along: it follows its bone |
 | `chestSize` | Chest Size | chest and upper-chest skin ×(1 ± 0.25) across. The bust keeps its own size (`bustSize`) |
 | `neckLength` | Neck Length | head offset ×(1 ± 0.4), neck skin along it |
 | `neckWidth` | Neck Width | neck skin ×(1 ± 0.25) across |

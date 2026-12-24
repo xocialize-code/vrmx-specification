@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.50 (2026-12-24). 0.50: a garment with no source is drawn clear of the clothes under it that have one, and
+**Status:** draft 0.51 (2026-12-24). 0.51: what is pinned to the trunk and keeps no source, a backpack, lies against the
+character's own body and over what is worn (§5.4, §7; W58; FITTING.md §5.7.1). No file changes. 0.50 (the same day): a garment with no source is drawn clear of the clothes under it that have one, and
 a top hangs out over a skirt or trousers with no source (§7; W57, W57a; FITTING.md §5.8 rule 7). No file changes. 0.49 (the same day): an item may say which ready-made garment it is and which saved project it was
 made from, `origin.wardrobe` and `origin.library` (§11; W56). Two optional keys, which a reader may leave alone. 0.48 (2026-12-23): a garment may say which figure it was made on, `fit.madeOn`, and a character with
 that body wears it exactly as made; and in a character's model a garment that hangs between the legs no longer tears there
@@ -353,7 +354,7 @@ lift is taken out when the item is brought in (§7.1).
 1. The item's nodes are children of the node that `rig.humanBones[attach.bone]` names, with the
    local transform that places them on Spec. This is what item-studio's `pinToBone` does.
 2. No skin to humanoid bones. The item follows the bone, including the bone's size when the Body or
-   Face page changes it.
+   Face page changes it. One pinned to the trunk is first laid against the character's own body (§7, W58).
 3. A dangling part (earring, tail, charm) is one spring chain under the pinned node. Its meshes may
    be skinned to that chain's own bones only, since a chain moves only geometry skinned to it (W16).
 
@@ -563,6 +564,11 @@ For `spec-fit`, four more keys (FITTING.md §6), the last optional:
   a top made to go over a top is built over that garment's mesh as fitted (W53), and a top over a skirt or trousers
   that keep no source is built out over them (W57a); a tail stays as it was made (W40). The other way round, a garment
   that keeps no source is moved clear of the clothes under it that keep theirs (W57).
+- **What is pinned to the trunk** (W58; FITTING.md §5.7.1): an item of kind `pin` whose `attach.bone` is `hips`, `spine`,
+  `chest`, `upperChest` or `neck`, and which keeps no source, is drawn against the character's own body and over the clothes
+  worn, and follows its bone from there. Its bone alone would carry it as it lay on Spec: a backpack's straps went 19 mm into
+  the shoulders of Spec-F and 23 mm into Spec-M's. Not where the character switched the automatic fit off (VRMX-A §7.5
+  `auto`), and not an item with a part that hangs on bones of its own (§5.4 rule 3). The person's fine-tuning applies after it.
   A skirt is built over the top worn into it, and a top whose source says it is worn out over the skirt or the
   trousers under it, the same way (W43): a top and a skirt made apart are then the two made together.
 - **The model is never changed.** `model.glb` always holds the Spec-fitted shape, and the item's
@@ -986,6 +992,21 @@ source the builder can read, so by W40 everything over it stayed as it was made:
 | W56 | How does a closet know that an item is one of an app's ready-made garments, or comes from a project somebody saved? (found with a wardrobe that shows both beside each other, 2026-12-24. Ours, in force, open to review, under the operator's words quoted in W55) | **`origin.wardrobe` and `origin.library`** (§11), both optional: the garment's name in that app, and the project's id with a print of what was made. The closet entry copies `origin`, so a list needs no item opened | tell them by name, which two garments can share; or a record of the app's own, which is lost with the character's file |
 | W57 | A garment with no source is worn over clothes that have one, a sewn jacket over a T-shirt from a recipe: which gives way? (measured with a wardrobe that offers both, 2026-12-24. Ours, in force, open to review, under the operator's words quoted in W55) | **The one with no source, where it is drawn** (§7; FITTING.md §5.8 rule 7): its cloth is moved out of what is under it, and nothing else about it changes. No file changes | the clothes under it are made smaller, which shows wherever the jacket is open; or the jacket is sewn again over them, which only the tool that sewed it can do, and a file from elsewhere has none |
 | W57a | And a top over a skirt or trousers with no source, which W53e left as made? | **It hangs out over them**, whatever its source says and whichever was put on first | it stays as made: up to a fifth of the waistband came through; or it is worn in, for which the waistband would have to give way |
+| W58 | A backpack is made against Spec's back. Where does it lie on another body, or over clothes? (found with a wardrobe that offers one, 2026-12-24. Ours, in force, open to review, under the operator's words quoted in W55) | **Against the character's own body and over what is worn** (§7; FITTING.md §5.7.1), where it is drawn. No file changes | by its bone alone, and its straps go into longer shoulders; or moved as a whole, tried: still 15 mm in on Spec-F and 36 on Spec-M, whose back is broader too; or made again for each body, which only the tool that made it can do |
+
+**Measured** 2026-12-24 for W58, through the real fitting, with a backpack of two straps: the share of what lies against her
+(within 4 cm on Spec) that is under the cloth, on Spec, Spec-F and Spec-M, and the deepest of it in the skin.
+
+| Over | By its bone | Laid against her |
+|---|---|---|
+| nothing | 0, 19 and 23 mm in the skin | clear of it by 11 mm or more |
+| sewn T-shirt | 16, 62 and 79 % | 0 % |
+| sewn shirt | 27, 73 and 86 % | 0 % |
+| sewn dress | 4, 45 and 76 % | 0 % |
+| sewn hoodie | 73, 86 and 60 % | 0 % |
+| loose sewn jacket | 70, 63 and 4 % | 0, 1 and 8 % |
+
+The backpack itself is then up to 26 % taller on Spec-F than on Spec, as her back is longer. Not measured in a walk.
 
 **Measured** 2026-12-24 for W57, through the real fitting, looked at from outside as below: the share of the lower garment that
 shows through the upper, on Spec, Spec-F and Spec-M. The garments with no source were sewn from patterns on each figure.

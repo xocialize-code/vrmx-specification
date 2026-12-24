@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.32 (2026-12-24): a garment without a source is cleared of the clothes under it that have one, and a
+**Status:** version 0.33 (2026-12-24): what is pinned to the trunk is laid against the body and over what is worn (§5.7.1;
+VRMX-W W58, in force, open to review). 0.32 (the same day): a garment without a source is cleared of the clothes under it that have one, and a
 top is built out over a skirt or trousers without a source (§5.8 rule 7; VRMX-W W57, in force, open to review). 0.31 (2026-12-23): a garment is worn as made on the figure it was made on, and cloth that hangs between
 the legs is not torn there (§5.6; VRMX-W W55, in force, open to review). 0.30 (2026-12-23): §4.3 measures the sliders and figures added with VRMX-A D52 (Spec-F and Spec-M);
 the method is unchanged. 0.29 (2026-12-22): a robe or an apron made to swing keeps still over a dress or a skirt that does
@@ -535,6 +536,22 @@ In this order (smoothing after the clearance would pull pushed cloth back into t
   computed against, so a stale one is recognised.
 - **Outfit > Fit** hand adjustments are applied after the automatic fit, as small corrections.
 
+### 5.7.1 What is pinned to the trunk
+
+In force since 0.33, open to review (VRMX-W W58, which says which items). A backpack is stiff and on one bone, so it is
+neither Spec-fitted nor skinned. It is laid against the body once, for a body and the clothes worn, and rides its bone.
+
+1. **With the skin.** Each of its points moves from where the bone takes it by what the trunk's skin round it has moved from
+   there, averaged over all of that skin up to 20 cm (in squares: d² − d²ₘᵢₙ < 0.04 m²) farther off than the nearest, with the
+   weight (1 − (d² − d²ₘᵢₙ) / 0.04)⁴. So wide an average lets a stiff thing keep its form.
+2. **Clear.** A point that lay within 4 cm of the skin on Spec is to be as far from it here, up to 15 mm, and 2 mm outside any
+   cloth worn that lies within 8 cm of the skin there, and no farther than the next skin (beside an armpit the sleeve is the
+   arm's). What falls short is pushed out along the skin's normal, and
+   everything within 6 cm goes along, less with distance. Again until nothing falls short by half a millimeter, 12 times at most.
+3. **On Spec with nothing worn under it,** nothing moves.
+
+Its normals are kept. With its hand adjustments, it is laid first and adjusted after, on screen as in `avatar.vrm`.
+
 ### 5.8 Built again from its source
 
 Spec-fit moves a garment it knows only as a model. A garment that keeps the source it was made from (VRMX-W §10) can
@@ -937,6 +954,15 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.21 Changes from version 0.32
+
+2026-12-24, in force, open to review (VRMX-W W58). No file changes; a character that wears a backpack, a belt or another
+thing pinned to the trunk without a source is drawn differently, on another body than Spec's or over clothes.
+
+| | Where | 0.32 | 0.33 |
+|---|---|---|---|
+| W58 | §5.7.1 | it followed its bone as it lay on Spec | it is laid against the body and over what is worn |
 
 ## 12.20 Changes from version 0.31
 
