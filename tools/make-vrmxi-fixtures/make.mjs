@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes fixtures-vrmxi/: a valid item of each VRMX-I M1 type and a plain prop, a VRMX-W with a world form
+// Writes fixtures-vrmxi/: a valid item of each VRMX-I type (§2) and a plain prop, a VRMX-W with a world form
 // (VRMX-W §5.6), and invalid ones that each break one rule of VRMX-I §13 or VRMX-W §13 World form, with expected.json.
 // Node 22 or later, no dependencies.
 //
@@ -251,6 +251,19 @@ const MODELS = {
     ],
   }),
   spawn: () => ({ name: 'Player start', roots: ['Spawn'], nodes: [{ name: 'Spawn' }] }),
+  cart: () => ({
+    name: 'Hand cart', roots: ['Cart'],
+    nodes: [
+      { name: 'Cart', children: ['Chassis'] },
+      { name: 'Chassis', t: [0, 0.5, 0], motion: { mass: 120 }, children: ['Bed', 'Bench', 'Wheel FL', 'Wheel FR', 'Wheel BL', 'Wheel BR', 'Driver', 'Passenger', 'Driver exit', 'Passenger exit', 'Reach'] },
+      { name: 'Bed', box: { size: [1.0, 0.2, 1.8], color: '#8a6238' }, collider: box3([1.0, 0.2, 1.8]) },
+      { name: 'Bench', t: [0, 0.25, 0.2], box: { size: [1.0, 0.3, 0.4], color: '#7a5230' }, collider: box3([1.0, 0.3, 0.4]) },
+      ...[['FL', 0.6, 0.65], ['FR', -0.6, 0.65], ['BL', 0.6, -0.65], ['BR', -0.6, -0.65]].map(([n, x, z]) => ({ name: `Wheel ${n}`, t: [x, -0.25, z], box: { size: [0.08, 0.5, 0.5], color: '#4a3020' } })),
+      { name: 'Driver', t: [0.25, 0.42, 0.2] }, { name: 'Passenger', t: [-0.25, 0.42, 0.2] },
+      { name: 'Driver exit', t: [1.1, -0.5, 0.2] }, { name: 'Passenger exit', t: [-1.1, -0.5, 0.2] },
+      { name: 'Reach', t: [0, 0.2, 0], trigger: box3([3.0, 1.6, 3.4]) },
+    ],
+  }),
 };
 
 // ---------------------------------------------------------------- the manifests
@@ -380,6 +393,22 @@ const ITEMS = {
       spawn: { node: 'Spawn' },
     }),
   }),
+  cart: () => ({
+    model: MODELS.cart(),
+    manifest: base('9d0e1f2a-3b4c-4d5e-8f60-b7c8d9eaf008', 'Hand cart', 'vehicle', {
+      tags: ['vehicle:cart'],
+      verbs: [{ verb: 'sit', prompt: 'Get in', reach: 'Reach' }],
+      seat: { points: [{ node: 'Driver', exit: 'Driver exit' }, { node: 'Passenger', exit: 'Passenger exit' }] },
+      vehicle: {
+        body: 'Chassis',
+        wheels: [['FL', true], ['FR', true], ['BL', false], ['BR', false]].map(([n, front]) => ({ node: `Wheel ${n}`, radius: 0.25, steer: front, drive: !front })),
+        suspension: { rest: 0.2, travel: 0.12, stiffness: 40, compression: 2.6, relaxation: 3.4 },
+        grip: { friction: 2.5, side: 1 },
+        engine: { force: 300, reverse: 120, brake: 9, maxSpeed: 4, maxSteer: 0.5, steerSpeed: 2 },
+        driver: 0,
+      },
+    }),
+  }),
 };
 
 /** An item → its .vrmxi bytes; opts.first puts that entry before the manifest (a fault). */
@@ -424,6 +453,7 @@ const VALID = {
   'items/switch.vrmxi': [() => pack(ITEMS.switch()), 'a light switch: a kinematic lever with a capsule collider, FlipOn and FlipOff animations played by the off and on states, lamp meshes shown by state, use verbs offered by state', 'VRMX-I §2, §7, §7.1, §8'],
   'items/stool.vrmxi': [() => pack(ITEMS.stool()), 'a stool (seat): a dynamic body of cylinder colliders, one seat point with its exit, a sit verb that brings the character to the exit point first', 'VRMX-I §2, §8, §8.2'],
   'items/spawn.vrmxi': [() => pack(ITEMS.spawn()), 'a player start (spawnPoint): one node, no mesh, no collider, no verbs', 'VRMX-I §2, §8.3'],
+  'items/cart.vrmxi': [() => pack(ITEMS.cart()), 'a hand cart (vehicle): a dynamic chassis with two box colliders, four wheels without any, the front pair steering and the rear pair driving, a driver\'s and a passenger\'s seat whose exits ride along, a sit verb', 'VRMX-I §2, §8, §8.2, §8.4'],
   'items/sword-world.vrmxw': [() => wearable(), 'the short sword (fixtures/items/states-pinned.vrmxw) with a world form, as its next revision: world.glb lying down with a dynamic body, a box and a capsule collider and a reach sensor; world.type pickup; take puts it on held. Its other entries are the wearable\'s, byte for byte', 'VRMX-W §5.6, §12.2, W32, W34; VRMX-I §9, I24'],
 };
 
@@ -455,6 +485,16 @@ const INVALID = [
     make: () => { const it = ITEMS.door(); it.manifest.verbs = []; return pack(it); } },
   { file: 'invalid/seat-without-seat.vrmxi', rule: 'a seat says where a character sits (seat)', section: 'VRMX-I §2, §8.2', spec: ['schema.vrmxi'],
     make: () => { const it = ITEMS.stool(); delete it.manifest.seat; return pack(it); } },
+  { file: 'invalid/vehicle-without-vehicle.vrmxi', rule: 'a vehicle says what it drives on (vehicle)', section: 'VRMX-I §2, §8.4', spec: ['schema.vrmxi'],
+    make: () => { const it = ITEMS.cart(); delete it.manifest.vehicle; return pack(it); } },
+  { file: 'invalid/vehicle-body-kinematic.vrmxi', rule: 'a vehicle\'s body is a node with a dynamic body', section: 'VRMX-I §8.4, §13 Vehicle', spec: ['vrmxi.vehicle'],
+    make: () => pack({ ...ITEMS.cart(), model: withModel('cart', (m) => { nodeOf(m, 'Chassis').motion = { isKinematic: true, mass: 120 }; }) }) },
+  { file: 'invalid/vehicle-wheel-left-behind.vrmxi', rule: 'a vehicle\'s wheels are under its chassis', section: 'VRMX-I §8.4, §13 Vehicle', spec: ['vrmxi.vehicle'],
+    make: () => pack({ ...ITEMS.cart(), model: withModel('cart', (m) => { const c = nodeOf(m, 'Chassis'); c.children = c.children.filter((n) => n !== 'Wheel BR'); nodeOf(m, 'Cart').children.push('Wheel BR'); }) }) },
+  { file: 'invalid/vehicle-nothing-drives.vrmxi', rule: 'at least one wheel of a vehicle drives', section: 'VRMX-I §8.4, §13 Vehicle', spec: ['vrmxi.vehicle'],
+    make: () => { const it = ITEMS.cart(); for (const w of it.manifest.vehicle.wheels) w.drive = false; return pack(it); } },
+  { file: 'invalid/vehicle-driver-without-seat.vrmxi', rule: 'a vehicle\'s driver is one of its seat points', section: 'VRMX-I §8.4, §13 Vehicle', spec: ['vrmxi.vehicle'],
+    make: () => { const it = ITEMS.cart(); it.manifest.vehicle.driver = 2; return pack(it); } },
   { file: 'invalid/unknown-type.vrmxi', rule: 'type is one of §2\'s or an x-<vendor>.<name>', section: 'VRMX-I §2, §13 Type', spec: ['schema.vrmxi'],
     make: () => { const it = ITEMS.chest(); it.manifest.type = 'lootbox'; return pack(it); } },
   { file: 'invalid/version-newer.vrmxi', rule: 'a game item format newer than the reader knows is refused', section: 'item core §10 Manifest', spec: ['schema.vrmxi'],
@@ -481,7 +521,7 @@ for (const [file, [make, what, covers]] of Object.entries(VALID)) out[file] = { 
 for (const f of INVALID) out[f.file] = { bytes: f.make(), ...f };
 const expected = {
   format: 'vrmxa-fixtures', version: 1,
-  note: 'Items for VRMX-I 0.3 (vrmx-i/VRMX-I.md) on the item core (shared/ITEM.md), and VRMX-W 0.18 items with a world form (vrmx-w/VRMX-W.md §5.6). A valid file passes with nothing to report. An invalid file breaks one rule: `rule` and `section` name it, and `spec` lists the codes tools/check reports for it. The reference library reads neither VRMX-I nor world forms yet, so there is no `library`. Sizes are bytes; Git LFS keeps the files.',
+  note: 'Items for VRMX-I 0.6 (vrmx-i/VRMX-I.md) on the item core (shared/ITEM.md), and VRMX-W 0.18 items with a world form (vrmx-w/VRMX-W.md §5.6). A valid file passes with nothing to report. An invalid file breaks one rule: `rule` and `section` name it, and `spec` lists the codes tools/check reports for it. The reference library reads neither VRMX-I nor world forms yet, so there is no `library`. Sizes are bytes; Git LFS keeps the files.',
   generator: GEN,
   valid: Object.fromEntries(Object.entries(VALID).map(([file]) => [file, { what: out[file].what, covers: out[file].covers, size: out[file].bytes.length, sha256: sha256(out[file].bytes) }])),
   invalid: Object.fromEntries(INVALID.map((f) => [f.file, { rule: f.rule, section: f.section, spec: f.spec, size: out[f.file].bytes.length, sha256: sha256(out[f.file].bytes) }])),

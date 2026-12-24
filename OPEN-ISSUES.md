@@ -129,8 +129,10 @@ as it is, put on in its `take` verb's `to` state (I24).
 
 **Proposed 2026-12-22 for review**, from the VRMX Engine's move to VRMX-I 0.3 (VRMX-I 0.4): a character without a closet
 takes a `.vrmxw` into the game's inventory (I26); an item put on from the closet's own copy falls back to that copy's default
-state (I27); a saved game keeps what was taken, worn or not (I28). Also recorded: a closet entry has no `revision` (G25), and
-the engine's `vehicle` section still has to be written into the draft (VRMX-I Q11).
+state (I27); a saved game keeps what was taken, worn or not (I28). Also recorded: a closet entry has no `revision` (G25).
+
+**Proposed 2026-12-24 for review**, from the VRMX Engine and VRMX Studio's 3D Builder: the `vehicle` type and its section
+(VRMX-I 0.6, §8.4, I30), with a schema, the checker's rows and fixtures. It closes VRMX-I Q11.
 
 **Proposed 2026-12-06 for review, and accepted by the operator as written 2026-12-12** (from VRMX Studio Web's Avatar
 Editor, phase 1 step 6):

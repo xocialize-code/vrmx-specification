@@ -1,7 +1,7 @@
 # Item fixtures (VRMX-I, and VRMX-W with a world form)
 
-Test files for VRMX-I (0.3 and 0.4: 0.4 changes no file) ([`vrmx-i/VRMX-I.md`](../vrmx-i/VRMX-I.md)), on the [item core](../shared/ITEM.md): one
-valid item of each M1 type and a plain prop, a VRMX-W with a world form ([VRMX-W §5.6](../vrmx-w/VRMX-W.md#56-the-world-form-worldglb)),
+Test files for VRMX-I 0.6 ([`vrmx-i/VRMX-I.md`](../vrmx-i/VRMX-I.md)), on the [item core](../shared/ITEM.md): one
+valid item of each type and a plain prop, a VRMX-W with a world form ([VRMX-W §5.6](../vrmx-w/VRMX-W.md#56-the-world-form-worldglb)),
 and files a reader must refuse, each breaking one rule of [VRMX-I §13](../vrmx-i/VRMX-I.md#13-checks) or VRMX-W §13
 World form.
 [`expected.json`](expected.json) says, for every file, what it is, the sections it covers, and what a checker
@@ -31,7 +31,7 @@ physics reader (`@vrmxg/physics`, `khr.js`) finds its colliders and sensors with
 `KHR_physics_rigid_bodies`: a collider on a node under a node with `motion` belongs to that body (the door's leaf,
 the chest's lid, the switch's lever).
 
-**Size.** About 235 KB in all, kept in Git LFS: the valid items 55 KB, the invalid ones 180 KB.
+**Size.** About 280 KB in all, kept in Git LFS: the valid items 60 KB, the invalid ones 220 KB.
 
 **Licence.** The models are under the VRM Public License 1.0, as the other fixtures are, and each file's `meta` says
 what it allows; `expected.json` and this README are under CC-BY-4.0 ([`LICENSE.md`](../LICENSE.md)).
@@ -55,6 +55,7 @@ Each passes with nothing to report: no error and no warning.
 | `items/switch.vrmxi` | 8,218 | a light switch: a kinematic lever with a capsule collider, FlipOn and FlipOff animations played by the off and on states, lamp meshes shown by state, use verbs offered by state | VRMX-I §2, §7, §7.1, §8 |
 | `items/stool.vrmxi` | 6,613 | a stool (seat): a dynamic body of cylinder colliders, one seat point with its exit, a sit verb that brings the character to the exit point first | VRMX-I §2, §8, §8.2 |
 | `items/spawn.vrmxi` | 1,481 | a player start (spawnPoint): one node, no mesh, no collider, no verbs | VRMX-I §2, §8.3 |
+| `items/cart.vrmxi` | 8,135 | a hand cart (vehicle): a dynamic chassis with two box colliders, four wheels without any, the front pair steering and the rear pair driving, a driver's and a passenger's seat whose exits ride along, a sit verb | VRMX-I §2, §8, §8.2, §8.4 |
 | `items/sword-world.vrmxw` | 12,319 | the short sword (`fixtures/items/states-pinned.vrmxw`) with a world form, as its next revision: world.glb lying down with a dynamic body, a box and a capsule collider and a reach sensor; world.type pickup; take puts it on held. Its other entries are the wearable's, byte for byte | VRMX-W §5.6, §12.2, W32, W34; VRMX-I §9, I24 |
 
 Not covered yet: a state's `morphs` (VRMX-W's `states-shown.vrmxw` covers `show`; no fixture here has morph targets),
@@ -81,6 +82,11 @@ fails only for its own rule. The last column lists the codes `tools/check` repor
 | `invalid/node-name-twice.vrmxi` | 9,148 | node names are unique in a model the manifest names nodes in | item core §5, IC5; VRMX-I §5, I8, §13 Model | vrmxi.nodes |
 | `invalid/door-without-open.vrmxi` | 8,853 | a door offers open | VRMX-I §2, §13 Type | vrmxi.type |
 | `invalid/seat-without-seat.vrmxi` | 6,511 | a seat says where a character sits (seat) | VRMX-I §2, §8.2 | schema.vrmxi |
+| `invalid/vehicle-without-vehicle.vrmxi` | 7,244 | a vehicle says what it drives on (vehicle) | VRMX-I §2, §8.4 | schema.vrmxi |
+| `invalid/vehicle-body-kinematic.vrmxi` | 8,155 | a vehicle's body is a node with a dynamic body | VRMX-I §8.4, §13 Vehicle | vrmxi.vehicle |
+| `invalid/vehicle-wheel-left-behind.vrmxi` | 8,135 | a vehicle's wheels are under its chassis | VRMX-I §8.4, §13 Vehicle | vrmxi.vehicle |
+| `invalid/vehicle-nothing-drives.vrmxi` | 8,137 | at least one wheel of a vehicle drives | VRMX-I §8.4, §13 Vehicle | vrmxi.vehicle |
+| `invalid/vehicle-driver-without-seat.vrmxi` | 8,135 | a vehicle's driver is one of its seat points | VRMX-I §8.4, §13 Vehicle | vrmxi.vehicle |
 | `invalid/unknown-type.vrmxi` | 7,615 | type is one of §2's or an x-<vendor>.<name> | VRMX-I §2, §13 Type | schema.vrmxi |
 | `invalid/version-newer.vrmxi` | 8,218 | a game item format newer than the reader knows is refused | item core §10 Manifest | schema.vrmxi |
 | `invalid/manifest-not-first.vrmxi` | 6,613 | vrmxi.json is the first entry | item core §2, §10 Container | container.manifest-first |

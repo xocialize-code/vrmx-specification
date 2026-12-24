@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.5 (2026-12-22), a proposal for review as a whole; how it carries out I20–I22 was accepted by the operator on 2026-12-02 (I23–I25). 0.5 gives a
+**Status:** draft 0.6 (2026-12-24), a proposal for review as a whole; how it carries out I20–I22 was accepted by the operator on 2026-12-02 (I23–I25). 0.6 brings in the
+`vehicle` type and its section (§8.4), which the VRMX Engine drives and VRMX Studio's 3D Builder writes (I30, proposed for review). It changes no file: the vehicles that both have written so far pass as they are. 0.5 gives a
 `.vrmxi` its MIME type and type identifier (§3), which VRMX Studio needed to open one from the Finder (I29, proposed for review). 0.4 filled three
 gaps in taking (§9) that the VRMX Engine met when it moved to 0.3: a character without a closet, a state her own copy of the item lacks, and what a saved game keeps
 (I26–I28, proposed for review). Neither changes any file: every 0.3 file is a 0.5 file. 0.3 rewrote the draft on the item core: VRMX-I is the
@@ -64,13 +65,13 @@ it expects and what the engine does with it. It is optional; absent, the item is
 | `switch` | a switch, lever or button | `use` | two or more, the first the default (`off`, `on`) | a part moved by animation, or a joint |
 | `seat` | a stool, chair, bench or throne | `sit` | none needed | `seat` (§8.2): where a character sits and stands up |
 | `spawnPoint` | where a character appears | none | none | `spawn` (§8.3) |
+| `vehicle` | something a character drives or rides: a cart, a coach, a car | `sit` | none needed | `vehicle` (§8.4) and `seat` (§8.2): a dynamic chassis, its wheels, where the driver and the passengers sit |
 
 **Later types**, named here so that nobody takes the names for something else. Each needs more than
 this draft defines, and is to be specified when the engine reaches it (VRMXG M2 and later):
 
 | `type` | What | Why it waits |
 |---|---|---|
-| `vehicle` | something a character drives or rides | wheels and a raycast vehicle controller, seats that steer, entering and leaving |
 | `ladder` | something a character climbs | climbing motions and a path to climb along |
 | `screen` | a display that shows a picture, a video or a page | media sources and what a screen may load, under VRMX-A §3.5 |
 
@@ -186,6 +187,7 @@ A `.vrmxi` adds:
 | `verbs` | no | what a character can do with the item (§8) |
 | `seat` | `seat` only | where a character sits and where it stands up (§8.2) |
 | `spawn` | `spawnPoint` only | where a character appears (§8.3) |
+| `vehicle` | `vehicle` only | its chassis, wheels, suspension, grip, engine and which seat drives (§8.4) |
 
 It has none of VRMX-W's equip keys (`base`, `slot`, `kind`, `layer`, `rig`, `fit`, `attach`,
 `animations`): an item with them is a `.vrmxw` (I22). `takeable` and `wearable`, required by draft
@@ -511,6 +513,53 @@ facing its +Z. Which character spawns there is the scene's: a scene's tags (`spa
 `spawn:npc`) or connections pick it. A spawn point needs no mesh and no collider; an editor draws a
 marker for it.
 
+### 8.4 Vehicles (`vehicle`)
+
+```json
+"vehicle": {
+  "body": "Chassis",
+  "wheels": [
+    { "node": "Wheel FL", "radius": 0.26, "steer": true,  "drive": false },
+    { "node": "Wheel FR", "radius": 0.26, "steer": true,  "drive": false },
+    { "node": "Wheel BL", "radius": 0.26, "steer": false, "drive": true },
+    { "node": "Wheel BR", "radius": 0.26, "steer": false, "drive": true }
+  ],
+  "suspension": { "rest": 0.2, "travel": 0.12, "stiffness": 40, "compression": 2.6, "relaxation": 3.4 },
+  "grip": { "friction": 2.5, "side": 1 },
+  "engine": { "force": 500, "reverse": 250, "brake": 20, "maxSpeed": 6, "maxSteer": 0.5, "steerSpeed": 2 },
+  "driver": 0
+},
+"seat": { "points": [ { "node": "Driver", "exit": "Driver exit" }, { "node": "Passenger", "exit": "Passenger exit" } ] },
+"verbs": [ { "verb": "sit", "prompt": "Get in", "reach": "Reach" } ]
+```
+
+| Key | Meaning |
+|---|---|
+| `body` | the `name` of the node with the chassis' **dynamic** body (`motion` without `isKinematic`, §5.1). The colliders of the chassis, its wheels, the seat points with their exits, and the `reach` sensor of `sit` are under it, so they move with it |
+| `wheels[]` | one per wheel. `node`: a node under the chassis at the wheel's centre at rest; `radius` in metres; `steer`: it turns with the steering; `drive`: the engine drives it (at least one does); `brake` (default true): it brakes |
+| `suspension` | for every wheel: `rest`, the spring's rest length (m): the wheel hangs that far below its mounting point; `travel`, how far it gives (m); `stiffness`; `compression` and `relaxation`, its damping each way. Absent, or a key absent: the reader's defaults |
+| `grip` | `friction`, the tyres' slip friction; `side`, their sideways grip, a factor |
+| `engine` | `force` forwards and `reverse` backwards (newtons, shared among the wheels that drive); `brake` (per wheel that brakes); `maxSpeed` (m/s; backwards a third of it); `maxSteer` (rad, the wheels' angle at full lock); `steerSpeed` (rad/s, how fast the steering turns) |
+| `driver` | the index of the seat point (§8.2) whose occupant drives; default 0. The others are passengers |
+
+- **Frame.** The item's: +Y up, the front +Z. Steering by a positive angle turns towards +X, the vehicle's left.
+- **The wheels are rays.** The engine finds the ground with a ray down from each wheel, as a raycast vehicle does. A
+  wheel needs no collider and no body of its own, and has none: a collider there would belong to the chassis and hold
+  it off its springs. The wheel's node is drawn: the engine moves it with its suspension, and turns it as it steers
+  and rolls. Its axle is the node's X axis.
+- **The stiffness goes by the chassis' mass.** A spring pushes with `stiffness` × how far it gives × the chassis' mass, so
+  one value suits a light cart and a heavy coach, and the vehicle sinks by about 9.81 / (wheels × `stiffness`) metres
+  under its own weight.
+- **Getting in and out** is the `sit` verb (§8.2): the character goes to the nearest free seat point and sits, and the
+  `driver` point's occupant drives. It gets out to that point's `exit`, when it interacts again with the vehicle nearly
+  stopped. While it drives, the movement keys drive the vehicle and don't stand it up.
+- **Driving is the game's.** Which keys or stick steer, and how anybody else drives (a script, a brain), belong to the
+  engine, as focus and prompts do (§8). The manifest gives the vehicle's limits, not its controls.
+- **Parked**, with no driver, a vehicle holds its brakes.
+- **A vehicle may have states and other verbs** (§7, §8), such as a door that opens. In any one state it offers `sit` once.
+- **Not in version 1:** gears and an engine's torque curve, differentials, tyre models beyond slip friction, damage,
+  trailers, tracks (a tank), boats and aircraft. A vendor adds them under `extensions` meanwhile (§12).
+
 ## 9. Taking an item
 
 Rewritten in 0.3 (I21, I24). Draft 0.2's `takeable` flag and embedded `wearable.vrmxw` are withdrawn,
@@ -599,7 +648,7 @@ core's state keys, licence. A `.vrmxi` adds:
 | Check | Pass when |
 |---|---|
 | Manifest | `format` is `vrmxi`; there is no equip key (`base`, `slot`, `kind`, `layer`, `rig`, `fit`, `attach`, `animations`) |
-| Type | `type`, when present, is one of §2's (a later type included), or an `x-<vendor>.<name>`; an M1 type has what §2 says it needs: a door or container its `open` verb, a pickup `take`, a switch `use`, a seat `sit` and `seat`, a spawn point `spawn` |
+| Type | `type`, when present, is one of §2's (a later type included), or an `x-<vendor>.<name>`; a type has what §2 says it needs: a door or container its `open` verb, a pickup `take`, a switch `use`, a seat `sit` and `seat`, a spawn point `spawn`, a vehicle `sit`, `seat` and `vehicle` |
 | Model | `extensionsRequired` lists only §5's |
 | Shapes | every collider and sensor uses an implicit shape of §5.2, with its rules: no plane, no tapered capsule or cylinder, no mesh collider |
 | Bodies | every animated node with a collider under it is in a kinematic body; no node carries a `joint` (a warning) |
@@ -607,6 +656,7 @@ core's state keys, licence. A `.vrmxi` adds:
 | States | each `joints` key is a joint and its target within its limits; `play` and `loop` name the model's animations; `sensors` name sensors |
 | Verbs | each verb is one of §8's or an `x-` name; each `states` and `to` is a state of the item; `reach` names a sensor and `at` a node; a verb appears at most once in any state; `slot` is a VRMX-A slot, `take`, or an `x-` name |
 | Seat, spawn | each seat point's `node` and `exit`, and `spawn.node`, are nodes of the model |
+| Vehicle | `vehicle.body` names a node with a dynamic body; each wheel's `node` is under it, once, with a `radius` above 0, and so are each seat point's `node` and `exit` and the `reach` of `sit`; at least one wheel drives; `driver` is an index into `seat.points`. A collider under a wheel is a warning, as is a `vehicle` section on another type |
 | Nothing embedded | no entry is a `.vrmxw` or a `.vrmxi`. A draft 0.2 file with an embedded wearable fails this row: it is read only by §10, never passed as valid |
 
 A `.vrmxw` with a world form runs the Shapes, Bodies, Joints, States, Verbs and Seat, spawn rows
@@ -614,8 +664,8 @@ against its `world.glb` (VRMX-W §13).
 
 The specification's checker (`tools/check`) runs every row. Its codes are `schema.vrmxi` for what
 the schema (`schemas/vrmxi.schema.json`) sees, and `vrmxi.<check>` for the rest (`vrmxi.embedded` for
-Nothing embedded). `fixtures-vrmxi/` holds a valid item of each M1 type, a plain prop, a pickup that
-still carries 0.2's `takeable: false`, a `.vrmxw` with a world form, and 21 invalid files, each
+Nothing embedded). `fixtures-vrmxi/` holds a valid item of each type in §2's table, a pickup that
+still carries 0.2's `takeable: false`, a `.vrmxw` with a world form, and 26 invalid files, each
 breaking one rule (its README lists them).
 
 ## 14. What this means for the code
@@ -664,7 +714,7 @@ breaking one rule (its README lists them).
 | **I15** | *(Withdrawn by I21, 2026-12-02.)* Whose terms does a takeable item carry? | Its own, no looser than its wearable's, each permission the stricter of the two; the closet gets the wearable's own `meta` (§9 rule 7). |
 | **I16** | Does an item record the models that made it? | Yes, `madeWith`, in a voice's shape (VRMX-A §9.2, D35). Settles G21 for game items (§11). |
 | **I17** | What stays out of the format? | What an item contains, what it is wired to, who may use it, who spawns where: game data and scene connections, by `id` (§12), as VRMX-W W8. |
-| **I18** | Later types? | `vehicle`, `ladder` and `screen` are reserved and specified when the engine reaches them; vendors add `x-` types meanwhile (§2). |
+| **I18** | Later types? *(`vehicle` specified by I30, 2026-12-24.)* | `vehicle`, `ladder` and `screen` are reserved and specified when the engine reaches them; vendors add `x-` types meanwhile (§2). |
 | **I19** | Do the two sides of a joint collide? | No, as in `KHR_physics_rigid_bodies` (`enableCollision` false). For a joint to the fixed frame, the other side is the item's fixed colliders, so a door's leaf never catches on its frame (§6). VRMXG's `createRevolute` collides them by default (Rapier's default), so its item loader turns contacts off. |
 
 **Decided 2026-12-02, by the operator** (OPEN-ISSUES §6). Written into this draft in 0.3; the schema, the checker
@@ -694,6 +744,13 @@ and the fixtures follow 0.3 (§13).
 | **I28** | What does a saved game keep of a taken item? | That it was taken, worn or not, when the game doesn't write the character's file back (§9 rule 3). Recording only what is worn loses an item taken and put away. | Leave it to the game: say nothing. |
 | **I29** | How is a `.vrmxi` identified to an operating system and on the web? | As its siblings are: the MIME type `application/vnd.xocialize.vrmxi+zip` and the type identifier `com.xocialize.vrmxi`, a kind of ZIP archive (§3; OPEN-ISSUES V4). An app that shows items declares it and is offered for them. | Leave it a plain ZIP: a double click then unpacks an item instead of opening it. |
 
+**Proposed 2026-12-24, for review**, from the VRMX Engine's vehicles (its proposal of 2026-11-19, brought onto the item
+core) and VRMX Studio's 3D Builder, which writes them. Both work this way today.
+
+| | Question | Proposed | Alternative |
+|---|---|---|---|
+| **I30** | What is a vehicle? | **A seat that moves and that one occupant steers**: a dynamic chassis on wheels that are rays, with its suspension, grip and engine as limits in the file, and `sit` to get in and out (§8.4). Every physics engine at hand can build one from that (Rapier's raycast vehicle, Jolt's `VehicleConstraint`, Godot's `VehicleBody3D`), and nothing hangs on one engine's joints. A checker holds it to that (§13 Vehicle). | Wheels as bodies of their own on hinges and sliders (§6): exact contact, but each engine's joint solver drives it differently, and it needs soft joints, which version 1 has none of. |
+
 ## 16. Open questions
 
 | | Question | Where it stands |
@@ -708,4 +765,4 @@ and the fixtures follow 0.3 (§13).
 | **Q8** | **Item-brought character clips.** Should a seat or a lever bring its own `sit` or `use` clip for characters that have none, as a wearable brings sets (VRMX-W §9)? | Not in version 1: a `.vrmxi` never enters a closet, so there is nowhere to transfer them to. A game can fall back to its own default clips. A `.vrmxw` lying in the world already brings its sets when it is taken. |
 | **Q9** | **Scale.** May a scene scale an item instance, and what happens to its joints' anchors, motors and the seat points? | Proposed: uniform scale only, everything in the item's frame scales with it, masses don't. Decide with the scene format (`.vrmxs`). |
 | **Q10** | **A scene-only flag.** Should a `.vrmxw` be able to say it may lie in a scene but never enter a closet? | Open (OPEN-ISSUES §6). Without one, an item that offers no `take` can't be taken, and a scene's instance may remove `take` (§9, §12). A flag would let a maker, not a scene, say so. The VRMX Engine's view (2026-12-22): it needs none. A maker who leaves out `take` already gets it: the engine offers nothing to press, and no other way leads from a scene into a closet. |
-| **Q11** | **Vehicles.** I18 keeps `vehicle` for when the engine reaches it. It has: the VRMX Engine drives a two-seat cart written with a `vehicle` section (chassis, wheels, suspension, grip, engine, driver's seat). | Its text for §2, §4, §8.4 and §13 is written out in the engine's repository ([`VRMXI-vehicle-proposal.md`](https://github.com/xocialize-code/vrmx-engine/blob/main/VRMXI-vehicle-proposal.md), 2026-11-19), against draft 0.1. To bring in here: that text on the item core, a schema, the checker's rows and a fixture. Until then the checker reads such a file as a reserved type with an unknown key. |
+| **Q11** | ~~**Vehicles.**~~ | Written into the draft 2026-12-24, from the engine's text of 2026-11-19 ([`VRMXI-vehicle-proposal.md`](https://github.com/xocialize-code/vrmx-engine/blob/main/VRMXI-vehicle-proposal.md)): §2, §4, §8.4, §13, a schema, the checker's rows and fixtures. I30 is proposed for review. |

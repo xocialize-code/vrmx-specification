@@ -1,7 +1,7 @@
 {
   "format": "vrmxa-fixtures",
   "version": 1,
-  "note": "Items for VRMX-I 0.3 (vrmx-i/VRMX-I.md) on the item core (shared/ITEM.md), and VRMX-W 0.18 items with a world form (vrmx-w/VRMX-W.md §5.6). A valid file passes with nothing to report. An invalid file breaks one rule: `rule` and `section` name it, and `spec` lists the codes tools/check reports for it. The reference library reads neither VRMX-I nor world forms yet, so there is no `library`. Sizes are bytes; Git LFS keeps the files.",
+  "note": "Items for VRMX-I 0.6 (vrmx-i/VRMX-I.md) on the item core (shared/ITEM.md), and VRMX-W 0.18 items with a world form (vrmx-w/VRMX-W.md §5.6). A valid file passes with nothing to report. An invalid file breaks one rule: `rule` and `section` name it, and `spec` lists the codes tools/check reports for it. The reference library reads neither VRMX-I nor world forms yet, so there is no `library`. Sizes are bytes; Git LFS keeps the files.",
   "generator": "vrmx-specification tools/make-vrmxi-fixtures/make.mjs",
   "valid": {
     "items/door.vrmxi": {
@@ -45,6 +45,12 @@
       "covers": "VRMX-I §2, §8.3",
       "size": 1481,
       "sha256": "6994e7a85f4c48c6c7b7ee84347e54c37ccebacc4306f282e9a5b858bb67ff53"
+    },
+    "items/cart.vrmxi": {
+      "what": "a hand cart (vehicle): a dynamic chassis with two box colliders, four wheels without any, the front pair steering and the rear pair driving, a driver's and a passenger's seat whose exits ride along, a sit verb",
+      "covers": "VRMX-I §2, §8, §8.2, §8.4",
+      "size": 8135,
+      "sha256": "73ff74e1f3b22388193e859ea1da182041e688b722cf3b31bba3e0d349d25533"
     },
     "items/sword-world.vrmxw": {
       "what": "the short sword (fixtures/items/states-pinned.vrmxw) with a world form, as its next revision: world.glb lying down with a dynamic body, a box and a capsule collider and a reach sensor; world.type pickup; take puts it on held. Its other entries are the wearable's, byte for byte",
@@ -161,6 +167,51 @@
       ],
       "size": 6511,
       "sha256": "a1c75859571890a67b448ec2117b11bc2d16c6becc02ab073a932f1b0f2132bb"
+    },
+    "invalid/vehicle-without-vehicle.vrmxi": {
+      "rule": "a vehicle says what it drives on (vehicle)",
+      "section": "VRMX-I §2, §8.4",
+      "spec": [
+        "schema.vrmxi"
+      ],
+      "size": 7244,
+      "sha256": "a6536ee0c90d5325ee9efa607aa220db358de4db97f23652aba1892e462cfbc7"
+    },
+    "invalid/vehicle-body-kinematic.vrmxi": {
+      "rule": "a vehicle's body is a node with a dynamic body",
+      "section": "VRMX-I §8.4, §13 Vehicle",
+      "spec": [
+        "vrmxi.vehicle"
+      ],
+      "size": 8155,
+      "sha256": "e05abba35863996d8cdb976f5371546a728764c9099c386993e58345f96e0681"
+    },
+    "invalid/vehicle-wheel-left-behind.vrmxi": {
+      "rule": "a vehicle's wheels are under its chassis",
+      "section": "VRMX-I §8.4, §13 Vehicle",
+      "spec": [
+        "vrmxi.vehicle"
+      ],
+      "size": 8135,
+      "sha256": "6223606d2f9fff5de1669f5dca579ac39600645111d6985dbcf70871810a9dba"
+    },
+    "invalid/vehicle-nothing-drives.vrmxi": {
+      "rule": "at least one wheel of a vehicle drives",
+      "section": "VRMX-I §8.4, §13 Vehicle",
+      "spec": [
+        "vrmxi.vehicle"
+      ],
+      "size": 8137,
+      "sha256": "6e36bc16ab851d5df6102346ff0004314543f8dc90d1db03f02dd5c11eddfda8"
+    },
+    "invalid/vehicle-driver-without-seat.vrmxi": {
+      "rule": "a vehicle's driver is one of its seat points",
+      "section": "VRMX-I §8.4, §13 Vehicle",
+      "spec": [
+        "vrmxi.vehicle"
+      ],
+      "size": 8135,
+      "sha256": "1dd839236bfe7cdbb3c54b119604e9781c30a43c956da8ee81c67ae6ef8d20da"
     },
     "invalid/unknown-type.vrmxi": {
       "rule": "type is one of §2's or an x-<vendor>.<name>",
