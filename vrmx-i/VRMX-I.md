@@ -2,11 +2,12 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.6 (2026-12-24), a proposal for review as a whole; how it carries out I20–I22 was accepted by the operator on 2026-12-02 (I23–I25). 0.6 brings in the
+**Status:** draft 0.7 (2026-12-24), a proposal for review as a whole; how it carries out I20–I22 was accepted by the operator on 2026-12-02 (I23–I25). 0.7 says how a part moves between
+two states when it already is where it should end (§7.1, I31), and how an item offers several things to do in one state (§8, I32), both proposed for review: with them two doors of one coach open one by one. It changes no file. 0.6 brought in the
 `vehicle` type and its section (§8.4), which the VRMX Engine drives and VRMX Studio's 3D Builder writes (I30, proposed for review). It changes no file: the vehicles that both have written so far pass as they are. 0.5 gives a
 `.vrmxi` its MIME type and type identifier (§3), which VRMX Studio needed to open one from the Finder (I29, proposed for review). 0.4 filled three
 gaps in taking (§9) that the VRMX Engine met when it moved to 0.3: a character without a closet, a state her own copy of the item lacks, and what a saved game keeps
-(I26–I28, proposed for review). Neither changes any file: every 0.3 file is a 0.5 file. 0.3 rewrote the draft on the item core: VRMX-I is the
+(I26–I28, proposed for review). Neither changes any file: every 0.3 file is a 0.7 file. 0.3 rewrote the draft on the item core: VRMX-I is the
 general item, and a VRMX-W is a VRMX-I with an equip section (I20–I22, decided by the operator). What the item core
 now says is cited, not repeated; `takeable` and the embedded wearable are withdrawn, and taking is rewritten (§9).
 0.2 added the KHR form of each joint (§6.1). Proposed as **game item format version 1**, which has not been released.
@@ -29,7 +30,7 @@ lies on a counter, is taken, and goes into the closet as it is (VRMX-W §5.6, §
 
 **Decided** (§15): VRMX-I is specified here (I1, 2026-11-17). On 2026-12-02 the operator decided that VRMX-I is the
 general item, that a VRMX-W is a VRMX-I with an equip section, and that both are written on one core (I20–I22). That
-supersedes the embedded wearable (I2, AB-D-0252) and withdraws I13–I15; the operator also accepted how this draft carries that out (I23–I25). I3–I19 and I26–I29 are proposed by this draft,
+supersedes the embedded wearable (I2, AB-D-0252) and withdraws I13–I15; the operator also accepted how this draft carries that out (I23–I25). I3–I19 and I26–I32 are proposed by this draft,
 for review. The open questions are in §16.
 
 ---
@@ -433,6 +434,14 @@ uses an item comes from the character's animation sets (§8.1).
 
 - Each animation has a unique `name`; states name animations by it.
 - An animation that moves a node with a collider under it moves a kinematic body (§5.1).
+- **A node that already is where `play` leaves it stays there.** When a state is entered, each node that its `play` moves
+  is compared with where that animation leaves it. If it is there already, it doesn't move; the others play from the
+  start. So the `play` of a state brings every moving part to its place in that state, from whichever state the item
+  comes: with one door open and one shut, "both shut" moves only the open one. And a chest that goes from `closed` to
+  `locked`, which both play `Close`, keeps its lid shut. An animation that ends where it began (a bell's swing, a button's
+  press) always plays.
+- **Two doors that open one by one** are four states, one for each way they can stand: `closed`, `left-open`,
+  `right-open`, `open`. Each has a `play` that moves both doors.
 - An animation may also drive morph target weights. A state's `morphs` holds after its `play` ends.
 
 ## 8. Verbs
@@ -468,6 +477,10 @@ on a stool, speak to an intercom.
 
 - A **verb may appear more than once**, in different states: the door's `open` in `closed` reads
   "Open", in `open` "Close". In any one state, a verb appears at most once.
+- **Several things to do in one state** are several verbs, each with a `reach` of its own: beside a coach's shut door
+  "Open door", anywhere else round it "Get in". A game that offers one at a time takes the first in the list whose sensor
+  the character is in, so a file lists the verb of a small sensor before that of a large one round it. Of two doors, one
+  is `open` and the other `use`, since a verb appears once in a state.
 - A **verb not offered in the current state isn't shown**. A locked door offers nothing; the game
   unlocks it by setting its state.
 - **Focus and prompt are the engine's.** Which item a character faces (by a ray or by nearness),
@@ -557,6 +570,9 @@ marker for it.
   engine, as focus and prompts do (§8). The manifest gives the vehicle's limits, not its controls.
 - **Parked**, with no driver, a vehicle holds its brakes.
 - **A vehicle may have states and other verbs** (§7, §8), such as a door that opens. In any one state it offers `sit` once.
+- **Its doors** are nodes under the chassis that its states' animations turn, with no body and no collider of their own: a
+  kinematic body there would push the chassis it hangs on. The shape of the shut door may be a collider of the chassis,
+  which stays where it is; the open door is only drawn. The sensors to open and to shut it are under the chassis as well.
 - **Not in version 1:** gears and an engine's torque curve, differentials, tyre models beyond slip friction, damage,
   trailers, tracks (a tank), boats and aircraft. A vendor adds them under `extensions` meanwhile (§12).
 
@@ -745,11 +761,14 @@ and the fixtures follow 0.3 (§13).
 | **I29** | How is a `.vrmxi` identified to an operating system and on the web? | As its siblings are: the MIME type `application/vnd.xocialize.vrmxi+zip` and the type identifier `com.xocialize.vrmxi`, a kind of ZIP archive (§3; OPEN-ISSUES V4). An app that shows items declares it and is offered for them. | Leave it a plain ZIP: a double click then unpacks an item instead of opening it. |
 
 **Proposed 2026-12-24, for review**, from the VRMX Engine's vehicles (its proposal of 2026-11-19, brought onto the item
-core) and VRMX Studio's 3D Builder, which writes them. Both work this way today.
+core) and VRMX Studio's 3D Builder, which writes them (I30), and from the 3D Builder's coach with doors (I31, I32). Both work
+this way today.
 
 | | Question | Proposed | Alternative |
 |---|---|---|---|
 | **I30** | What is a vehicle? | **A seat that moves and that one occupant steers**: a dynamic chassis on wheels that are rays, with its suspension, grip and engine as limits in the file, and `sit` to get in and out (§8.4). Every physics engine at hand can build one from that (Rapier's raycast vehicle, Jolt's `VehicleConstraint`, Godot's `VehicleBody3D`), and nothing hangs on one engine's joints. A checker holds it to that (§13 Vehicle). | Wheels as bodies of their own on hinges and sliders (§6): exact contact, but each engine's joint solver drives it differently, and it needs soft joints, which version 1 has none of. |
+| **I31** | How does a part move into a state from another one than the author thought of? | **A node that already is where the state's `play` leaves it stays there** (§7.1). One animation for each state is enough, whatever the state before, and entering a state with the same `play` moves nothing. No key is added, and a file that is written today plays as its author meant. | An animation for each pair of states (`play` by the state it comes from): two doors need eight. A state for each way to get there: `closed` twice, which a game would have to tell apart. |
+| **I32** | How does an item offer several things to do in one state? | **Several verbs, each with its own sensor, the smallest first** (§8). A game that shows one prompt at a time offers what belongs to where the character stands. | A menu of all verbs from anywhere: a game may do that too, but a file can't count on it. |
 
 ## 16. Open questions
 
