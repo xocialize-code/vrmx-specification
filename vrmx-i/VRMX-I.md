@@ -2,12 +2,13 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.7 (2026-12-24), a proposal for review as a whole; how it carries out I20–I22 was accepted by the operator on 2026-12-02 (I23–I25). 0.7 says how a part moves between
+**Status:** draft 0.8 (2026-12-24), a proposal for review as a whole; how it carries out I20–I22 was accepted by the operator on 2026-12-02 (I23–I25). 0.8 gives the `take` verb the key `carry`: how a
+character carries what it took, a tray for instance (§8, §9, I33, proposed for review). It changes no file. 0.7 says how a part moves between
 two states when it already is where it should end (§7.1, I31), and how an item offers several things to do in one state (§8, I32), both proposed for review: with them two doors of one coach open one by one. It changes no file. 0.6 brought in the
 `vehicle` type and its section (§8.4), which the VRMX Engine drives and VRMX Studio's 3D Builder writes (I30, proposed for review). It changes no file: the vehicles that both have written so far pass as they are. 0.5 gives a
 `.vrmxi` its MIME type and type identifier (§3), which VRMX Studio needed to open one from the Finder (I29, proposed for review). 0.4 filled three
 gaps in taking (§9) that the VRMX Engine met when it moved to 0.3: a character without a closet, a state her own copy of the item lacks, and what a saved game keeps
-(I26–I28, proposed for review). Neither changes any file: every 0.3 file is a 0.7 file. 0.3 rewrote the draft on the item core: VRMX-I is the
+(I26–I28, proposed for review). Neither changes any file: every 0.3 file is a 0.8 file. 0.3 rewrote the draft on the item core: VRMX-I is the
 general item, and a VRMX-W is a VRMX-I with an equip section (I20–I22, decided by the operator). What the item core
 now says is cited, not repeated; `takeable` and the embedded wearable are withdrawn, and taking is rewritten (§9).
 0.2 added the KHR form of each joint (§6.1). Proposed as **game item format version 1**, which has not been released.
@@ -30,7 +31,7 @@ lies on a counter, is taken, and goes into the closet as it is (VRMX-W §5.6, §
 
 **Decided** (§15): VRMX-I is specified here (I1, 2026-11-17). On 2026-12-02 the operator decided that VRMX-I is the
 general item, that a VRMX-W is a VRMX-I with an equip section, and that both are written on one core (I20–I22). That
-supersedes the embedded wearable (I2, AB-D-0252) and withdraws I13–I15; the operator also accepted how this draft carries that out (I23–I25). I3–I19 and I26–I32 are proposed by this draft,
+supersedes the embedded wearable (I2, AB-D-0252) and withdraws I13–I15; the operator also accepted how this draft carries that out (I23–I25). I3–I19 and I26–I33 are proposed by this draft,
 for review. The open questions are in §16.
 
 ---
@@ -466,6 +467,7 @@ on a stool, speak to an intercom.
 | `reach` | the `name` of the sensor the character must be inside for the verb to be offered; absent: within `range` of the item's origin, facing it |
 | `range` | metres, when there is no `reach`; default 1.5 |
 | `at` | the `name` of a node the character moves to and faces (its +Z) before doing it; absent: where it stands |
+| `carry` | for `take`: the animation the character plays while it has the item, over whatever else it does (§9); absent: none |
 
 | `verb` | Does | Default `slot` |
 |---|---|---|
@@ -584,8 +586,20 @@ with its rules 1 to 7 and I13 to I15: no item embeds another. A character takes 
 
 | The item is | `take` puts it | |
 |---|---|---|
-| a `.vrmxi` | in the **game's own inventory**: a key, a coin, a note | the game's data, keyed by the item's `id` (PRD §5.13; `CLOSET.md` §6). The item never enters a closet |
+| a `.vrmxi` | in the **game's own inventory**: a key, a coin, a note | the game's data, keyed by the item's `id` (PRD §5.13; `CLOSET.md` §6). The item never enters a closet. With `carry` it is seen to be carried (below) |
 | a `.vrmxw` with a world form | in the **character's closet**, as it is | the rules below |
+
+**Carrying what is in the inventory.** A tray, a box or a stack of plates should look carried while the character walks
+about with it. The `take` verb's `carry` names the animation for that:
+
+- It is a **slot** of the character's sets (VRMX-A §8.2) if one has that name, else a **clip** the character has by that
+  name.
+- It is played **looped, on the upper body**, over walking, standing and the rest, from the moment the item is taken until
+  the item leaves the inventory: put down, handed over, used up.
+- Which bones count as the upper body and how long it fades are the engine's. So is what it does for a character that has
+  no such slot or clip: carry without a motion, or refuse to take the item. An item that must work with any character
+  has no `carry`, or a game brings the clip.
+- What goes into the closet is worn or held as its equip section says, and `carry` has no meaning there.
 
 **Taking a `.vrmxw` into the closet:**
 
@@ -670,7 +684,7 @@ core's state keys, licence. A `.vrmxi` adds:
 | Bodies | every animated node with a collider under it is in a kinematic body; no node carries a `joint` (a warning) |
 | Joints | names are unique; `type` is `hinge`, `slider` or `fixed`; `body` names a node with a dynamic body; `to` is `null` or a node with a body; a hinge or slider has a non-zero `axis`; `min` ≤ `max`; a motor's target is within the limits |
 | States | each `joints` key is a joint and its target within its limits; `play` and `loop` name the model's animations; `sensors` name sensors |
-| Verbs | each verb is one of §8's or an `x-` name; each `states` and `to` is a state of the item; `reach` names a sensor and `at` a node; a verb appears at most once in any state; `slot` is a VRMX-A slot, `take`, or an `x-` name |
+| Verbs | each verb is one of §8's or an `x-` name; each `states` and `to` is a state of the item; `reach` names a sensor and `at` a node; a verb appears at most once in any state; `slot` is a VRMX-A slot, `take`, or an `x-` name; `carry` is for `take` (else a warning) |
 | Seat, spawn | each seat point's `node` and `exit`, and `spawn.node`, are nodes of the model |
 | Vehicle | `vehicle.body` names a node with a dynamic body; each wheel's `node` is under it, once, with a `radius` above 0, and so are each seat point's `node` and `exit` and the `reach` of `sit`; at least one wheel drives; `driver` is an index into `seat.points`. A collider under a wheel is a warning, as is a `vehicle` section on another type |
 | Nothing embedded | no entry is a `.vrmxw` or a `.vrmxi`. A draft 0.2 file with an embedded wearable fails this row: it is read only by §10, never passed as valid |
@@ -761,14 +775,15 @@ and the fixtures follow 0.3 (§13).
 | **I29** | How is a `.vrmxi` identified to an operating system and on the web? | As its siblings are: the MIME type `application/vnd.xocialize.vrmxi+zip` and the type identifier `com.xocialize.vrmxi`, a kind of ZIP archive (§3; OPEN-ISSUES V4). An app that shows items declares it and is offered for them. | Leave it a plain ZIP: a double click then unpacks an item instead of opening it. |
 
 **Proposed 2026-12-24, for review**, from the VRMX Engine's vehicles (its proposal of 2026-11-19, brought onto the item
-core) and VRMX Studio's 3D Builder, which writes them (I30), and from the 3D Builder's coach with doors (I31, I32). Both work
-this way today.
+core) and VRMX Studio's 3D Builder, which writes them (I30), from the 3D Builder's coach with doors (I31, I32), and from the engine's sample games, whose
+trays are carried (I33). Both work this way today.
 
 | | Question | Proposed | Alternative |
 |---|---|---|---|
 | **I30** | What is a vehicle? | **A seat that moves and that one occupant steers**: a dynamic chassis on wheels that are rays, with its suspension, grip and engine as limits in the file, and `sit` to get in and out (§8.4). Every physics engine at hand can build one from that (Rapier's raycast vehicle, Jolt's `VehicleConstraint`, Godot's `VehicleBody3D`), and nothing hangs on one engine's joints. A checker holds it to that (§13 Vehicle). | Wheels as bodies of their own on hinges and sliders (§6): exact contact, but each engine's joint solver drives it differently, and it needs soft joints, which version 1 has none of. |
 | **I31** | How does a part move into a state from another one than the author thought of? | **A node that already is where the state's `play` leaves it stays there** (§7.1). One animation for each state is enough, whatever the state before, and entering a state with the same `play` moves nothing. No key is added, and a file that is written today plays as its author meant. | An animation for each pair of states (`play` by the state it comes from): two doors need eight. A state for each way to get there: `closed` twice, which a game would have to tell apart. |
 | **I32** | How does an item offer several things to do in one state? | **Several verbs, each with its own sensor, the smallest first** (§8). A game that shows one prompt at a time offers what belongs to where the character stands. | A menu of all verbs from anywhere: a game may do that too, but a file can't count on it. |
+| **I33** | How is something carried that isn't worn? | **The `take` verb names an animation, `carry`**, that plays on the upper body while the item is in the inventory (§8, §9). A tray looks carried in every game without a rule in each. | An equip section for every tray: it would then be a `.vrmxw`, fitted to one base model, and go into a closet. Or the game's own business: each game would have to know each tray. |
 
 ## 16. Open questions
 

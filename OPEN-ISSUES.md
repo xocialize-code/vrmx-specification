@@ -133,7 +133,8 @@ state (I27); a saved game keeps what was taken, worn or not (I28). Also recorded
 
 **Proposed 2026-12-24 for review**, from the VRMX Engine and VRMX Studio's 3D Builder: the `vehicle` type and its section
 (VRMX-I 0.6, §8.4, I30), with a schema, the checker's rows and fixtures. It closes VRMX-I Q11. And how the parts of an item move
-between states, and how it offers several things to do in one state (VRMX-I 0.7, §7.1 and §8, I31 and I32): text only.
+between states, and how it offers several things to do in one state (VRMX-I 0.7, §7.1 and §8, I31 and I32): text only. And how something is carried that isn't worn (VRMX-I 0.8, §8 and §9, I33): the
+key `carry` of the `take` verb, in the schema too.
 
 **Proposed 2026-12-06 for review, and accepted by the operator as written 2026-12-12** (from VRMX Studio Web's Avatar
 Editor, phase 1 step 6):
