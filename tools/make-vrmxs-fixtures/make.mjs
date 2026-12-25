@@ -65,7 +65,7 @@ const room = () => {
     { id: 'stool-1', type: 'Item', parent: 'seats', asset: 'stool' },
     { id: 'stool-2', type: 'Item', parent: 'seats', asset: 'stool', transform: { p: [0, 0, 1], q: [0, 0.7071068, 0, 0.7071068], s: [1.1, 1.1, 1.1] } },
     { id: 'door', type: 'Item', parent: 'root', asset: 'door', transform: { p: [0, 0, -3] }, props: { state: 'locked' } },
-    { id: 'switch', type: 'Item', parent: 'root', asset: 'switch', transform: { p: [-1, 1.1, -3] } },
+    { id: 'switch', type: 'Item', parent: 'root', asset: 'switch', transform: { p: [-1, 0, -3] } },
     { id: 'sword', type: 'Item', parent: 'root', asset: 'sword', transform: { p: [-1, 0, 0] } },
   ];
   s.doc.connections = [{ from: 'switch', signal: 'verb', to: 'door', call: 'enterState', args: { state: 'open' } }];
@@ -80,12 +80,12 @@ const placed = (change = (d) => json(d)) => {
   s.doc.connections = [{ from: 'pair-1/left', signal: 'verb', to: 'pair-2', call: 'hide' }];
   return s;
 };
-const project = () => ({ format: 'vrmxs', version: 1, id: 'small-room', assets: [{ id: 'stool', type: 'vrmxi', ref: 'items/stool.vrmxi' }], nodes: [{ id: 'root', type: 'Node3D' }, { id: 'stool-1', type: 'Item', parent: 'root', asset: 'stool' }, { id: 'what-is-this', type: 'x-studio.Fountain', parent: 'root', props: { height: 2 } }] });
+const project = () => ({ format: 'vrmxs', version: 1, id: 'small-room', assets: [{ id: 'stool', type: 'vrmxi', ref: 'items/stool.vrmxi' }], nodes: [{ id: 'root', type: 'Node3D' }, { id: 'stool-1', type: 'Item', parent: 'root', asset: 'stool' }, { id: 'what-is-this', type: 'x-studio.Fountain', parent: 'root', props: { height: 2 } }, { id: 'ceiling', type: 'Node3D', parent: 'root', tags: ['overhead'], transform: { p: [0, 3, 0] } }] });
 
 const VALID = {
   'scenes/small-room.vrmxs': [() => pack(room()), 'a container: walls, two stools from one file, a door, a switch that opens it, a sword to take, light, sky and an entrance', ['VRMX-S §3', '§4', '§5', '§6', '§8', '§9']],
   'scenes/two-pairs.vrmxs': [() => pack(placed()), 'a container with a scene placed twice in it, once with an override', ['VRMX-S §7']],
-  'scenes/project.vrmxs': [() => json(project()), 'the project form: the document alone, with paths into the project, and a node type nobody knows', ['VRMX-S §2', '§6']],
+  'scenes/project.vrmxs': [() => json(project()), 'the project form: the document alone, with paths into the project, a node type nobody knows, and a place overhead', ['VRMX-S §2', '§6']],
 };
 const broken = (change) => () => { const s = room(); change(s.doc, s); return pack(s); }, node = (d, id) => d.nodes.find((n) => n.id === id);
 const INVALID = [
@@ -111,6 +111,7 @@ const INVALID = [
   ['container-in-container', 'a scene in a scene is a document', '§7, S9, §12 Placed scenes', ['vrmxs.placed'], () => pack(placed(() => pack(room())))],
   ['placed-scene-incomplete', 'a placed scene\'s files are entries of the same container', '§7, §12 Placed scenes', ['vrmxs.placed'], () => pack(placed((d) => json({ ...d, assets: [{ ...d.assets[0], ref: 'items/stool.vrmxi' }] })))],
   ['script-inside', 'a scene holds no code', '§1, §12 No code', ['vrmxs.code'], () => { const s = room(); s.put(enc('export default () => {};\n'), 'js'); return pack(s); }],
+  ['tags-no-list', 'tags is a list of words', '§6, S10, §12 Nodes', ['schema.vrmxs'], () => { const d = project(); d.nodes.at(-1).tags = 'overhead'; return json(d); }],
   ['project-parent-unknown', 'a parent is a node of the scene, in the project form too', '§6, §12 Nodes', ['vrmxs.node'], () => { const d = project(); d.nodes[1].parent = 'floor'; return json(d); }],
 ].map(([name, rule, section, spec, make]) => ({ file: `invalid/${name}.vrmxs`, rule, section: `VRMX-S ${section}`, spec, make }));
 
@@ -118,7 +119,7 @@ const out = Object.fromEntries([...Object.entries(VALID).map(([f, [make]]) => [f
 const facts = (f) => ({ size: out[f].length, sha256: sha256(out[f]) });
 const expected = {
   format: 'vrmxa-fixtures', version: 1,
-  note: 'Scenes for VRMX-S 0.1 (vrmx-s/VRMX-S.md). A valid file passes with nothing to report. An invalid file breaks one rule: `rule` in plain words, `section` where the draft states it, `spec` the codes this repository\'s checker reports.',
+  note: 'Scenes for VRMX-S 0.2 (vrmx-s/VRMX-S.md). A valid file passes with nothing to report. An invalid file breaks one rule: `rule` in plain words, `section` where the draft states it, `spec` the codes this repository\'s checker reports.',
   generator: GEN,
   valid: Object.fromEntries(Object.entries(VALID).map(([f, [, what, covers]]) => [f, { what, covers, ...facts(f) }])),
   invalid: Object.fromEntries(INVALID.map((f) => [f.file, { rule: f.rule, section: f.section, spec: f.spec, ...facts(f.file) }])),

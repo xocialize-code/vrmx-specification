@@ -140,7 +140,8 @@ key `carry` of the `take` verb, in the schema too.
 the checker's rows and `fixtures-vrmxs/`. It answers the outline's six questions (S1 to S6) and adds S7 to S9: the scene document
 of the VRMX Engine is the manifest; the files are in the scene's container, whole, unchanged and named by content; items are scaled evenly only, which is
 also VRMX-I Q9's proposal; a `Marker` says where somebody enters; the container is `application/vnd.xocialize.vrmxs+zip`. Its open
-questions are SQ1 to SQ4: animations of a scene, budgets, film sequences, and which behaviours every app knows.
+questions are SQ1 to SQ4: animations of a scene, budgets, film sequences, and which behaviours every app knows. Draft 0.2 adds S10: `tags` on a node, and
+`overhead` for what steps aside when somebody looks in from above, in the schema and a fixture.
 
 **Proposed 2026-12-06 for review, and accepted by the operator as written 2026-12-12** (from VRMX Studio Web's Avatar
 Editor, phase 1 step 6):

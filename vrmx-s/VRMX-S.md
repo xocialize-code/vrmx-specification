@@ -3,10 +3,11 @@
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in
 [VRMX.md](../VRMX.md); what an item's file has in common with this one is in the [item core](../shared/ITEM.md).
 
-**Status:** draft 0.1 (2026-12-24), a proposal for review as a whole. It is written from what the VRMX Engine's scenes
+**Status:** draft 0.2 (2026-12-24), a proposal for review as a whole. It is written from what the VRMX Engine's scenes
 have been since its first milestone (`format: "vrmxs"`, version 1, which this draft doesn't change) and from what VRMX
 Studio needs to open a scene somebody was sent. Until then this file was an outline with six questions, S1 to S6; they
-are answered in §13. Proposed as **scene format version 1**, which has not been released.
+are answered in §13. Proposed as **scene format version 1**, which has not been released. Draft 0.2, of the same day,
+adds `tags` to a node and the first tag that every reader knows, `overhead` (§6, S10).
 **Builds on:** [`VRMX.md`](../VRMX.md) (F1 to F12), [`shared/ITEM.md`](../shared/ITEM.md), [`vrmx-i/VRMX-I.md`](../vrmx-i/VRMX-I.md)
 (what stands in a scene), [`vrmx-w/VRMX-W.md`](../vrmx-w/VRMX-W.md) (§5.6, a worn item that lies in the world) and
 [`vrmx-a/VRMX-A.md`](../vrmx-a/VRMX-A.md) (who stands in it, and §3.5, the rules for untrusted input).
@@ -149,7 +150,7 @@ incomplete:** a writer refuses to pack it and names the setting.
 `nodes` is a flat list. Each has an `id` (unique in the scene, of letters, digits, `-` and `_`), a `type` and, unless it is a root, the `parent` it belongs
 to; the order in the list is the order among siblings. `name` is what a person reads. `transform` is a place `p` in metres, a rotation `q` (a
 quaternion, x y z w) and a scale `s`, all optional, from the parent. Metres, +Y up, +Z forward, right-handed, as in VRM 1.0
-and the item core.
+and the item core. `tags` is a list of words about the node, for whoever looks for it: a game's own, or the one below.
 
 A reader that shows a scene knows these types:
 
@@ -171,6 +172,11 @@ type with its settings, and they may all stand in a scene. **A reader leaves out
 saves, and says what it left out.**
 
 **Scale** (VRMX-I Q9). `s` is three numbers. For an `Item` or a `Character`, and for every node above one, they are equal. Its colliders, joints, seats and sensors scale with it, and its mass doesn't. A `Model` may be scaled freely.
+
+**What hangs over a place** (S10). The tag `overhead` marks what is above the heads of those inside: a ceiling, a roof, the
+floor above. A reader that shows the scene leaves such a node, and all that belongs to it, out of the picture while the camera is higher than
+its underside, so that somebody who looks in from above sees the room. That is for the picture alone. What it stops, it still stops, and its shadow is the
+reader's choice. A reader that doesn't know the tag shows the ceiling, and nothing else changes.
 
 ## 7. A scene in a scene
 
@@ -248,6 +254,12 @@ The specification's checker (`tools/check`) runs every row. Its codes are `schem
 | **S7** | What is the manifest? | **The scene document itself,** with the container's keys added (§4) | A small manifest beside a separate scene file: two documents that can disagree |
 | **S8** | How are the files inside named? | **By their content** (§3) | By the item's `id`: two saves of one chair couldn't stand in one scene |
 | **S9** | What is a scene placed in a scene? | **A document in the same container** (§7), sharing its files | A container in the container: files twice, and depth to limit |
+
+**Proposed 2026-12-24, for review,** when VRMX Studio let somebody walk through a scene that until then was only looked into:
+
+| | Question | Proposed | Alternative |
+|---|---|---|---|
+| **S10** | A room needs a ceiling for whoever walks in it, and none for whoever looks in from above. How does a scene say which part that is? | **A tag,** `overhead`, on the node (§6). The reader decides by the height of the camera, so a scene needs no two versions of a room | A setting of `Model` only: a lamp or a skylight that hangs there too would stay in the air. Or two rooms, one of them open: files twice, and every scene that uses the room has to choose. Or nothing, with the reader guessing from the shape |
 
 ## 14. Open questions
 

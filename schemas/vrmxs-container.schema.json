@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/xocialize-code/vrmxa-spec/raw/main/schemas/vrmxs-container.schema.json",
   "title": "VRMX-S scene document inside a container (vrmxs.json as the first entry), scene format version 1",
-  "description": "VRMX-S §4, the column Container (draft 0.1): vrmxs.schema.json, and what a scene that is passed on needs besides.",
+  "description": "VRMX-S §4, the column Container (draft 0.2): vrmxs.schema.json, and what a scene that is passed on needs besides.",
   "type": "object",
   "allOf": [
     {

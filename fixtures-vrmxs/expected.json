@@ -1,7 +1,7 @@
 {
   "format": "vrmxa-fixtures",
   "version": 1,
-  "note": "Scenes for VRMX-S 0.1 (vrmx-s/VRMX-S.md). A valid file passes with nothing to report. An invalid file breaks one rule: `rule` in plain words, `section` where the draft states it, `spec` the codes this repository's checker reports.",
+  "note": "Scenes for VRMX-S 0.2 (vrmx-s/VRMX-S.md). A valid file passes with nothing to report. An invalid file breaks one rule: `rule` in plain words, `section` where the draft states it, `spec` the codes this repository's checker reports.",
   "generator": "vrmx-specification tools/make-vrmxs-fixtures/make.mjs",
   "valid": {
     "scenes/small-room.vrmxs": {
@@ -14,8 +14,8 @@
         "§8",
         "§9"
       ],
-      "size": 42926,
-      "sha256": "330f868d2d1cad51c5a5881a491f0be0dc912a99cf0103600aae6578977628ea"
+      "size": 42924,
+      "sha256": "9a6ae7fa0dbb2a24d419fbbcff89eb1b80e6f3cf5de9a02f8db0e6e0618e5935"
     },
     "scenes/two-pairs.vrmxs": {
       "what": "a container with a scene placed twice in it, once with an override",
@@ -26,13 +26,13 @@
       "sha256": "e761ff7cf409a2c6dd4d6f00fc0cfc1cce39796ac69b988c44347a639352a6dd"
     },
     "scenes/project.vrmxs": {
-      "what": "the project form: the document alone, with paths into the project, and a node type nobody knows",
+      "what": "the project form: the document alone, with paths into the project, a node type nobody knows, and a place overhead",
       "covers": [
         "VRMX-S §2",
         "§6"
       ],
-      "size": 304,
-      "sha256": "64292d3d99280b6b07dc96667d00f3adbf792bdae8d1834fdafa7f44f523e30a"
+      "size": 399,
+      "sha256": "d80bf80e8bc58bb987bc8681820ed62960764dd33967138d1d7fd7462d1a3ce2"
     }
   },
   "invalid": {
@@ -42,8 +42,8 @@
       "spec": [
         "container.manifest-first"
       ],
-      "size": 42926,
-      "sha256": "468d04645e4ff6b8a386a1f83ec057d14bd4ca7a7e2fd1b87519a617b91d4490"
+      "size": 42924,
+      "sha256": "16398182ba10ac86c48deff60724cc9859a566bcba7e61625d59fd04ba8873ae"
     },
     "invalid/entry-not-listed.vrmxs": {
       "rule": "every entry is in files",
@@ -51,8 +51,8 @@
       "spec": [
         "container.inventory"
       ],
-      "size": 43032,
-      "sha256": "fbecaaa21f8ac4c9b44711b6d6316d34311112d6f31ed739ed8b64589c6f206b"
+      "size": 43030,
+      "sha256": "46075f7701e7fc3936ec8bd8c4d4e90054557c7a98eece7c70ceaac2df28fc28"
     },
     "invalid/wrong-hash.vrmxs": {
       "rule": "each entry has the SHA-256 that files gives",
@@ -60,8 +60,8 @@
       "spec": [
         "container.hash"
       ],
-      "size": 42926,
-      "sha256": "4f2d25b5919fb89cd59911642f78cd41961a1e7dde717728159e58bda350452a"
+      "size": 42924,
+      "sha256": "e430abb65a5bb3d77d6709b67e1f413f836ad967e48ce2f81c85e8fad3f7e896"
     },
     "invalid/version-newer.vrmxs": {
       "rule": "a scene format newer than the reader knows is refused",
@@ -69,8 +69,8 @@
       "spec": [
         "schema.vrmxs"
       ],
-      "size": 42926,
-      "sha256": "83e71e710a0711f37bf0bad44906d6f1753f4ede08426e20faf2e3945279eedb"
+      "size": 42924,
+      "sha256": "1a1469c5e4f57d6254b8960fb6f5cf19e6e1e738a8e1d4fe3e454c61bebe78fb"
     },
     "invalid/id-no-uuid.vrmxs": {
       "rule": "in a container, a scene's id is a UUID",
@@ -78,8 +78,8 @@
       "spec": [
         "schema.vrmxs"
       ],
-      "size": 42900,
-      "sha256": "1275182051437134538b0281326d5bcea952cb6a4c779f5a537cf300ab4f99bd"
+      "size": 42898,
+      "sha256": "126d3ecb7cacf4ba1ac7e5dee973e29181212db43f08eba6d9c3adb74ae6a5f1"
     },
     "invalid/without-licence.vrmxs": {
       "rule": "a scene that is passed on says who made it and what they allow",
@@ -87,8 +87,8 @@
       "spec": [
         "schema.vrmxs"
       ],
-      "size": 42689,
-      "sha256": "942aab4994fbc54dac6d0baf38a07f812b677df27a312f64a9e99922ae51b62e"
+      "size": 42687,
+      "sha256": "3f562f171903e853740fa28c7dcb5b3f85f657464f796f72213391c52e22046b"
     },
     "invalid/film-sequence.vrmxs": {
       "rule": "a container holds a place, not a film sequence",
@@ -96,8 +96,8 @@
       "spec": [
         "schema.vrmxs"
       ],
-      "size": 42945,
-      "sha256": "72e223d9c8b503722e97b9203c7a8b9c32b0056d6cbb103bf5a1e1e639a139fe"
+      "size": 42943,
+      "sha256": "ff5f9e5d1b719bc7b26222a30d89384f6473440ced95bfddc8d36e8afc0b3762"
     },
     "invalid/asset-missing.vrmxs": {
       "rule": "each asset is an entry",
@@ -105,8 +105,8 @@
       "spec": [
         "vrmxs.asset"
       ],
-      "size": 42926,
-      "sha256": "01295c754f7ab80f868a9c80b3cf89671555fbf6eae1cde9530d24251561af3b"
+      "size": 42924,
+      "sha256": "6dd3e6cb729ac8ed804131ee3e4218c17f378606b19e54244b4aa82d2c62b10e"
     },
     "invalid/asset-by-name.vrmxs": {
       "rule": "an entry is named by its content",
@@ -114,8 +114,8 @@
       "spec": [
         "vrmxs.asset"
       ],
-      "size": 42898,
-      "sha256": "dae590f95bf21be4bda5511baa3ee683d27de30b3c293b4aabe30369cca2b40a"
+      "size": 42896,
+      "sha256": "72eda3e14c2b58afb20b51a0e6426b4af0f7d968e9c84c3bc482f57ce613a5d4"
     },
     "invalid/asset-other-kind.vrmxs": {
       "rule": "an asset has the extension of its type",
@@ -123,8 +123,8 @@
       "spec": [
         "vrmxs.asset"
       ],
-      "size": 42916,
-      "sha256": "648bac73314bbc90692dbb5fd95a9055e808e05c7d4945eca2728b0125f29e87"
+      "size": 42914,
+      "sha256": "4a9fc36b9cc3f9e67eaf3a3fcaade6cbc93148e6bfeec5091ad5a5f771b54c10"
     },
     "invalid/id-twice.vrmxs": {
       "rule": "a node's id is its own",
@@ -132,8 +132,8 @@
       "spec": [
         "vrmxs.node"
       ],
-      "size": 42926,
-      "sha256": "8f097c48427a195ee867119799af4fce439f9e7a107e5eb7049faa6d9769a03c"
+      "size": 42924,
+      "sha256": "a30b332492a4d9eaa09c449d6f8b374451b854ba29c72256a75233750c732cec"
     },
     "invalid/parent-unknown.vrmxs": {
       "rule": "a parent is a node of the scene",
@@ -141,8 +141,8 @@
       "spec": [
         "vrmxs.node"
       ],
-      "size": 42926,
-      "sha256": "a8ec560eab93cd295870dbe3c98960316b985237a387a8e5cdb9ceb5087bdaf6"
+      "size": 42924,
+      "sha256": "a727d90c5eff3dd7631723fd38d7634d3ce00460dd2c9dc864a9198d02ffabbd"
     },
     "invalid/own-ancestor.vrmxs": {
       "rule": "no node is its own ancestor",
@@ -150,8 +150,8 @@
       "spec": [
         "vrmxs.node"
       ],
-      "size": 42943,
-      "sha256": "4ce2ab7769c5782ee73adf1496d2d12ab0d86f412834263b88166e8315493d89"
+      "size": 42941,
+      "sha256": "eacd7534b0bdfef324997f754dc4b4a24ffa7bd983cfc48b7da0dd38ac82bcb3"
     },
     "invalid/item-as-model.vrmxs": {
       "rule": "a node takes an asset of its kind",
@@ -159,8 +159,8 @@
       "spec": [
         "vrmxs.node"
       ],
-      "size": 42927,
-      "sha256": "be77cd66ce8357321a44c91368ba3019b6bc8ac4f7937692dd7f320cef2f0bfc"
+      "size": 42925,
+      "sha256": "61f47a916578fc4db1d246bf33bc71d2e2447ac49d22079c7b00b134041dc7b5"
     },
     "invalid/turned-too-long.vrmxs": {
       "rule": "a rotation has the length 1",
@@ -168,8 +168,8 @@
       "spec": [
         "vrmxs.node"
       ],
-      "size": 42940,
-      "sha256": "eb67be68f2e42ebc8089d32a32859dfdd1f0ac9522b4b06fa9b523e2aa5cf3ef"
+      "size": 42938,
+      "sha256": "35fc393f27acaebd831f88ad1eb04e6724fbdaf3e7f57a77648e6f9b7473276e"
     },
     "invalid/uneven-above-item.vrmxs": {
       "rule": "what is above an item is scaled evenly",
@@ -177,8 +177,8 @@
       "spec": [
         "vrmxs.scale"
       ],
-      "size": 42938,
-      "sha256": "be537c411513012801e6b75524aa3547d0e391b22cea12527239b6548119bbc2"
+      "size": 42936,
+      "sha256": "3c38fd16737dda4d495e9baffc2ce47e596985f2532eb11ba99e6cc0331f3709"
     },
     "invalid/connection-to-nobody.vrmxs": {
       "rule": "a connection joins two nodes",
@@ -186,8 +186,8 @@
       "spec": [
         "vrmxs.connection"
       ],
-      "size": 42926,
-      "sha256": "eb2d0275ae18b34e308e447186b4ce8102ac7beec96b894c79c82881008a5791"
+      "size": 42924,
+      "sha256": "d659cefb475bd37af508d09655697d67a2d8e406a50806f708b7ba62aa9138c0"
     },
     "invalid/damaged-item.vrmxs": {
       "rule": "a file inside passes its own format's checks",
@@ -195,8 +195,8 @@
       "spec": [
         "vrmxi.shape"
       ],
-      "size": 44024,
-      "sha256": "23916637cf8117d3829a1ead870b83b3eee9384b4c58f9600ee931ff1b0ed995"
+      "size": 44022,
+      "sha256": "542ebfe1ae02e681341f5d26121638dcdd1639121a1a73dd9b1500c8879985ce"
     },
     "invalid/worn-without-world.vrmxs": {
       "rule": "a worn item lies in a scene by its world form",
@@ -204,8 +204,8 @@
       "spec": [
         "vrmxs.world"
       ],
-      "size": 33612,
-      "sha256": "1959801995ab62c2fb24ac50b4ecf8f1786c1d51afe9176fa9f04d383674d14d"
+      "size": 33610,
+      "sha256": "ec44897c521ba0005431598e67ca637b3c3640ee176eae8635c5ee9944eaefd3"
     },
     "invalid/container-in-container.vrmxs": {
       "rule": "a scene in a scene is a document",
@@ -213,8 +213,8 @@
       "spec": [
         "vrmxs.placed"
       ],
-      "size": 51033,
-      "sha256": "88ec5c3bb3eec8d6220beb2ca364f58911c8fa51832e79442392645fba1115f4"
+      "size": 51031,
+      "sha256": "daaf6b6ab096180cac9ba58eaf4b0f078cf94a537cdfb969b68a7615c5c5c5f5"
     },
     "invalid/placed-scene-incomplete.vrmxs": {
       "rule": "a placed scene's files are entries of the same container",
@@ -231,8 +231,17 @@
       "spec": [
         "vrmxs.code"
       ],
-      "size": 43191,
-      "sha256": "cdaf5df4e16d96d5caa0d6eb19fc06abdaddffeb22e669a53a2d41c463b09c3e"
+      "size": 43189,
+      "sha256": "3fd881cdc68285a39c3fd846be4524fd9b2901ddceac615e945445ddf304211b"
+    },
+    "invalid/tags-no-list.vrmxs": {
+      "rule": "tags is a list of words",
+      "section": "VRMX-S §6, S10, §12 Nodes",
+      "spec": [
+        "schema.vrmxs"
+      ],
+      "size": 397,
+      "sha256": "a8e94e17e03058fbbcf7c4c1f5c91a12bee5f8f7c0211dd7cdbeff3603c9d6a5"
     },
     "invalid/project-parent-unknown.vrmxs": {
       "rule": "a parent is a node of the scene, in the project form too",
@@ -240,8 +249,8 @@
       "spec": [
         "vrmxs.node"
       ],
-      "size": 305,
-      "sha256": "d2b236fceb5b6ab7da4fdcd2db3d3364ae82e5f5b789157634f5e6a72b4a9026"
+      "size": 400,
+      "sha256": "ec8e08ff7c26bab5c8e4f8f9549726b2cf0e36b68d93d854aaa7f89944cc2f07"
     }
   }
 }
