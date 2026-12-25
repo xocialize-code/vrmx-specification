@@ -1,7 +1,7 @@
 {
   "format": "vrmxa-fixtures",
   "version": 1,
-  "note": "Scenes for VRMX-S 0.2 (vrmx-s/VRMX-S.md). A valid file passes with nothing to report. An invalid file breaks one rule: `rule` in plain words, `section` where the draft states it, `spec` the codes this repository's checker reports.",
+  "note": "Scenes for VRMX-S 0.3 (vrmx-s/VRMX-S.md). A valid file passes with nothing to report. An invalid file breaks one rule: `rule` in plain words, `section` where the draft states it, `spec` the codes this repository's checker reports.",
   "generator": "vrmx-specification tools/make-vrmxs-fixtures/make.mjs",
   "valid": {
     "scenes/small-room.vrmxs": {
@@ -242,6 +242,15 @@
       ],
       "size": 397,
       "sha256": "a8e94e17e03058fbbcf7c4c1f5c91a12bee5f8f7c0211dd7cdbeff3603c9d6a5"
+    },
+    "invalid/node-extensions-no-object.vrmxs": {
+      "rule": "a node's extensions are named, as the document's are",
+      "section": "VRMX-S §11, S11, §12 Extensions",
+      "spec": [
+        "schema.vrmxs"
+      ],
+      "size": 431,
+      "sha256": "4e9bba5169fdaf4b53abe7613d79a608031fabf9daefb7385615709a47c19207"
     },
     "invalid/project-parent-unknown.vrmxs": {
       "rule": "a parent is a node of the scene, in the project form too",

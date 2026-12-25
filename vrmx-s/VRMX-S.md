@@ -3,11 +3,12 @@
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in
 [VRMX.md](../VRMX.md); what an item's file has in common with this one is in the [item core](../shared/ITEM.md).
 
-**Status:** draft 0.2 (2026-12-24), a proposal for review as a whole. It is written from what the VRMX Engine's scenes
+**Status:** draft 0.3 (2026-12-24), a proposal for review as a whole. It is written from what the VRMX Engine's scenes
 have been since its first milestone (`format: "vrmxs"`, version 1, which this draft doesn't change) and from what VRMX
 Studio needs to open a scene somebody was sent. Until then this file was an outline with six questions, S1 to S6; they
 are answered in §13. Proposed as **scene format version 1**, which has not been released. Draft 0.2, of the same day,
-adds `tags` to a node and the first tag that every reader knows, `overhead` (§6, S10).
+adds `tags` to a node and the first tag that every reader knows, `overhead` (§6, S10). Draft 0.3, again of the same day, gives a node
+`extensions` like the document's (§11, S11). Neither changes a file.
 **Builds on:** [`VRMX.md`](../VRMX.md) (F1 to F12), [`shared/ITEM.md`](../shared/ITEM.md), [`vrmx-i/VRMX-I.md`](../vrmx-i/VRMX-I.md)
 (what stands in a scene), [`vrmx-w/VRMX-W.md`](../vrmx-w/VRMX-W.md) (§5.6, a worn item that lies in the world) and
 [`vrmx-a/VRMX-A.md`](../vrmx-a/VRMX-A.md) (who stands in it, and §3.5, the rules for untrusted input).
@@ -217,7 +218,9 @@ arrangement, and models that are in it as plain `glb` files. **Every item and ch
 ## 11. Extensions and app data
 
 As in the item core, [§9](../shared/ITEM.md#9-extensions-and-app-data): `extensions` holds what must travel with the scene,
-under `x-<vendor>.<name>`. What a scene means in one game is that game's own, linked by the scene's `id`.
+under `x-<vendor>.<name>`. A node may have its own `extensions`, by the same rule, for what an app knows about that one thing (S11):
+VRMX Studio keeps there from which of its models a chair was made and with which settings, so that it can be made anew in
+another wood. A reader that doesn't know one keeps it with its node, and drops it with it. What a scene means in one game is that game's own, linked by the scene's `id`.
 
 ## 12. Checks
 
@@ -229,6 +232,7 @@ A container is valid when all of these hold. The project form is held to **Docum
 | Document | `format` and `version`; in a container also what §4 marks for it, and no `set` |
 | Assets | ids are unique; each `ref` is an entry, named by its content, with the extension of its `type`. An asset that nothing places is a warning |
 | Nodes | ids are unique; each `parent` is a node, and no node is its own ancestor; each `asset` is one of the scene's, of a type the node takes; numbers are finite; a `q` has the length 1; `s` isn't 0; items and characters are scaled evenly; one `Environment` at most (else a warning) |
+| Extensions | `extensions`, of the document and of a node, is an object whose names begin with `x-<vendor>.` (else a warning) |
 | Connections | `from` and `to` are nodes, or a path into an `Instance` |
 | What is inside | each file passes its own format's checks: an item VRMX-I §13, a worn item VRMX-W §13 with a world form, a character VRMX-A; a `glb` is glTF 2.0 and complete in itself |
 | Placed scenes | an entry of the type `vrmxs` is a document, not a container, and its `ref`s are entries of this one |
@@ -260,6 +264,12 @@ The specification's checker (`tools/check`) runs every row. Its codes are `schem
 | | Question | Proposed | Alternative |
 |---|---|---|---|
 | **S10** | A room needs a ceiling for whoever walks in it, and none for whoever looks in from above. How does a scene say which part that is? | **A tag,** `overhead`, on the node (§6). The reader decides by the height of the camera, so a scene needs no two versions of a room | A setting of `Model` only: a lamp or a skylight that hangs there too would stay in the air. Or two rooms, one of them open: files twice, and every scene that uses the room has to choose. Or nothing, with the reader guessing from the shape |
+
+**Proposed 2026-12-24, for review,** when VRMX Studio let somebody furnish a scene by hand:
+
+| | Question | Proposed | Alternative |
+|---|---|---|---|
+| **S11** | Where does an app keep what it alone knows about one thing in a scene? | **In that node's `extensions`** (§11), under the same names as the document's. It is copied, moved and deleted with its node | One list in the document's `extensions`, by node id: another app that deletes or copies the node leaves it wrong |
 
 ## 14. Open questions
 

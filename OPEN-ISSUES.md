@@ -134,14 +134,15 @@ state (I27); a saved game keeps what was taken, worn or not (I28). Also recorded
 **Proposed 2026-12-24 for review**, from the VRMX Engine and VRMX Studio's 3D Builder: the `vehicle` type and its section
 (VRMX-I 0.6, §8.4, I30), with a schema, the checker's rows and fixtures. It closes VRMX-I Q11. And how the parts of an item move
 between states, and how it offers several things to do in one state (VRMX-I 0.7, §7.1 and §8, I31 and I32): text only. And how something is carried that isn't worn (VRMX-I 0.8, §8 and §9, I33): the
-key `carry` of the `take` verb, in the schema too.
+key `carry` of the `take` verb, in the schema too. And where an item belongs in a room (VRMX-I 0.9, §4.1, I34): the key `placement`, in the schema too.
 
 **Proposed 2026-12-24 for review**, as VRMX Studio begins to open scenes: **the first draft of VRMX-S** (0.1), with its schemas,
 the checker's rows and `fixtures-vrmxs/`. It answers the outline's six questions (S1 to S6) and adds S7 to S9: the scene document
 of the VRMX Engine is the manifest; the files are in the scene's container, whole, unchanged and named by content; items are scaled evenly only, which is
 also VRMX-I Q9's proposal; a `Marker` says where somebody enters; the container is `application/vnd.xocialize.vrmxs+zip`. Its open
 questions are SQ1 to SQ4: animations of a scene, budgets, film sequences, and which behaviours every app knows. Draft 0.2 adds S10: `tags` on a node, and
-`overhead` for what steps aside when somebody looks in from above, in the schema and a fixture.
+`overhead` for what steps aside when somebody looks in from above, in the schema and a fixture. Draft 0.3 adds S11: a node's own
+`extensions`, for what one app knows about that one thing, likewise.
 
 **Proposed 2026-12-06 for review, and accepted by the operator as written 2026-12-12** (from VRMX Studio Web's Avatar
 Editor, phase 1 step 6):

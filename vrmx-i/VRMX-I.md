@@ -2,13 +2,14 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.8 (2026-12-24), a proposal for review as a whole; how it carries out I20–I22 was accepted by the operator on 2026-12-02 (I23–I25). 0.8 gives the `take` verb the key `carry`: how a
+**Status:** draft 0.9 (2026-12-24), a proposal for review as a whole; how it carries out I20–I22 was accepted by the operator on 2026-12-02 (I23–I25). 0.9 adds the
+optional key `placement`: whether an item belongs on a floor, on a wall or under a ceiling (§4.1, I34, proposed for review). It changes no file. 0.8 gives the `take` verb the key `carry`: how a
 character carries what it took, a tray for instance (§8, §9, I33, proposed for review). It changes no file. 0.7 says how a part moves between
 two states when it already is where it should end (§7.1, I31), and how an item offers several things to do in one state (§8, I32), both proposed for review: with them two doors of one coach open one by one. It changes no file. 0.6 brought in the
 `vehicle` type and its section (§8.4), which the VRMX Engine drives and VRMX Studio's 3D Builder writes (I30, proposed for review). It changes no file: the vehicles that both have written so far pass as they are. 0.5 gives a
 `.vrmxi` its MIME type and type identifier (§3), which VRMX Studio needed to open one from the Finder (I29, proposed for review). 0.4 filled three
 gaps in taking (§9) that the VRMX Engine met when it moved to 0.3: a character without a closet, a state her own copy of the item lacks, and what a saved game keeps
-(I26–I28, proposed for review). Neither changes any file: every 0.3 file is a 0.8 file. 0.3 rewrote the draft on the item core: VRMX-I is the
+(I26–I28, proposed for review). Neither changes any file: every 0.3 file is a 0.9 file. 0.3 rewrote the draft on the item core: VRMX-I is the
 general item, and a VRMX-W is a VRMX-I with an equip section (I20–I22, decided by the operator). What the item core
 now says is cited, not repeated; `takeable` and the embedded wearable are withdrawn, and taking is rewritten (§9).
 0.2 added the KHR form of each joint (§6.1). Proposed as **game item format version 1**, which has not been released.
@@ -31,7 +32,7 @@ lies on a counter, is taken, and goes into the closet as it is (VRMX-W §5.6, §
 
 **Decided** (§15): VRMX-I is specified here (I1, 2026-11-17). On 2026-12-02 the operator decided that VRMX-I is the
 general item, that a VRMX-W is a VRMX-I with an equip section, and that both are written on one core (I20–I22). That
-supersedes the embedded wearable (I2, AB-D-0252) and withdraws I13–I15; the operator also accepted how this draft carries that out (I23–I25). I3–I19 and I26–I33 are proposed by this draft,
+supersedes the embedded wearable (I2, AB-D-0252) and withdraws I13–I15; the operator also accepted how this draft carries that out (I23–I25). I3–I19 and I26–I34 are proposed by this draft,
 for review. The open questions are in §16.
 
 ---
@@ -184,6 +185,7 @@ A `.vrmxi` adds:
 | Field | Required | Meaning |
 |---|---|---|
 | `type` | no (`prop`) | what it is (§2): one of the table's types, a later type, or an `x-<vendor>.<name>` |
+| `placement` | no (`floor`) | where it belongs in a room: `floor`, `wall` or `ceiling` (§4.1) |
 | `joints` | no | how the item's bodies are joined, with limits and motors (§6) |
 | `states` | no | the core's state keys, plus this draft's world keys (§7) |
 | `verbs` | no | what a character can do with the item (§8) |
@@ -197,6 +199,20 @@ It has none of VRMX-W's equip keys (`base`, `slot`, `kind`, `layer`, `rig`, `fit
 §10.
 
 A reader ignores keys it doesn't know and keeps them when it writes the item again.
+
+### 4.1 Where it belongs (`placement`)
+
+A picture hangs on a wall and a lamp under a ceiling. An app in which somebody furnishes a room has to know that to put the
+item in the right place at once (I34):
+
+| `placement` | How it is put there |
+|---|---|
+| `floor` | it stands on what is under it, a floor or a table, with the lowest point of its model. The default |
+| `wall` | its back, the side towards -Z, lies against the wall, and its front, +Z, looks into the room |
+| `ceiling` | the highest point of its model touches the ceiling |
+
+It is a word for whoever places the item, not a rule for the world: a scene may put any item anywhere, and an item that is
+placed already doesn't move because of it. A reader that doesn't know the key, or a value it doesn't know, takes `floor`.
 
 **Not in the manifest**, by design: what a container holds, what a switch is wired to, which key
 opens a door, who spawns where. Those are the scene's connections and the game's own data, linked by
@@ -679,6 +695,7 @@ core's state keys, licence. A `.vrmxi` adds:
 |---|---|
 | Manifest | `format` is `vrmxi`; there is no equip key (`base`, `slot`, `kind`, `layer`, `rig`, `fit`, `attach`, `animations`) |
 | Type | `type`, when present, is one of §2's (a later type included), or an `x-<vendor>.<name>`; a type has what §2 says it needs: a door or container its `open` verb, a pickup `take`, a switch `use`, a seat `sit` and `seat`, a spawn point `spawn`, a vehicle `sit`, `seat` and `vehicle` |
+| Placement | `placement`, when present, is `floor`, `wall` or `ceiling` |
 | Model | `extensionsRequired` lists only §5's |
 | Shapes | every collider and sensor uses an implicit shape of §5.2, with its rules: no plane, no tapered capsule or cylinder, no mesh collider |
 | Bodies | every animated node with a collider under it is in a kinematic body; no node carries a `joint` (a warning) |
@@ -695,7 +712,7 @@ against its `world.glb` (VRMX-W §13).
 The specification's checker (`tools/check`) runs every row. Its codes are `schema.vrmxi` for what
 the schema (`schemas/vrmxi.schema.json`) sees, and `vrmxi.<check>` for the rest (`vrmxi.embedded` for
 Nothing embedded). `fixtures-vrmxi/` holds a valid item of each type in §2's table, a pickup that
-still carries 0.2's `takeable: false`, a `.vrmxw` with a world form, and 26 invalid files, each
+still carries 0.2's `takeable: false`, a `.vrmxw` with a world form, and 27 invalid files, each
 breaking one rule (its README lists them).
 
 ## 14. What this means for the code
@@ -775,8 +792,8 @@ and the fixtures follow 0.3 (§13).
 | **I29** | How is a `.vrmxi` identified to an operating system and on the web? | As its siblings are: the MIME type `application/vnd.xocialize.vrmxi+zip` and the type identifier `com.xocialize.vrmxi`, a kind of ZIP archive (§3; OPEN-ISSUES V4). An app that shows items declares it and is offered for them. | Leave it a plain ZIP: a double click then unpacks an item instead of opening it. |
 
 **Proposed 2026-12-24, for review**, from the VRMX Engine's vehicles (its proposal of 2026-11-19, brought onto the item
-core) and VRMX Studio's 3D Builder, which writes them (I30), from the 3D Builder's coach with doors (I31, I32), and from the engine's sample games, whose
-trays are carried (I33). Both work this way today.
+core) and VRMX Studio's 3D Builder, which writes them (I30), from the 3D Builder's coach with doors (I31, I32), from the engine's sample games, whose
+trays are carried (I33), and from VRMX Studio's Scenes, where rooms are furnished by hand (I34). All of it works this way today.
 
 | | Question | Proposed | Alternative |
 |---|---|---|---|
@@ -784,6 +801,7 @@ trays are carried (I33). Both work this way today.
 | **I31** | How does a part move into a state from another one than the author thought of? | **A node that already is where the state's `play` leaves it stays there** (§7.1). One animation for each state is enough, whatever the state before, and entering a state with the same `play` moves nothing. No key is added, and a file that is written today plays as its author meant. | An animation for each pair of states (`play` by the state it comes from): two doors need eight. A state for each way to get there: `closed` twice, which a game would have to tell apart. |
 | **I32** | How does an item offer several things to do in one state? | **Several verbs, each with its own sensor, the smallest first** (§8). A game that shows one prompt at a time offers what belongs to where the character stands. | A menu of all verbs from anywhere: a game may do that too, but a file can't count on it. |
 | **I33** | How is something carried that isn't worn? | **The `take` verb names an animation, `carry`**, that plays on the upper body while the item is in the inventory (§8, §9). A tray looks carried in every game without a rule in each. | An equip section for every tray: it would then be a `.vrmxw`, fitted to one base model, and go into a closet. Or the game's own business: each game would have to know each tray. |
+| **I34** | How does an app know that a lamp goes under the ceiling? | **An optional key, `placement`**: `floor`, `wall` or `ceiling` (§4.1). It is a word for whoever furnishes a room, and a scene may still put the item anywhere. | A guess from the shape: a picture whose origin is at its middle is found that way, and a lamp or a flat clock isn't. Or a tag: tags are free words, which no reader has to know. |
 
 ## 16. Open questions
 

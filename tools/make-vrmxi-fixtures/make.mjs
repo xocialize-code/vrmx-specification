@@ -497,6 +497,8 @@ const INVALID = [
     make: () => { const it = ITEMS.cart(); it.manifest.vehicle.driver = 2; return pack(it); } },
   { file: 'invalid/unknown-type.vrmxi', rule: 'type is one of §2\'s or an x-<vendor>.<name>', section: 'VRMX-I §2, §13 Type', spec: ['schema.vrmxi'],
     make: () => { const it = ITEMS.chest(); it.manifest.type = 'lootbox'; return pack(it); } },
+  { file: 'invalid/placement-unknown.vrmxi', rule: 'placement is floor, wall or ceiling (here: shelf)', section: 'VRMX-I §4.1, I34, §13 Placement', spec: ['schema.vrmxi'],
+    make: () => { const it = ITEMS.switch(); it.manifest.placement = 'shelf'; return pack(it); } },
   { file: 'invalid/version-newer.vrmxi', rule: 'a game item format newer than the reader knows is refused', section: 'item core §10 Manifest', spec: ['schema.vrmxi'],
     make: () => { const it = ITEMS.switch(); it.manifest.version = 2; return pack(it); } },
   { file: 'invalid/manifest-not-first.vrmxi', rule: 'vrmxi.json is the first entry', section: 'item core §2, §10 Container', spec: ['container.manifest-first'],
@@ -521,7 +523,7 @@ for (const [file, [make, what, covers]] of Object.entries(VALID)) out[file] = { 
 for (const f of INVALID) out[f.file] = { bytes: f.make(), ...f };
 const expected = {
   format: 'vrmxa-fixtures', version: 1,
-  note: 'Items for VRMX-I 0.6 (vrmx-i/VRMX-I.md) on the item core (shared/ITEM.md), and VRMX-W 0.18 items with a world form (vrmx-w/VRMX-W.md §5.6). A valid file passes with nothing to report. An invalid file breaks one rule: `rule` and `section` name it, and `spec` lists the codes tools/check reports for it. The reference library reads neither VRMX-I nor world forms yet, so there is no `library`. Sizes are bytes; Git LFS keeps the files.',
+  note: 'Items for VRMX-I 0.9 (vrmx-i/VRMX-I.md) on the item core (shared/ITEM.md), and VRMX-W 0.18 items with a world form (vrmx-w/VRMX-W.md §5.6). A valid file passes with nothing to report. An invalid file breaks one rule: `rule` and `section` name it, and `spec` lists the codes tools/check reports for it. The reference library reads neither VRMX-I nor world forms yet, so there is no `library`. Sizes are bytes; Git LFS keeps the files.',
   generator: GEN,
   valid: Object.fromEntries(Object.entries(VALID).map(([file]) => [file, { what: out[file].what, covers: out[file].covers, size: out[file].bytes.length, sha256: sha256(out[file].bytes) }])),
   invalid: Object.fromEntries(INVALID.map((f) => [f.file, { rule: f.rule, section: f.section, spec: f.spec, size: out[f.file].bytes.length, sha256: sha256(out[f.file].bytes) }])),

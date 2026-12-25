@@ -112,6 +112,7 @@ const INVALID = [
   ['placed-scene-incomplete', 'a placed scene\'s files are entries of the same container', '§7, §12 Placed scenes', ['vrmxs.placed'], () => pack(placed((d) => json({ ...d, assets: [{ ...d.assets[0], ref: 'items/stool.vrmxi' }] })))],
   ['script-inside', 'a scene holds no code', '§1, §12 No code', ['vrmxs.code'], () => { const s = room(); s.put(enc('export default () => {};\n'), 'js'); return pack(s); }],
   ['tags-no-list', 'tags is a list of words', '§6, S10, §12 Nodes', ['schema.vrmxs'], () => { const d = project(); d.nodes.at(-1).tags = 'overhead'; return json(d); }],
+  ['node-extensions-no-object', 'a node\'s extensions are named, as the document\'s are', '§11, S11, §12 Extensions', ['schema.vrmxs'], () => { const d = project(); d.nodes.at(-1).extensions = ['x-example.note']; return json(d); }],
   ['project-parent-unknown', 'a parent is a node of the scene, in the project form too', '§6, §12 Nodes', ['vrmxs.node'], () => { const d = project(); d.nodes[1].parent = 'floor'; return json(d); }],
 ].map(([name, rule, section, spec, make]) => ({ file: `invalid/${name}.vrmxs`, rule, section: `VRMX-S ${section}`, spec, make }));
 
@@ -119,7 +120,7 @@ const out = Object.fromEntries([...Object.entries(VALID).map(([f, [make]]) => [f
 const facts = (f) => ({ size: out[f].length, sha256: sha256(out[f]) });
 const expected = {
   format: 'vrmxa-fixtures', version: 1,
-  note: 'Scenes for VRMX-S 0.2 (vrmx-s/VRMX-S.md). A valid file passes with nothing to report. An invalid file breaks one rule: `rule` in plain words, `section` where the draft states it, `spec` the codes this repository\'s checker reports.',
+  note: 'Scenes for VRMX-S 0.3 (vrmx-s/VRMX-S.md). A valid file passes with nothing to report. An invalid file breaks one rule: `rule` in plain words, `section` where the draft states it, `spec` the codes this repository\'s checker reports.',
   generator: GEN,
   valid: Object.fromEntries(Object.entries(VALID).map(([f, [, what, covers]]) => [f, { what, covers, ...facts(f) }])),
   invalid: Object.fromEntries(INVALID.map((f) => [f.file, { rule: f.rule, section: f.section, spec: f.spec, ...facts(f.file) }])),

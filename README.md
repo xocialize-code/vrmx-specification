@@ -9,7 +9,7 @@ place for.
 | **VRMX-A** | `.vrmxa` | one character (avatar): a VRM built on the shared base Spec, with its appearance, closet, animations, voice and core persona. Carries a plain VRM 1.0 any VRM app can open | [`vrmx-a/VRMX-A.md`](vrmx-a/VRMX-A.md) | draft 0.38, bundle version 5 |
 | **VRMX-W** | `.vrmxw` | one item a character wears or holds (clothes, hair, shoes, a hat, a sword), fitted to Spec: a VRMX-I with an equip section. With a world form, the same file lies in a scene and is taken into the closet as it is | [`vrmx-w/VRMX-W.md`](vrmx-w/VRMX-W.md) | draft 0.18, version 1 |
 | **VRMX-I** | `.vrmxi` | one item: any glTF model with its metadata. Colliders, joints, states and verbs are optional, for items with behaviour (a door, a chest, a switch, a seat) | [`vrmx-i/VRMX-I.md`](vrmx-i/VRMX-I.md) | draft 0.3, a proposal |
-| **VRMX-S** | `.vrmxs` | one scene: a place with everything that stands in it, its light, its sounds and its entrance, in one file | [`vrmx-s/VRMX-S.md`](vrmx-s/VRMX-S.md) | draft 0.2, a proposal |
+| **VRMX-S** | `.vrmxs` | one scene: a place with everything that stands in it, its light, its sounds and its entrance, in one file | [`vrmx-s/VRMX-S.md`](vrmx-s/VRMX-S.md) | draft 0.3, a proposal |
 
 Rules every format shares (container, untrusted input, file identity, licences, the base, versions) are listed in
 [`VRMX.md`](VRMX.md). VRMX-I and VRMX-W are both written on one [item core](shared/ITEM.md): a `.vrmxi` is an item

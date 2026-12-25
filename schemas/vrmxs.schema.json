@@ -174,6 +174,21 @@
             "uniqueItems": true,
             "x-section": "VRMX-S §6",
             "x-rule": "tags is a list of words, each once"
+          },
+          "extensions": {
+            "type": "object",
+            "allOf": [
+              {
+                "propertyNames": {
+                  "$ref": "defs.schema.json#/$defs/vendorName"
+                },
+                "x-severity": "warning",
+                "x-section": "VRMX-S §11, S11",
+                "x-rule": "extension names without an x-<vendor>. prefix are reserved for the specification"
+              }
+            ],
+            "x-section": "VRMX-S §11, S11",
+            "x-rule": "a node's extensions is an object of named extensions"
           }
         },
         "x-section": "VRMX-S §6",

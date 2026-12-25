@@ -1,7 +1,7 @@
 {
   "format": "vrmxa-fixtures",
   "version": 1,
-  "note": "Items for VRMX-I 0.6 (vrmx-i/VRMX-I.md) on the item core (shared/ITEM.md), and VRMX-W 0.18 items with a world form (vrmx-w/VRMX-W.md §5.6). A valid file passes with nothing to report. An invalid file breaks one rule: `rule` and `section` name it, and `spec` lists the codes tools/check reports for it. The reference library reads neither VRMX-I nor world forms yet, so there is no `library`. Sizes are bytes; Git LFS keeps the files.",
+  "note": "Items for VRMX-I 0.9 (vrmx-i/VRMX-I.md) on the item core (shared/ITEM.md), and VRMX-W 0.18 items with a world form (vrmx-w/VRMX-W.md §5.6). A valid file passes with nothing to report. An invalid file breaks one rule: `rule` and `section` name it, and `spec` lists the codes tools/check reports for it. The reference library reads neither VRMX-I nor world forms yet, so there is no `library`. Sizes are bytes; Git LFS keeps the files.",
   "generator": "vrmx-specification tools/make-vrmxi-fixtures/make.mjs",
   "valid": {
     "items/door.vrmxi": {
@@ -221,6 +221,15 @@
       ],
       "size": 7615,
       "sha256": "43b3cf691e99bdc9a0c55c2a52af8060626299da8370ab3a118c646b9eceb2a9"
+    },
+    "invalid/placement-unknown.vrmxi": {
+      "rule": "placement is floor, wall or ceiling (here: shelf)",
+      "section": "VRMX-I §4.1, I34, §13 Placement",
+      "spec": [
+        "schema.vrmxi"
+      ],
+      "size": 8242,
+      "sha256": "1e6a1d30f3c8be01c1a7cb58ff5b8520e793130d6b27910b0ba645cb10e31d48"
     },
     "invalid/version-newer.vrmxi": {
       "rule": "a game item format newer than the reader knows is refused",

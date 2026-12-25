@@ -1,6 +1,6 @@
 # Item fixtures (VRMX-I, and VRMX-W with a world form)
 
-Test files for VRMX-I 0.6 ([`vrmx-i/VRMX-I.md`](../vrmx-i/VRMX-I.md)), on the [item core](../shared/ITEM.md): one
+Test files for VRMX-I 0.9 ([`vrmx-i/VRMX-I.md`](../vrmx-i/VRMX-I.md)), on the [item core](../shared/ITEM.md): one
 valid item of each type and a plain prop, a VRMX-W with a world form ([VRMX-W §5.6](../vrmx-w/VRMX-W.md#56-the-world-form-worldglb)),
 and files a reader must refuse, each breaking one rule of [VRMX-I §13](../vrmx-i/VRMX-I.md#13-checks) or VRMX-W §13
 World form.
@@ -88,6 +88,7 @@ fails only for its own rule. The last column lists the codes `tools/check` repor
 | `invalid/vehicle-nothing-drives.vrmxi` | 8,137 | at least one wheel of a vehicle drives | VRMX-I §8.4, §13 Vehicle | vrmxi.vehicle |
 | `invalid/vehicle-driver-without-seat.vrmxi` | 8,135 | a vehicle's driver is one of its seat points | VRMX-I §8.4, §13 Vehicle | vrmxi.vehicle |
 | `invalid/unknown-type.vrmxi` | 7,615 | type is one of §2's or an x-<vendor>.<name> | VRMX-I §2, §13 Type | schema.vrmxi |
+| `invalid/placement-unknown.vrmxi` | 8,242 | placement is floor, wall or ceiling (here: shelf) | VRMX-I §4.1, I34, §13 Placement | schema.vrmxi |
 | `invalid/version-newer.vrmxi` | 8,218 | a game item format newer than the reader knows is refused | item core §10 Manifest | schema.vrmxi |
 | `invalid/manifest-not-first.vrmxi` | 6,613 | vrmxi.json is the first entry | item core §2, §10 Container | container.manifest-first |
 | `invalid/model-is-a-vrm.vrmxi` | 1,561 | the model is a glTF 2.0 GLB with no VRMC_vrm | VRMX-I §5, §13 Model | vrmxi.model |
