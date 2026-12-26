@@ -2,8 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.59 (2026-12-26). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed. 0.59: skin that has come out through a garment is
+**Status:** draft 0.60 (2026-12-26). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.60: covered skin that is seen past an opening
+stays, such as the neck beside a hood (§5.2, D56); no file changes until it is written again. 0.59: skin that has come out through a garment is
 hidden up to the garment's edge, and a skirt hides the skin under it well above its hem (§5.2, D55); no file changes until it is
 written again. 0.58: a clip may say that both hands are on one
 thing, so that they are on every body (`bothHands`, §8.1, §8.4, D54); a file without the key is as it was. 0.57: hair no longer comes through a hat: a writer
@@ -468,6 +469,10 @@ Both are UUIDs.
     over the skin, within 6 cm, and at least 15 cm from the garment's own swinging edge, its hem (D55). The skin nearer to
     the hem stays, since cloth that flies up shows it.
   - It doesn't hide within 1.5 cm of a garment's open edges (hems, cuffs, necklines) or of bare skin.
+  - Within 10 cm of an open edge it doesn't hide skin that somebody can see past the clothes either (D56): a hood or a
+    collar stands off the neck, and cloth lies over the skin there without covering it from every side. A writer looks from
+    all round, from a little below her to well above, with the clothes and her own body in the way; one sees through lace
+    and other cut-outs. Skin that has come out through a garment (the next rule) isn't kept for it.
   - Skin that has come out through a garment is hidden up to the very edge all the same (D55): no cloth lies over it, and
     the garment is right beneath it, within 6 mm, facing the same way. What is seen there then is the garment.
   - An item may forbid hiding under it (`fit.hideSkin: false`, VRMX-W §7). Coverage is computed from
@@ -2156,6 +2161,14 @@ beside a hoodie's collar, and skin through the back of a dress as she walked)
 |---|---|---|
 | D55 | Skin that has come out through a garment is hidden up to its edge (§5.2) | leave the 1.5 cm at every edge as they were: they keep a band of skin at an opening, which nobody misses where the skin already lies outside the cloth; or fit every garment looser, which moves its shape on every body |
 | D55a | Cloth that swings hides the skin under it from 15 cm above its hem | hide nothing under it, as before: her seat came through a dress at each step; or hide everything under it, and a skirt that flies up shows a gap in her legs |
+
+**Ours, in force since 0.60, open to review** (found on 2026-12-26 on a hoodie worn by Spec-M: one saw through the neck,
+a gap of 2 cm² beside the hood. Of 75 characters measured, nearly all had lost some skin that way, most of all under the
+collars of shirts and jackets)
+
+| | What we chose | Alternative |
+|---|---|---|
+| D56 | Covered skin near an opening stays where it can be seen past the clothes, asked by looking from all round (§5.2) | a wider band at every opening: more skin that can come through where cloth lies close, and still too little beside a hood; or a band that widens with the cloth's distance from the skin: right at a straight edge, but a hood's edge runs slantwise round the neck: it saved from a tenth to two fifths of the loss there, and kept more skin everywhere else |
 
 **Proposed for review** (how D42 is written; each has the alternative named)
 
