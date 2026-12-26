@@ -119,6 +119,7 @@ codes, plus its schema findings (`expected.json`, `library`).
 | `invalid/item-state-shows-unknown-mesh.vrmxw` | 6,347 | each show name is a mesh node's | VRMX-W §8, W24, §13 States | item.state |
 | `invalid/item-set-without-own-tag.vrmxw` | 4,209 | every set an item brings requires at least one of the item's own tags | VRMX-W §9, §13 Animations | animations.item-requires |
 | `invalid/item-hide-skin-not-boolean.vrmxw` | 3,586 | fit.hideSkin is true or false | VRMX-W §7, W29 | schema.item |
+| `invalid/item-press-hair-not-boolean.vrmxw` | 3,587 | fit.pressHair is true or false | VRMX-W §7, W60 | schema.item |
 | `invalid/item-lift-not-shoes.vrmxw` | 3,583 | only shoes record a lift | VRMX-W §7.1 | schema.item |
 | `invalid/item-version-newer.vrmxw` | 3,579 | an item format newer than the reader knows is refused | VRMX-W §13 Manifest | schema.item |
 | `invalid/item-unknown-base.vrmxw` | 3,536 | base.sha256 is a published base | VRMX-W §13 Base | base.unknown |

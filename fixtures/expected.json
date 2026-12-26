@@ -925,6 +925,21 @@
       "size": 3586,
       "sha256": "84eb51462937a3c0eafb677478b95c8c91a603d2d2a0a0b503c92a5e13a7ca5a"
     },
+    "invalid/item-press-hair-not-boolean.vrmxw": {
+      "rule": "fit.pressHair is true or false",
+      "section": "VRMXW §7, W60",
+      "codes": [
+        "item.fit"
+      ],
+      "spec": [
+        "schema.item"
+      ],
+      "library": [
+        "item.fit"
+      ],
+      "size": 3587,
+      "sha256": "49b0df72450f436e5dced875c1956ea3dba956ed50b197c35a485ce03992b603"
+    },
     "invalid/item-lift-not-shoes.vrmxw": {
       "rule": "only shoes record a lift",
       "section": "VRMXW §7.1",

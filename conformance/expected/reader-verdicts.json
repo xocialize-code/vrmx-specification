@@ -32,6 +32,7 @@
  "invalid/item-not-on-spec.vrmxw": "refused",
  "invalid/item-pin-skinned-to-body.vrmxw": "refused",
  "invalid/item-pin-without-attach.vrmxw": "refused",
+ "invalid/item-press-hair-not-boolean.vrmxw": "refused",
  "invalid/item-rig-node-missing.vrmxw": "refused",
  "invalid/item-rig-not-humanoid.vrmxw": "refused",
  "invalid/item-set-without-own-tag.vrmxw": "refused",

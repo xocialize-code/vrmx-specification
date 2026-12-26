@@ -167,6 +167,11 @@
           "x-section": "VRMXW §7, W29",
           "x-rule": "hideSkin: false forbids hiding the skin under the item; absent or true, the app decides"
         },
+        "pressHair": {
+          "type": "boolean",
+          "x-section": "VRMXW §7, W60",
+          "x-rule": "pressHair: false forbids pressing the hair under the item; absent or true, the app decides"
+        },
         "madeOn": {
           "type": "object",
           "additionalProperties": {

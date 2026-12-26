@@ -2,8 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.56 (2026-12-23). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed. 0.56: Spec is published in three figures,
+**Status:** draft 0.57 (2026-12-25). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.57: hair no longer comes through a hat: a writer
+may press it down under one in `avatar.vrm` (§5.2, D53). No file changes until it is written again. 0.56 (2026-12-23): Spec is published in three figures,
 the android, Spec-F and Spec-M (§5.1, D52, which replaces D14); the two new ones are shapes of Spec and not bases of their
 own, so no item and no character changes; `body` gains three sliders (EDITS.md §4). 0.55: underwear and swimwear in force
 (D51a to D51f accepted by the operator as written, the same day): the slot `inner` (§7.2), in the schemas, the closet
@@ -470,6 +471,19 @@ Both are UUIDs.
     `avatar.vrm`'s pixels.
   - A writer may instead drop the hidden triangles (an export option), recorded the same way on the
     skin materials whose primitives it trimmed.
+- **Hair under a hat** (D53). A hat is made for a head without hair, with a little room, so hair comes through it. A writer
+  may press the hair down under it in `avatar.vrm`, and only there: the hair piece and its spring chains stay as they are.
+  - A hat is what closes over the head: seen from the middle of the head, at least 85 % of the directions from 50° up meet
+    it. A headband, horns, ears and an open crown are none, and a raised hood is one. Neither its slot nor its type says so.
+  - Under it, hair ends short of its inside, and keeps its order from the scalp outwards. Beside the rim it comes out again
+    gradually. No hair is cut off or left out: what hangs below the brim stays as it is.
+  - Hair well inside the hat takes its weights from the head bone and not from its spring chains, so that it doesn't swing
+    out through the hat.
+  - An ornament that goes with the hair (`origin.withHair`, VRMX-W §11) is pressed with it.
+  - An item may forbid it (`fit.pressHair: false`, VRMX-W §7). It is computed at each write from what is worn, on this
+    head, and never stored in an item.
+  - Each hair material so changed carries `extras.vrmxaPressed: { "by": [<closet entry ids>], "of":
+    "<sha256 of closet.json>" }`. A reader that changes what is worn takes the hair from the bundle again.
 - **It is never left out of date.** Only an app that implements the fitting code may change what
   is worn, and it rewrites `avatar.vrm` when it does (the closet protocol, `CLOSET.md`). An app
   that can't fit shows the character as saved; what it shows on top at run time is its own data.
@@ -2105,6 +2119,14 @@ findings". Each has the alternative named)
 | D52d | Spec-M is `provisional`. His chest, waist and hips are those of a published male figure at the same 0.866; his lengths, neck and arms are our estimate | hold him back until a male figure with all its measurements is at hand |
 | D52e | The figures' values and measurements are one list, `assets/spec/figures.json` (`vrmxa-figures`, version 1), apart from `bases.json` | a `figures` key in `bases.json`, which older readers would skip |
 | D52f | The edit document stays version 7 (EDITS.md §1). An older editor ignores the three keys, reports them, and shows his Waist Size as 1; `avatar.vrm` shows the right body everywhere | version 8, and an older editor opens such a character without any of its edits |
+
+**Ours, in force since 0.57, open to review** (found with ready-made hats on ready-made hair; the operator asked on
+2026-12-25 for hair that doesn't come through)
+
+| | What we chose | Alternative |
+|---|---|---|
+| D53 | The hair under a hat is pressed down in `avatar.vrm` at each write (§5.2). The hat stays an item of its own, which goes with any hair, and the hair piece is not changed | hats made as ornaments of one hairstyle, each fitted to it by hand: right once, and wrong with the next hair; or the hidden hair left out, which leaves the cut ends of its locks to be seen below a close hat |
+| D53a | What closes over the head is a hat, told from its shape | by its type or slot: a raised hood is part of a top, and a headband is `headwear` as a hat is |
 
 **Proposed for review** (how D42 is written; each has the alternative named)
 

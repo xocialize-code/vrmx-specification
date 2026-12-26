@@ -192,6 +192,7 @@ force:**
 | **W57b** | A top hangs out over trousers with no source. Do socks named after that top, and boots over them, still lie over it? | No: they lie under the trousers, which are moved clear of them (2026-12-24) | VRMX-W §7, §15; FITTING.md §5.8 rule 7, §12.23 |
 | **W58** | Where does a thing pinned to the trunk lie on another body, or over clothes? | Against that body and over what is worn, where it is drawn (2026-12-24) | VRMX-W §7, §15; FITTING.md §5.7.1, §12.21 |
 | **W59, W59a** | How is a corset worn over a top, and a skirt that is sewn to one? | By `layer`, 1 or more; its cloth is moved clear of what is under it, and a top does not hang out over it (2026-12-24) | VRMX-W §4, §7, §15; FITTING.md §5.8 rule 7, §12.22 |
+| **D53, W60** | Hair comes through every hat. What does a character's file show? | The hair pressed down under it, computed at each write; an item may forbid it (2026-12-25) | VRMX-A §5.2, §14; VRMX-W §7, §15 |
 
 **Proposed 2026-12-17 for review, and accepted by the operator as written the same day; in force** (from the
 operator's decision of that day that underwear and swimwear are one kind of clothing, made alike, the look saying

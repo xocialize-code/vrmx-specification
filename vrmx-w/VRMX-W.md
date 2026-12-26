@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.53 (2026-12-24). 0.53: what lies under a skirt or trousers with no source doesn't lie over the top that
+**Status:** draft 0.54 (2026-12-25). 0.54: an item may forbid pressing the hair under it, `fit.pressHair: false` (§7; W60; VRMX-A §5.2, D53).
+One optional key; an item without it is as before. 0.53 (2026-12-24): what lies under a skirt or trousers with no source doesn't lie over the top that
 hangs out over them, so boots over socks no longer come through (§7; W57b; FITTING.md §5.8 rule 7). No file changes. 0.52 (the same day): a corset, or a skirt sewn to one, is worn over a top by its `layer`, and is drawn
 clear of it (§4, §7; W59, W59a; FITTING.md §5.8 rule 7). No new key and no file changes. 0.51 (the same day): what is pinned to the trunk and keeps no source, a backpack, lies against the
 character's own body and over what is worn (§5.4, §7; W58; FITTING.md §5.7.1). No file changes. 0.50 (the same day): a garment with no source is drawn clear of the clothes under it that have one, and
@@ -278,7 +279,7 @@ core (W33). The **equip section**:
 | `layer` | no (0) | inner items are fitted first; an outer item clears the inner one; equal layers are fitted in slot order (FITTING.md §5.5). 1 or more in `tops` or `bottoms`: made to be worn over a top, as a cardigan is, a corset, or a skirt sewn to a corset (W46, W59) |
 | `base` | yes | the base it is fitted to, by name and SHA-256, and that base's humanoid type, `species` (absent: `human`). An item is for characters of that species (VRMX-A §5.1) |
 | `rig.humanBones` | yes | humanoid bone name → node index in `model.glb` |
-| `fit` | yes | the item's fit rule: how it is to be adjusted to a body (§7); shoes add `lift` (§7.1); any item may add `hideSkin: false` (§7) |
+| `fit` | yes | the item's fit rule: how it is to be adjusted to a body (§7); shoes add `lift` (§7.1); any item may add `hideSkin: false` or `pressHair: false` (§7) |
 | `attach` | `pin` only | `bone`, the bone it follows; optionally `fingers`, how the hand closes on it (§8, §8.2) |
 | `states` | no | the core's state keys, plus `bone` and `matrix` (§8), and VRMX-I's world keys when the item has a world form (§5.6) |
 | `animations` | no | clips and sets the item brings to a character (§9) |
@@ -585,6 +586,9 @@ For `spec-fit`, four more keys (FITTING.md §6), the last optional:
   what is worn with it. An item may say **`fit.hideSkin: false`** to forbid hiding under it: a sheer
   fabric whose material isn't marked see-through, or a costume meant to show the body's shape. Absent,
   or `true`, the app decides.
+- **Pressing the hair under a hat** (W60). An app that writes a character's `avatar.vrm` may press the hair down under what closes
+  over the head (VRMX-A §5.2). An item may say **`fit.pressHair: false`** to forbid it: one that hair is meant to come through, or
+  a thing worn high over the hair that only looks like a hat. Absent, or `true`, the app decides.
 - Shoes and socks move to `spec-fit` when FITTING.md is extended to the feet (its §1 lists this as
   a later extension).
 
@@ -1001,6 +1005,7 @@ source the builder can read, so by W40 everything over it stayed as it was made:
 | W58 | A backpack is made against Spec's back. Where does it lie on another body, or over clothes? (found with a wardrobe that offers one, 2026-12-24. Ours, in force, open to review, under the operator's words quoted in W55) | **Against the character's own body and over what is worn** (§7; FITTING.md §5.7.1), where it is drawn. No file changes | by its bone alone, and its straps go into longer shoulders; or moved as a whole, tried: still 15 mm in on Spec-F and 36 on Spec-M, whose back is broader too; or made again for each body, which only the tool that made it can do |
 | W59 | A corset goes over a blouse, and a skirt may be sewn to it. How does such an item say so, and what does it lie over? (found with garments sewn from patterns, 2026-12-24. Ours, in force, open to review, under the operator's words quoted in W55) | **By `layer`**, 1 or more, as a top over a top does (W46), now in `bottoms` too. With no source it lies over tops, skirts, trousers and dresses, and is moved clear of those that have one (§7; FITTING.md §5.8 rule 7). A jacket, and a top made to go over a top, lie over it. No file changes | a slot of its own, which a reader would not know; or `outer`, which takes off the jacket |
 | W59a | A top hangs out over a skirt with no source (W57a). Over one with a corset too? | **No**: over one whose `layer` is 1 or more only a top made to go over a top does | it hangs out over the corset as well, which is then not seen |
+| W60 | Hair comes through every hat. How does an item say that it should? (found with ready-made hats on ready-made hair, 2026-12-25. Ours, in force, open to review; hair under a hat is VRMX-A D53) | **`fit.pressHair: false`** (§7), beside `hideSkin` and read the same way. Absent, or `true`, the app decides | a new type or slot for hats that press hair: which things close over the head is seen from their shape, and a hood is part of a top |
 
 **Measured** 2026-12-24 for W59, through the real fitting: the share of the lower garment's points under the corset that lie
 outside it, on Spec, Spec-F and Spec-M. The corset, and the skirt sewn to it, were sewn from patterns on each figure.
