@@ -421,6 +421,22 @@
       "size": 31701,
       "sha256": "7d158a23b5ceff195a0abc9bf5241bd3862eed827025427df0a5c7c2a7764c76"
     },
+    "invalid/animations-both-hands-unknown.vrmxa": {
+      "rule": "bothHands names the hand that holds: rightHand or leftHand",
+      "section": "VRMXA §8.4, D54",
+      "codes": [
+        "animations.clip"
+      ],
+      "spec": [
+        "schema.animations"
+      ],
+      "library": [
+        "animations.clip",
+        "schema.animations"
+      ],
+      "size": 31711,
+      "sha256": "db85caafced8210c88f0668c7ff1d4c1f5052d2e5b12b7cebdb2f9068efe8444"
+    },
     "invalid/animations-slot-clip-missing.vrmxa": {
       "rule": "a slot plays clips that are in clips",
       "section": "VRMXA §8.4",

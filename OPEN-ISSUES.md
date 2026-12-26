@@ -134,7 +134,7 @@ state (I27); a saved game keeps what was taken, worn or not (I28). Also recorded
 **Proposed 2026-12-24 for review**, from the VRMX Engine and VRMX Studio's 3D Builder: the `vehicle` type and its section
 (VRMX-I 0.6, §8.4, I30), with a schema, the checker's rows and fixtures. It closes VRMX-I Q11. And how the parts of an item move
 between states, and how it offers several things to do in one state (VRMX-I 0.7, §7.1 and §8, I31 and I32): text only. And how something is carried that isn't worn (VRMX-I 0.8, §8 and §9, I33): the
-key `carry` of the `take` verb, in the schema too. And where an item belongs in a room (VRMX-I 0.9, §4.1, I34): the key `placement`, in the schema too.
+key `carry` of the `take` verb, in the schema too. And where an item belongs in a room (VRMX-I 0.9, §4.1, I34): the key `placement`, in the schema too. And where a seat's point is, and how bodies of every size sit on it (VRMX-I 0.10, §8.2, I35, 2026-12-25): text only.
 
 **Proposed 2026-12-24 for review**, as VRMX Studio begins to open scenes: **the first draft of VRMX-S** (0.1), with its schemas,
 the checker's rows and `fixtures-vrmxs/`. It answers the outline's six questions (S1 to S6) and adds S7 to S9: the scene document
@@ -193,6 +193,7 @@ force:**
 | **W58** | Where does a thing pinned to the trunk lie on another body, or over clothes? | Against that body and over what is worn, where it is drawn (2026-12-24) | VRMX-W §7, §15; FITTING.md §5.7.1, §12.21 |
 | **W59, W59a** | How is a corset worn over a top, and a skirt that is sewn to one? | By `layer`, 1 or more; its cloth is moved clear of what is under it, and a top does not hang out over it (2026-12-24) | VRMX-W §4, §7, §15; FITTING.md §5.8 rule 7, §12.22 |
 | **D53, W60** | Hair comes through every hat. What does a character's file show? | The hair pressed down under it, computed at each write; an item may forbid it (2026-12-25) | VRMX-A §5.2, §14; VRMX-W §7, §15 |
+| **D54** | A sword is held with both hands, and the clip was made on another figure. How does the other hand stay on it? | The clip says that both hands are on what one of them holds (`bothHands`), and a player puts the other one back where the clip has it (2026-12-25) | VRMX-A §8.1, §8.4, §14 |
 
 **Proposed 2026-12-17 for review, and accepted by the operator as written the same day; in force** (from the
 operator's decision of that day that underwear and swimwear are one kind of clothing, made alike, the look saying

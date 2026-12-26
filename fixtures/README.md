@@ -90,6 +90,7 @@ codes, plus its schema findings (`expected.json`, `library`).
 | `invalid/animations-set-from-missing-item.vrmxa` | 31,725 | a set marked as brought by an item belongs to an item in the closet | CLOSET.md C7 | closet.c7 |
 | `invalid/animations-default-without-idle.vrmxa` | 31,708 | the default set fills idle | VRMX-A §8.2 | schema.animations |
 | `invalid/animations-bad-tag.vrmxa` | 31,701 | a tag is namespace:value, each part [a-z0-9][a-z0-9._-]* | VRMX-A §8.3 | schema.animations |
+| `invalid/animations-both-hands-unknown.vrmxa` | 31,711 | bothHands names the hand that holds: rightHand or leftHand | VRMX-A §8.4, D54 | schema.animations |
 | `invalid/animations-slot-clip-missing.vrmxa` | 31,701 | a slot plays clips that are in clips | VRMX-A §8.4 | animations.slot-clip |
 | `invalid/voice-real-person-without-consent.vrmxa` | 24,998 | a real person's voice says how they agreed (consent) | VRMX-A §9.3, D19 | schema.voices |
 | `invalid/voice-clip-without-transcript.vrmxa` | 24,989 | every clip has its exact transcript | VRMX-A §9.1, D8 | schema.voices |

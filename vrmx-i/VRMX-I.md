@@ -2,14 +2,15 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.9 (2026-12-24), a proposal for review as a whole; how it carries out I20–I22 was accepted by the operator on 2026-12-02 (I23–I25). 0.9 adds the
+**Status:** draft 0.10 (2026-12-25), a proposal for review as a whole; how it carries out I20–I22 was accepted by the operator on 2026-12-02 (I23–I25). 0.10 says where
+a seat's point is and how bodies of every size sit on it (§8.2, I35, proposed for review). It changes no file. 0.9 adds the
 optional key `placement`: whether an item belongs on a floor, on a wall or under a ceiling (§4.1, I34, proposed for review). It changes no file. 0.8 gives the `take` verb the key `carry`: how a
 character carries what it took, a tray for instance (§8, §9, I33, proposed for review). It changes no file. 0.7 says how a part moves between
 two states when it already is where it should end (§7.1, I31), and how an item offers several things to do in one state (§8, I32), both proposed for review: with them two doors of one coach open one by one. It changes no file. 0.6 brought in the
 `vehicle` type and its section (§8.4), which the VRMX Engine drives and VRMX Studio's 3D Builder writes (I30, proposed for review). It changes no file: the vehicles that both have written so far pass as they are. 0.5 gives a
 `.vrmxi` its MIME type and type identifier (§3), which VRMX Studio needed to open one from the Finder (I29, proposed for review). 0.4 filled three
 gaps in taking (§9) that the VRMX Engine met when it moved to 0.3: a character without a closet, a state her own copy of the item lacks, and what a saved game keeps
-(I26–I28, proposed for review). Neither changes any file: every 0.3 file is a 0.9 file. 0.3 rewrote the draft on the item core: VRMX-I is the
+(I26–I28, proposed for review). Neither changes any file: every 0.3 file is a 0.10 file. 0.3 rewrote the draft on the item core: VRMX-I is the
 general item, and a VRMX-W is a VRMX-I with an equip section (I20–I22, decided by the operator). What the item core
 now says is cited, not repeated; `takeable` and the embedded wearable are withdrawn, and taking is rewritten (§9).
 0.2 added the KHR form of each joint (§6.1). Proposed as **game item format version 1**, which has not been released.
@@ -32,7 +33,7 @@ lies on a counter, is taken, and goes into the closet as it is (VRMX-W §5.6, §
 
 **Decided** (§15): VRMX-I is specified here (I1, 2026-11-17). On 2026-12-02 the operator decided that VRMX-I is the
 general item, that a VRMX-W is a VRMX-I with an equip section, and that both are written on one core (I20–I22). That
-supersedes the embedded wearable (I2, AB-D-0252) and withdraws I13–I15; the operator also accepted how this draft carries that out (I23–I25). I3–I19 and I26–I34 are proposed by this draft,
+supersedes the embedded wearable (I2, AB-D-0252) and withdraws I13–I15; the operator also accepted how this draft carries that out (I23–I25). I3–I19 and I26–I35 are proposed by this draft,
 for review. The open questions are in §16.
 
 ---
@@ -526,12 +527,24 @@ item, they stop counting.
 | Key | Meaning |
 |---|---|
 | `points` | one entry per place to sit. A bench has several. Each holds one character |
-| `points[].node` | the node where the character's hips go when seated, facing the node's +Z |
+| `points[].node` | the middle of the place where somebody sits, 2 to 3 cm above the seat, facing the node's +Z: the hips go over it, and the body on the seat |
 | `points[].exit` | the node where the character stands up to, facing its +Z; absent: where it came from |
 
 The engine takes the character to the nearest free point (its `exit`, or the verb's `at`), plays
 `sit`, holds `sitIdle`, and on leaving plays `stand` and returns it to `exit`. A seat that moves (a
 rocking chair, a stool knocked over) carries its points with it.
+
+**Bodies of every size sit on it (I35).** The point belongs to the seat and not to a body, so a maker measures it from the
+seat alone. The engine seats whoever comes by that body's own measures:
+
+- The hip joint goes straight over the point, whatever the character's `sit` clips do with the hips. In many clips the
+  feet stay put and the hips go back by 25 cm or more, so a character whose origin were put under the point would sit
+  behind it, in the chair's back.
+- The underside of the body, thighs level, goes about 2.5 cm under the point, which is on the seat. How much of a body is
+  under its hip joint follows from its size: on seven figures 1.2 to 1.9 m tall it was 5.6 cm and 8 % of the height of
+  the standing hips, within 6 mm.
+- Feet that would go through what is under them stand on it, and the knees come up. Feet that end just above it come down
+  to it, and those farther up hang.
 
 ### 8.3 Spawn points (`spawn`)
 
@@ -793,7 +806,7 @@ and the fixtures follow 0.3 (§13).
 
 **Proposed 2026-12-24, for review**, from the VRMX Engine's vehicles (its proposal of 2026-11-19, brought onto the item
 core) and VRMX Studio's 3D Builder, which writes them (I30), from the 3D Builder's coach with doors (I31, I32), from the engine's sample games, whose
-trays are carried (I33), and from VRMX Studio's Scenes, where rooms are furnished by hand (I34). All of it works this way today.
+trays are carried (I33), and from VRMX Studio's Scenes, where rooms are furnished by hand (I34) and where everybody's own character is to sit down (I35, 2026-12-25). I30 to I34 work this way today, and I35 does in the next version of the VRMX Engine.
 
 | | Question | Proposed | Alternative |
 |---|---|---|---|
@@ -802,6 +815,7 @@ trays are carried (I33), and from VRMX Studio's Scenes, where rooms are furnishe
 | **I32** | How does an item offer several things to do in one state? | **Several verbs, each with its own sensor, the smallest first** (§8). A game that shows one prompt at a time offers what belongs to where the character stands. | A menu of all verbs from anywhere: a game may do that too, but a file can't count on it. |
 | **I33** | How is something carried that isn't worn? | **The `take` verb names an animation, `carry`**, that plays on the upper body while the item is in the inventory (§8, §9). A tray looks carried in every game without a rule in each. | An equip section for every tray: it would then be a `.vrmxw`, fitted to one base model, and go into a closet. Or the game's own business: each game would have to know each tray. |
 | **I34** | How does an app know that a lamp goes under the ceiling? | **An optional key, `placement`**: `floor`, `wall` or `ceiling` (§4.1). It is a word for whoever furnishes a room, and a scene may still put the item anywhere. | A guess from the shape: a picture whose origin is at its middle is found that way, and a lamp or a flat clock isn't. Or a tag: tags are free words, which no reader has to know. |
+| **I35** | Where is a seat's point, and how do a tall and a small character sit on it? | **On the seat, 2 to 3 cm above it, and each by its own measures** (§8.2): the hips over the point, the body on the seat, the feet on the ground where they reach it. No key is added. Files written so far have the point 0 to 4 cm above the seat and stay as they are. | The point is where the hip joint goes: then it is right for one size of body only, 12 cm above the seat for Spec, and every seat ever made would have to move. Or the character's origin 50 cm under the point, as the engine had it: a petite character sat 7 cm deep in the chair, a tall one 4 cm above it, and with most clips everybody sat through its back. |
 
 ## 16. Open questions
 

@@ -2,6 +2,7 @@
  "characters/full.vrmxa": "opens",
  "characters/minimal.vrmxa": "opens",
  "invalid/animations-bad-tag.vrmxa": "refused",
+ "invalid/animations-both-hands-unknown.vrmxa": "refused",
  "invalid/animations-default-without-idle.vrmxa": "refused",
  "invalid/animations-set-from-missing-item.vrmxa": "refused",
  "invalid/animations-slot-clip-missing.vrmxa": "refused",

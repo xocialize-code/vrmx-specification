@@ -2,8 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.57 (2026-12-25). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed. 0.57: hair no longer comes through a hat: a writer
+**Status:** draft 0.58 (2026-12-25). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.58: a clip may say that both hands are on one
+thing, so that they are on every body (`bothHands`, §8.1, §8.4, D54); a file without the key is as it was. 0.57: hair no longer comes through a hat: a writer
 may press it down under one in `avatar.vrm` (§5.2, D53). No file changes until it is written again. 0.56 (2026-12-23): Spec is published in three figures,
 the android, Spec-F and Spec-M (§5.1, D52, which replaces D14); the two new ones are shapes of Spec and not bases of their
 own, so no item and no character changes; `body` gains three sliders (EDITS.md §4). 0.55: underwear and swimwear in force
@@ -1441,6 +1442,12 @@ closet and accessory items that are equipped.*
   was set on: Spec's bare soles, or a character in shoes or with other legs. `groundedFor` records
   that figure. A player whose character differs may set the clip on the floor again for it, or play
   it as stored (D34).
+- **Both hands on one thing hold for one figure, too** (D54). A sword with a long hilt or a staff hangs on one hand. The
+  other one is there only because the clip bends that arm so, and on arms of another length it lands beside the handle, by
+  up to 7 cm. A clip that has both hands on one thing from its first key to its last says so in `bothHands`, by the hand
+  that has the thing. A player whose character differs puts the other hand back: where the clip has it, seen from the first
+  one, on the clip's own skeleton, and turned as there. It does so by the share of the pose that such clips have, so the hand
+  takes hold and lets go as they fade.
 
 ### 8.2 Sets and slots
 
@@ -1524,6 +1531,7 @@ over one an item brought; between two of the same kind, the one listed first in 
 | `clips[].derivedFrom` | `sha256` of the clip this one was made from (§8.1). It need not be in `clips` unless `edit` is set |
 | `clips[].edit` | an editable document beside the clip: `animations/edits/<sha12>.json` (the clip's own `<sha12>`), format `vrmxa-motion-edit`, version 1. Its contents are the writing app's until the format is specified (OPEN-ISSUES G18). Apps that only play ignore it; other writers keep it byte for byte (rule 5) |
 | `clips[].groundedFor` | the figure the clip's floor contact was set for: `base` (the base's sha256), `lift` (metres the figure stands above that base's bare soles: shoes and the body's own lift, FITTING §9) and `edits` (sha256 of the edit document whose body it was, or `null` for the base unedited). Absent means the base's bare feet |
+| `clips[].bothHands` | `rightHand` or `leftHand`: both hands are on what this one holds, all through the clip (§8.1, D54). Absent: they aren't, or nobody has said |
 | `clips[].source`, `licence` | where the clip came from (text), and its licence: a licence block in VRM's terms (`authors`, `licenseUrl`, `allowRedistribution`, `modification`, `commercialUsage`, `creditNotation`, as an item's `meta`, VRMX-W §11), or text as before. A reader accepts both and shows text as it is; only a block can be honoured (§2 rule 6) |
 | `clips[].tracks` | which of `humanoid`, `expressions`, `lookAt` the clip drives |
 | `clips[].from`, `sets[].from` | `id` of the item that brought the clip or set; absent for the character's own |
@@ -2127,6 +2135,13 @@ findings". Each has the alternative named)
 |---|---|---|
 | D53 | The hair under a hat is pressed down in `avatar.vrm` at each write (§5.2). The hat stays an item of its own, which goes with any hair, and the hair piece is not changed | hats made as ornaments of one hairstyle, each fitted to it by hand: right once, and wrong with the next hair; or the hidden hair left out, which leaves the cut ends of its locks to be seen below a close hat |
 | D53a | What closes over the head is a hat, told from its shape | by its type or slot: a raised hood is part of a top, and a headband is `headwear` as a hat is |
+
+**Proposed 2026-12-25 for review**, from the VRMX Engine and the Animation Studio, where characters of every size take up
+poses that were made on Spec
+
+| | Proposal | Alternative |
+|---|---|---|
+| D54 | A clip says that both hands are on one thing, and which one holds it (`clips[].bothHands`, §8.1, §8.4). Where the other hand belongs is read from the clip itself | the place itself in the record, as numbers beside the clip that could say something else than the clip; or a player that guesses it from two hands being close together: folded hands would count, and a staff held wide wouldn't |
 
 **Proposed for review** (how D42 is written; each has the alternative named)
 
