@@ -194,6 +194,7 @@ force:**
 | **W59, W59a** | How is a corset worn over a top, and a skirt that is sewn to one? | By `layer`, 1 or more; its cloth is moved clear of what is under it, and a top does not hang out over it (2026-12-24) | VRMX-W §4, §7, §15; FITTING.md §5.8 rule 7, §12.22 |
 | **D53, W60** | Hair comes through every hat. What does a character's file show? | The hair pressed down under it, computed at each write; an item may forbid it (2026-12-25) | VRMX-A §5.2, §14; VRMX-W §7, §15 |
 | **D54** | A sword is held with both hands, and the clip was made on another figure. How does the other hand stay on it? | The clip says that both hands are on what one of them holds (`bothHands`), and a player puts the other one back where the clip has it (2026-12-25) | VRMX-A §8.1, §8.4, §14 |
+| **D55** | Skin comes through a garment right beside its neckline, and through a dress as she walks. What does a character's file show? | The garment: skin that has come out is hidden up to the edge, and a skirt hides what lies 15 cm or more above its hem (2026-12-26) | VRMX-A §5.2, §14 |
 
 **Proposed 2026-12-17 for review, and accepted by the operator as written the same day; in force** (from the
 operator's decision of that day that underwear and swimwear are one kind of clothing, made alike, the look saying

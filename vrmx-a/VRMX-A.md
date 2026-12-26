@@ -2,8 +2,10 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.58 (2026-12-25). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed. 0.58: a clip may say that both hands are on one
+**Status:** draft 0.59 (2026-12-26). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.59: skin that has come out through a garment is
+hidden up to the garment's edge, and a skirt hides the skin under it well above its hem (§5.2, D55); no file changes until it is
+written again. 0.58: a clip may say that both hands are on one
 thing, so that they are on every body (`bothHands`, §8.1, §8.4, D54); a file without the key is as it was. 0.57: hair no longer comes through a hat: a writer
 may press it down under one in `avatar.vrm` (§5.2, D53). No file changes until it is written again. 0.56 (2026-12-23): Spec is published in three figures,
 the android, Spec-F and Spec-M (§5.1, D52, which replaces D14); the two new ones are shapes of Spec and not bases of their
@@ -462,8 +464,12 @@ Both are UUIDs.
   - It hides only under skinned garments that are opaque where they cover: not under a `BLEND`
     material, and for a `MASK` material only where its picture is solid around the point (not lace,
     mesh or cut-outs).
-  - It doesn't hide under triangles that hang on spring chains the skin doesn't use (skirts, coat tails),
-    nor within 1.5 cm of a garment's open edges (hems, cuffs, necklines) or of bare skin.
+  - Under triangles that hang on spring chains the skin doesn't use (skirts, coat tails) it hides only where they lie
+    over the skin, within 6 cm, and at least 15 cm from the garment's own swinging edge, its hem (D55). The skin nearer to
+    the hem stays, since cloth that flies up shows it.
+  - It doesn't hide within 1.5 cm of a garment's open edges (hems, cuffs, necklines) or of bare skin.
+  - Skin that has come out through a garment is hidden up to the very edge all the same (D55): no cloth lies over it, and
+    the garment is right beneath it, within 6 mm, facing the same way. What is seen there then is the garment.
   - An item may forbid hiding under it (`fit.hideSkin: false`, VRMX-W §7). Coverage is computed from
     the fitted items at each write and never stored in an item.
   - Each skin material so changed carries `extras.vrmxaHidden: { "by": [<closet entry ids>], "of":
@@ -2142,6 +2148,14 @@ poses that were made on Spec
 | | Proposal | Alternative |
 |---|---|---|
 | D54 | A clip says that both hands are on one thing, and which one holds it (`clips[].bothHands`, §8.1, §8.4). Where the other hand belongs is read from the clip itself | the place itself in the record, as numbers beside the clip that could say something else than the clip; or a player that guesses it from two hands being close together: folded hands would count, and a staff held wide wouldn't |
+
+**Ours, in force since 0.59, open to review** (found on 2026-12-26 on characters that agents had dressed: a spot of skin
+beside a hoodie's collar, and skin through the back of a dress as she walked)
+
+| | What we chose | Alternative |
+|---|---|---|
+| D55 | Skin that has come out through a garment is hidden up to its edge (§5.2) | leave the 1.5 cm at every edge as they were: they keep a band of skin at an opening, which nobody misses where the skin already lies outside the cloth; or fit every garment looser, which moves its shape on every body |
+| D55a | Cloth that swings hides the skin under it from 15 cm above its hem | hide nothing under it, as before: her seat came through a dress at each step; or hide everything under it, and a skirt that flies up shows a gap in her legs |
 
 **Proposed for review** (how D42 is written; each has the alternative named)
 
