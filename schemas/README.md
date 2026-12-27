@@ -25,6 +25,7 @@ written (VRMX-A D36, VRMX-W W28, FITTING §12.3) and the appearance editors' lay
 | [`vrmxa-pieces.schema.json`](vrmxa-pieces.schema.json) | the pieces merged into `avatar.vrm`, the glTF root's `extras.vrmxaPieces`, and the terms of imported layers | VRMX-A §5.2, §6.0, D33, D37 |
 | [`vrmxa-hidden.schema.json`](vrmxa-hidden.schema.json) | skin hidden under worn items: a skin material's `extras.vrmxaHidden` in `avatar.vrm` | VRMX-A §5.2, D37 |
 | [`vrmxa-pressed.schema.json`](vrmxa-pressed.schema.json) | hair pressed under a hat: a hair material's `extras.vrmxaPressed` in `avatar.vrm` | VRMX-A §5.2, D53 |
+| [`vrmxa-cloth.schema.json`](vrmxa-cloth.schema.json) | how stiff a garment's fabric is: a material's `extras.vrmxaCloth` in an item's `model.glb`, and in `avatar.vrm` | VRMX-W §5, W61 |
 | [`vrmxw.schema.json`](vrmxw.schema.json) | the item manifest, `vrmxw.json` (item format version 1) | VRMX-W §4–§11 |
 | [`vrmxi.schema.json`](vrmxi.schema.json) | the item manifest, `vrmxi.json` (game item format version 1, draft 0.3); findings are `schema.vrmxi` | VRMX-I §4–§12; item core §3 |
 | [`vrmxs.schema.json`](vrmxs.schema.json) | the scene document in both forms, a project's and a container's (scene format version 1, draft 0.3); findings are `schema.vrmxs` | VRMX-S §4–§11 |

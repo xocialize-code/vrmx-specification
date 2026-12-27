@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.54 (2026-12-25). 0.54: an item may forbid pressing the hair under it, `fit.pressHair: false` (§7; W60; VRMX-A §5.2, D53).
+**Status:** draft 0.55 (2026-12-27). 0.55: a garment may say how stiff its fabric is, `extras.vrmxaCloth` on its materials, for programs
+that move cloth (§5; W61, accepted by the operator the same day). One optional entry; an item without it is as before. 0.54 (2026-12-25): an item may forbid pressing the hair under it, `fit.pressHair: false` (§7; W60; VRMX-A §5.2, D53).
 One optional key; an item without it is as before. 0.53 (2026-12-24): what lies under a skirt or trousers with no source doesn't lie over the top that
 hangs out over them, so boots over socks no longer come through (§7; W57b; FITTING.md §5.8 rule 7). No file changes. 0.52 (the same day): a corset, or a skirt sewn to one, is worn over a top by its `layer`, and is drawn
 clear of it (§4, §7; W59, W59a; FITTING.md §5.8 rule 7). No new key and no file changes. 0.51 (the same day): what is pinned to the trunk and keeps no source, a backpack, lies against the
@@ -170,7 +171,8 @@ once the format leaves draft and used as if registered until then.
 
 ## 4. Manifest (`vrmxw.json`)
 
-All item metadata is here and nowhere else. `model.glb` needs no metadata of its own. The keys every
+All item metadata is here and nowhere else. `model.glb` needs no metadata of its own. One thing about a
+material is kept with it: how stiff its fabric is (§5). The keys every
 item has are the item core's ([item core §3](../shared/ITEM.md#3-manifest)); this section adds the
 equip section and the world form.
 
@@ -311,6 +313,27 @@ glTF viewer can preview it; embedded PNG or JPEG textures; morph targets named i
   | `VRMC_springBone` (and its `extended_collider` and `limit` extensions) | parts that swing |
   | `VRMC_node_constraint` | the item's own nodes that follow humanoid bones (§5.5, W41) |
   | `KHR_texture_transform`, `KHR_materials_emissive_strength` | as in a VRM |
+
+- **How stiff a garment's fabric is** (W61). A material of a worn item may carry `extras.vrmxaCloth`:
+  `stiffness`, from 0, which falls like the lightest silk, to 1, which stands like leather. It is for programs
+  that move cloth; the look doesn't depend on it. It is copied into the character with the material. Absent, a
+  program takes 0.47, a middling cotton.
+
+  ```json
+  "extras": { "vrmxaCloth": { "stiffness": 0.79 } }
+  ```
+
+  The scale is set by these fabrics, not by a measurement on real cloth:
+
+  | Stiffness | Fabric |
+  |---|---|
+  | 0.05 | light silk |
+  | 0.17 | cotton jersey |
+  | 0.30 | light cotton |
+  | 0.48 | linen |
+  | 0.64 | woven wool |
+  | 0.79 | denim |
+  | 0.98 | leather |
 
 - No physics extensions. Colliders and sensors are the world form's (§5.6).
 - Textures: Elena's top is 7.8 MB, of which 7.1 MB is 35 textures.
@@ -822,6 +845,7 @@ core's state keys, licence. A `.vrmxw` adds:
 |---|---|
 | Manifest | `format` is `vrmxw`; every equip key marked required in §4 is present |
 | Model | `model.glb` uses only §5's extensions and carries no physics extension |
+| Fabric | a material's `extras.vrmxaCloth`, when present, has a `stiffness` from 0 to 1 (§5). A warning: the item can be worn all the same |
 | Base | `base.sha256` is a published base, and `base.species` is that base's |
 | Rig | every name in `rig.humanBones` is a VRM 1.0 humanoid bone and every index is a node in the model |
 | Worn | every mesh has a skin; every weighted joint is a mapped humanoid bone or descends from one |
@@ -1006,6 +1030,7 @@ source the builder can read, so by W40 everything over it stayed as it was made:
 | W59 | A corset goes over a blouse, and a skirt may be sewn to it. How does such an item say so, and what does it lie over? (found with garments sewn from patterns, 2026-12-24. Ours, in force, open to review, under the operator's words quoted in W55) | **By `layer`**, 1 or more, as a top over a top does (W46), now in `bottoms` too. With no source it lies over tops, skirts, trousers and dresses, and is moved clear of those that have one (§7; FITTING.md §5.8 rule 7). A jacket, and a top made to go over a top, lie over it. No file changes | a slot of its own, which a reader would not know; or `outer`, which takes off the jacket |
 | W59a | A top hangs out over a skirt with no source (W57a). Over one with a corset too? | **No**: over one whose `layer` is 1 or more only a top made to go over a top does | it hangs out over the corset as well, which is then not seen |
 | W60 | Hair comes through every hat. How does an item say that it should? (found with ready-made hats on ready-made hair, 2026-12-25. Ours, in force, open to review; hair under a hat is VRMX-A D53) | **`fit.pressHair: false`** (§7), beside `hideSkin` and read the same way. Absent, or `true`, the app decides | a new type or slot for hats that press hair: which things close over the head is seen from their shape, and a hood is part of a top |
+| W61 | How does a garment say how its cloth moves? (a program that moves skirts and dresses as cloth took every one for cotton; proposed with a trial of eight fabrics, 2026-12-27, and accepted by the operator as written the same day, in force) | **`extras.vrmxaCloth`** on its materials: `stiffness` (§5) | in the manifest, by the material's name, which the closet would have to copy into the character; weight and stretch beside it, which made no difference in the trial; or a fabric's name from a list |
 
 **Measured** 2026-12-24 for W59, through the real fitting: the share of the lower garment's points under the corset that lie
 outside it, on Spec, Spec-F and Spec-M. The corset, and the skirt sewn to it, were sewn from patterns on each figure.

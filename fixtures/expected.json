@@ -23,6 +23,12 @@
       "size": 6722,
       "sha256": "e6d1ba4634d3879aefd0d09bb4b4b45ea21742bc4a4a44ba7e357b5eb18301eb"
     },
+    "items/worn-fabric.vrmxw": {
+      "what": "the worn top, whose materials say how stiff their fabric is: denim, 0.79",
+      "covers": "VRMXW §5, W61",
+      "size": 6734,
+      "sha256": "f0a99a400e7b6fe2d74127636aa58658fdadd0ea450271367a717c7abafb6a56"
+    },
     "items/pinned.vrmxw": {
       "what": "a hat pinned to the head",
       "covers": "VRMXW §5.4, §8",
