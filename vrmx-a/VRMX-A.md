@@ -2,8 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.60 (2026-12-26). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed. 0.60: covered skin that is seen past an opening
+**Status:** draft 0.61 (2026-12-29). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.61: what of a garment lies unseen under another one
+round the shoulders may be left out of `avatar.vrm`, as covered skin is (§5.2, D57); no file changes until it is written again. 0.60: covered skin that is seen past an opening
 stays, such as the neck beside a hood (§5.2, D56); no file changes until it is written again. 0.59: skin that has come out through a garment is
 hidden up to the garment's edge, and a skirt hides the skin under it well above its hem (§5.2, D55); no file changes until it is
 written again. 0.58: a clip may say that both hands are on one
@@ -483,6 +484,17 @@ Both are UUIDs.
     `avatar.vrm`'s pixels.
   - A writer may instead drop the hidden triangles (an export option), recorded the same way on the
     skin materials whose primitives it trimmed.
+- **Clothes hidden under other clothes** (D57). Garments worn over each other fold in at the armpit when an arm comes down, never
+  quite alike, and the one beneath comes out through the one above. A writer may leave out what of a garment lies unseen
+  under one worn over it, round the shoulders and along the arms, in `avatar.vrm` and only there: the item in the closet stays whole.
+  - It asks what it asks of skin: the garment over it is skinned, opaque and solid there, doesn't swing and doesn't forbid
+    hiding (`fit.hideSkin: false`); the place is well away from that garment's open edges (5 cm); and nobody sees it past the
+    clothes from anywhere round her. Which garment is over which follows the order they are fitted in.
+  - It drops the triangles that are covered at all their corners, and records it on each material whose primitives it trimmed:
+    `extras.vrmxaHidden`, where `by` lists the garments over it.
+  - An edge that is covered this way, such as a T-shirt's sleeve under a jacket's, is no opening for the skin either. Skin
+    that looks at cloth left out is hidden with it.
+  - Elsewhere on her it leaves nothing out: a skirt under a jacket's hem, or trousers under a robe, show as soon as she moves.
 - **Hair under a hat** (D53). A hat is made for a head without hair, with a little room, so hair comes through it. A writer
   may press the hair down under it in `avatar.vrm`, and only there: the hair piece and its spring chains stay as they are.
   - A hat is what closes over the head: seen from the middle of the head, at least 85 % of the directions from 50° up meet
@@ -2169,6 +2181,13 @@ collars of shirts and jackets)
 | | What we chose | Alternative |
 |---|---|---|
 | D56 | Covered skin near an opening stays where it can be seen past the clothes, asked by looking from all round (§5.2) | a wider band at every opening: more skin that can come through where cloth lies close, and still too little beside a hood; or a band that widens with the cloth's distance from the skin: right at a straight edge, but a hood's edge runs slantwise round the neck: it saved from a tenth to two fifths of the loss there, and kept more skin everywhere else |
+
+**Ours, in force since 0.61, open to review** (found on 2026-12-28 on a sewn cardigan and an open jacket: with every step
+a patch of the shirt came out in front of the armpit)
+
+| | What we chose | Alternative |
+|---|---|---|
+| D57 | What of a garment lies unseen under another one, round the shoulders and along the arms, is left out of `avatar.vrm` (§5.2) | weights that make the two fold alike: what keeps a shirt in with the arms down brings it out with the arms up, and the best of those tried left a quarter to all of it; or looser garments over, which hang badly; or leaving out all that is covered anywhere, which shows gaps at every hem that lifts |
 
 **Proposed for review** (how D42 is written; each has the alternative named)
 

@@ -197,6 +197,7 @@ force:**
 | **D55** | Skin comes through a garment right beside its neckline, and through a dress as she walks. What does a character's file show? | The garment: skin that has come out is hidden up to the edge, and a skirt hides what lies 15 cm or more above its hem (2026-12-26) | VRMX-A §5.2, §14 |
 | **D56** | A hood stands off the neck, and the skin beside it was hidden: one saw through her. Which covered skin stays? | What can be seen past the clothes near an opening, asked by looking from all round (2026-12-26) | VRMX-A §5.2, §14 |
 | **W61** | A garment doesn't say what it is made of, and a program that moves it as cloth takes all for cotton. How does it say so? | How stiff its fabric is, `extras.vrmxaCloth` on its materials (accepted by the operator as written, 2026-12-27) | VRMX-W §4, §5, §13, §15 |
+| **D57** | Two garments fold in at the armpit, never quite alike, and a shirt comes out through a jacket with every step. What does a character's file show? | The jacket: what of the shirt lies unseen under it, round the shoulders and along the arms, is left out (2026-12-29) | VRMX-A §5.2, §14 |
 
 **Proposed 2026-12-17 for review, and accepted by the operator as written the same day; in force** (from the
 operator's decision of that day that underwear and swimwear are one kind of clothing, made alike, the look saying
