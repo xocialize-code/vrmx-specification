@@ -2,8 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.61 (2026-12-29). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed. 0.61: what of a garment lies unseen under another one
+**Status:** draft 0.62 (2026-12-29). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.62: skin that comes out through a garment only as
+the arms hang is hidden too (§5.2, D58); no file changes until it is written again. 0.61: what of a garment lies unseen under another one
 round the shoulders may be left out of `avatar.vrm`, as covered skin is (§5.2, D57); no file changes until it is written again. 0.60: covered skin that is seen past an opening
 stays, such as the neck beside a hood (§5.2, D56); no file changes until it is written again. 0.59: skin that has come out through a garment is
 hidden up to the garment's edge, and a skirt hides the skin under it well above its hem (§5.2, D55); no file changes until it is
@@ -476,6 +477,12 @@ Both are UUIDs.
     and other cut-outs. Skin that has come out through a garment (the next rule) isn't kept for it.
   - Skin that has come out through a garment is hidden up to the very edge all the same (D55): no cloth lies over it, and
     the garment is right beneath it, within 6 mm, facing the same way. What is seen there then is the garment.
+  - Skin round the shoulders that comes out only as the arms hang is hidden too (D58), also next to bare skin. Clothes are
+    fitted with the arms straight out, and in front of the armpit they fold in when an arm comes down. A writer poses the
+    shoulders and upper arms as in standing, walking and running, looks from all round, and hides what is seen there in front
+    of cloth that faces the same way within 2 cm behind it. It asks this only of skin that a garment lies over with the arms
+    out and that is 7 cm or more from an opening, where the cloth over it is 5 cm or more from one. A garment's edge that
+    lies on another garment, within 3 cm, is no opening here: past a corset's upper edge the blouse goes on.
   - An item may forbid hiding under it (`fit.hideSkin: false`, VRMX-W §7). Coverage is computed from
     the fitted items at each write and never stored in an item.
   - Each skin material so changed carries `extras.vrmxaHidden: { "by": [<closet entry ids>], "of":
@@ -2188,6 +2195,13 @@ a patch of the shirt came out in front of the armpit)
 | | What we chose | Alternative |
 |---|---|---|
 | D57 | What of a garment lies unseen under another one, round the shoulders and along the arms, is left out of `avatar.vrm` (§5.2) | weights that make the two fold alike: what keeps a shirt in with the arms down brings it out with the arms up, and the best of those tried left a quarter to all of it; or looser garments over, which hang badly; or leaving out all that is covered anywhere, which shows gaps at every hem that lifts |
+
+**Ours, in force since 0.62, open to review** (found on 2026-12-28 on a blouse with short puffed sleeves: with every step
+up to 17 cm² of her skin showed in front of the sleeve)
+
+| | What we chose | Alternative |
+|---|---|---|
+| D58 | Skin that comes out through a garment only as the arms hang is hidden, asked by hanging them (§5.2) | smaller distances to an opening for all covered skin: they cured the blouse too, but with the arms up one looked into a T-shirt's sleeve at up to 8 cm² of missing skin; or telling a close cuff from a wide one by its distance from the arm: a puffed sleeve's cuff stands 26 to 44 mm off under the arm, a robe's wide sleeve 21, so that doesn't tell them apart |
 
 **Proposed for review** (how D42 is written; each has the alternative named)
 
