@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** version 0.35 (2026-12-24): what lies under a skirt or trousers without a source doesn't lie over the top that hangs
+**Status:** version 0.36 (2026-12-30): a boot's shaft under trousers without a source is drawn close on the leg before they are cleared of it
+(§5.8 rule 7; VRMX-W W57c, in force, open to review). 0.35 (2026-12-24): what lies under a skirt or trousers without a source doesn't lie over the top that hangs
 out over them (§5.8 rule 7; VRMX-W W57b, in force, open to review). 0.34 (the same day): a garment without a source whose `layer` is 1 or more, a corset, lies over a top, a
 skirt, trousers and a dress (§5.8 rule 7; VRMX-W W59, in force, open to review). 0.33 (the same day): what is pinned to the trunk is laid against the body and over what is worn (§5.7.1;
 VRMX-W W58, in force, open to review). 0.32 (the same day): a garment without a source is cleared of the clothes under it that have one, and a
@@ -641,6 +642,12 @@ a T-shirt's hem under a skirt's waistband, at Slender +1 with Waist Size −1, w
      - Nor do three in a circle: what a skirt, trousers or a one-piece without a source lies over doesn't lie over a top
        that hangs out over it, whatever their layers and order say. So socks named after a T-shirt, and boots over those
        socks, are under the trousers, and the trousers are cleared of them (W57b).
+     - **A boot's shaft gives way first** (VRMX-W W57c). Under a garment without a source that goes round each leg, trousers
+       or a one-piece with legs, footwear with a source is drawn close on the leg where that garment hides it: from 3 cm
+       above its hem, measured on the same side of the leg, by more and more, and from 9 cm all the way, 4 mm off the skin.
+       The garment is cleared of it as it then is. Below that the boot is as it was, for it is seen from below and as a foot
+       comes up. Not under a skirt, not footwear that ends lower than 9 cm above the hem, and not when the character
+       switched the automatic fit off for the boot. The item is not changed, and without the garment over it, it is drawn as made.
      - The way out is the cloth's own at the shoulders, level from the hips down, and out from the leg on trousers, where
        what is on the other leg is not in the way. Places within 12 mm of each other move together, so a lapel stays on
        its front; a button or a bow's knot moves whole with the cloth it is on.
@@ -962,6 +969,15 @@ Decided 2026-11-18, from writing the measurements schema (`vrmxa-core/SPEC-QUEST
 | # | Where | 0.4 | 0.5 |
 |---|---|---|---|
 | 82 | §4.5 | the example shows `"axis": "y"`; the values aren't listed | `y` for torso and leg stations, `arm` for arm stations |
+
+## 12.24 Changes from version 0.35
+
+2026-12-30, in force, open to review (VRMX-W W57c). No file changes; a character that wears boots with a source under
+trousers without one is drawn differently.
+
+| | Where | 0.35 | 0.36 |
+|---|---|---|---|
+| W57c | §5.8 rule 7 | trousers without a source were cleared of a boot as wide as it was made, and stood out over its top at the calf | where they hide it, the boot is drawn close on the leg first |
 
 ## 12.23 Changes from version 0.34
 

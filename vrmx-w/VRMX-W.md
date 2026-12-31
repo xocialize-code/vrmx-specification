@@ -2,7 +2,8 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md); rules shared by every item are in the [item core](../shared/ITEM.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose, then rewritten on the item core the same day.
 
-**Status:** draft 0.55 (2026-12-27). 0.55: a garment may say how stiff its fabric is, `extras.vrmxaCloth` on its materials, for programs
+**Status:** draft 0.56 (2026-12-30). 0.56: a boot's shaft under trousers with no source is drawn close on the leg, so the trousers don't stand out over
+it (§7; W57c; FITTING.md §5.8 rule 7). No file changes. 0.55 (2026-12-27): a garment may say how stiff its fabric is, `extras.vrmxaCloth` on its materials, for programs
 that move cloth (§5; W61, accepted by the operator the same day). One optional entry; an item without it is as before. 0.54 (2026-12-25): an item may forbid pressing the hair under it, `fit.pressHair: false` (§7; W60; VRMX-A §5.2, D53).
 One optional key; an item without it is as before. 0.53 (2026-12-24): what lies under a skirt or trousers with no source doesn't lie over the top that
 hangs out over them, so boots over socks no longer come through (§7; W57b; FITTING.md §5.8 rule 7). No file changes. 0.52 (the same day): a corset, or a skirt sewn to one, is worn over a top by its `layer`, and is drawn
@@ -590,7 +591,8 @@ For `spec-fit`, four more keys (FITTING.md §6), the last optional:
   a top made to go over a top is built over that garment's mesh as fitted (W53), and a top over a skirt or trousers
   that keep no source is built out over them, and what is on the legs under such a skirt or trousers doesn't count as over
   that top (W57a, W57b); a tail stays as it was made (W40). The other way round, a garment
-  that keeps no source is moved clear of the clothes under it that keep theirs (W57). One in `tops` or `bottoms` with a
+  that keeps no source is moved clear of the clothes under it that keep theirs (W57), and a boot's shaft that such
+  trousers hide is drawn close on the leg first (W57c). One in `tops` or `bottoms` with a
   `layer` of 1 or more, a corset or a skirt sewn to one, lies over a top, a skirt, trousers and a dress as well, and a top
   does not hang out over it (W59).
 - **What is pinned to the trunk** (W58; FITTING.md §5.7.1): an item of kind `pin` whose `attach.bone` is `hips`, `spine`,
@@ -1026,6 +1028,7 @@ source the builder can read, so by W40 everything over it stayed as it was made:
 | W57 | A garment with no source is worn over clothes that have one, a sewn jacket over a T-shirt from a recipe: which gives way? (measured with a wardrobe that offers both, 2026-12-24. Ours, in force, open to review, under the operator's words quoted in W55) | **The one with no source, where it is drawn** (§7; FITTING.md §5.8 rule 7): its cloth is moved out of what is under it, and nothing else about it changes. No file changes | the clothes under it are made smaller, which shows wherever the jacket is open; or the jacket is sewn again over them, which only the tool that sewed it can do, and a file from elsewhere has none |
 | W57a | And a top over a skirt or trousers with no source, which W53e left as made? | **It hangs out over them**, whatever its source says and whichever was put on first | it stays as made: up to a fifth of the waistband came through; or it is worn in, for which the waistband would have to give way |
 | W57b | Socks and leggings named after a top lie over it by layer and order, and boots lie over the socks. Do they still, where the top hangs out over trousers with no source? (found when somebody put on a blouse, socks, boots and then sewn trousers, 2026-12-24. Ours, in force, open to review, under the operator's words quoted in W55) | **No:** what such trousers, skirt or dress lies over doesn't lie over the top that hangs out over it. No file changes | the three lie over each other in a circle; the trousers were then not cleared of the boots, and up to 46 % of a boot stood outside them |
+| W57c | Trousers with no source are moved clear of the boots under them (W57). They then stand out at the calf over the boot's top, and their edge is lumpy from there down. Which gives way? (the operator asked for trousers over boots without the bulge, 2026-12-30; the way is ours, in force, open to review) | **The boot, where the trousers hide it** (§7; FITTING.md §5.8 rule 7): its shaft is drawn close on the leg, where it is drawn. The item is not changed, and no file changes | the push of the trousers is spread further up and down, and they are as wide as the boot all the way; or the shaft is left out of `avatar.vrm`, as cloth under other cloth is at the shoulders (VRMX-A D57), which a live view that moves vertices only can't show |
 | W58 | A backpack is made against Spec's back. Where does it lie on another body, or over clothes? (found with a wardrobe that offers one, 2026-12-24. Ours, in force, open to review, under the operator's words quoted in W55) | **Against the character's own body and over what is worn** (§7; FITTING.md §5.7.1), where it is drawn. No file changes | by its bone alone, and its straps go into longer shoulders; or moved as a whole, tried: still 15 mm in on Spec-F and 36 on Spec-M, whose back is broader too; or made again for each body, which only the tool that made it can do |
 | W59 | A corset goes over a blouse, and a skirt may be sewn to it. How does such an item say so, and what does it lie over? (found with garments sewn from patterns, 2026-12-24. Ours, in force, open to review, under the operator's words quoted in W55) | **By `layer`**, 1 or more, as a top over a top does (W46), now in `bottoms` too. With no source it lies over tops, skirts, trousers and dresses, and is moved clear of those that have one (§7; FITTING.md §5.8 rule 7). A jacket, and a top made to go over a top, lie over it. No file changes | a slot of its own, which a reader would not know; or `outer`, which takes off the jacket |
 | W59a | A top hangs out over a skirt with no source (W57a). Over one with a corset too? | **No**: over one whose `layer` is 1 or more only a top made to go over a top does | it hangs out over the corset as well, which is then not seen |
@@ -1092,6 +1095,20 @@ over them. The share of each that lies outside the trousers, looked at from the 
 
 Walking, running, sitting down, dancing, kicking and crouching, with boots, knee-high boots and low shoes: 0.1 % at most. The
 front hem of the trousers stands 49 to 62 mm further forward, over the instep.
+
+**Measured** 2026-12-30 for W57c, through the real fitting: how far sewn trousers go out, more than 12 cm above their hem, from
+where they hang without footwear, on Spec, Spec-F and Spec-M.
+
+| Under the trousers | Before | After |
+|---|---|---|
+| boots | 29 to 33 mm | 10 to 15 mm |
+| ankle boots | 15 to 27 mm | 9 to 14 mm |
+| wide knee-high boots | 63 to 65 mm | 13 to 20 mm |
+| low shoes | 7 to 10 mm | the same |
+
+Standing, 0.1 to 0.6 % of the boots and ankle boots shows through the trousers, where it was 0.1 to 0.5 %; of wide knee-high
+boots 0.7 to 1.2 %, where it was 0.4 to 0.8 %. With boots, on eight figures standing, walking, running, dancing, with the arms
+up and sitting down on the floor, no more shows through than before.
 
 **Measured** 2026-12-22 for the proposal, in a script beside the reference library, with the builder's own push: garments sewn from flat
 patterns and draped, under the builder's, on Spec and on thin, heavy and tall bodies. The share is of the upper garment's vertices
