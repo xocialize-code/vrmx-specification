@@ -200,6 +200,7 @@ force:**
 | **W61** | A garment doesn't say what it is made of, and a program that moves it as cloth takes all for cotton. How does it say so? | How stiff its fabric is, `extras.vrmxaCloth` on its materials (accepted by the operator as written, 2026-12-27) | VRMX-W §4, §5, §13, §15 |
 | **D57** | Two garments fold in at the armpit, never quite alike, and a shirt comes out through a jacket with every step. What does a character's file show? | The jacket: what of the shirt lies unseen under it, round the shoulders and along the arms, is left out (2026-12-29) | VRMX-A §5.2, §14 |
 | **D58** | Clothes are fitted with the arms straight out, and as an arm hangs, skin comes out in front of a short sleeve. What does a character's file show? | The garment: skin round the shoulders that comes out as the arms hang is hidden, asked by hanging them as in standing, walking and running (2026-12-29) | VRMX-A §5.2, §14 |
+| **D59** | In a stride a skirt comes out through the long coat over it, because both layers fold over between the legs. What does a character's file show? | The coat: what of the skirt lies unseen under it, below the hip joints, is left out (2026-12-31) | VRMX-A §5.2, §14 |
 
 **Proposed 2026-12-17 for review, and accepted by the operator as written the same day; in force** (from the
 operator's decision of that day that underwear and swimwear are one kind of clothing, made alike, the look saying

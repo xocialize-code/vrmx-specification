@@ -2,8 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.62 (2026-12-29). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed. 0.62: skin that comes out through a garment only as
+**Status:** draft 0.63 (2026-12-31). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.63: what of a skirt lies unseen under a long coat may
+be left out of `avatar.vrm` too (§5.2, D59); no file changes until it is written again. 0.62: skin that comes out through a garment only as
 the arms hang is hidden too (§5.2, D58); no file changes until it is written again. 0.61: what of a garment lies unseen under another one
 round the shoulders may be left out of `avatar.vrm`, as covered skin is (§5.2, D57); no file changes until it is written again. 0.60: covered skin that is seen past an opening
 stays, such as the neck beside a hood (§5.2, D56); no file changes until it is written again. 0.59: skin that has come out through a garment is
@@ -501,7 +502,18 @@ Both are UUIDs.
     `extras.vrmxaHidden`, where `by` lists the garments over it.
   - An edge that is covered this way, such as a T-shirt's sleeve under a jacket's, is no opening for the skin either. Skin
     that looks at cloth left out is hidden with it.
-  - Elsewhere on her it leaves nothing out: a skirt under a jacket's hem, or trousers under a robe, show as soon as she moves.
+  - Elsewhere on her it leaves nothing out, but for a skirt under a long coat (next): a skirt under a jacket's hem, or trousers
+    under a robe, show as soon as she moves.
+- **A skirt under a long coat** (D59). In a stride the cloth between the legs is sheared until it folds over, in both layers, and
+  the skirt comes out through the coat in stripes. A writer may leave out of `avatar.vrm`, in the same way and with the same
+  record, what of the skirt lies under the coat below the hip joints.
+  - A long coat is any garment worn over a skirt that hangs at least 18 cm below the hip joints behind her. An apron is none, nor is a long shirt tucked into the skirt.
+    With the skirt goes the tail of a shirt that lies under both. What passes between the legs (trousers, briefs, a bodysuit)
+    stays whole: it follows them.
+  - What lies near the coat's hem (4 cm) stays, unless it ends above the hem all round, and so does what lies near the coat's
+    upright edges (5 cm). Under a coat that hangs open, everything stays that somebody sees past it from round her, from 17°
+    below to 39° above, its inside too, and what lies within 2 cm of that.
+  - A coat covers here even if it swings, since it lies over cloth, not over skin: coat and skirt may hang from the same spring chains.
 - **Hair under a hat** (D53). A hat is made for a head without hair, with a little room, so hair comes through it. A writer
   may press the hair down under it in `avatar.vrm`, and only there: the hair piece and its spring chains stay as they are.
   - A hat is what closes over the head: seen from the middle of the head, at least 85 % of the directions from 50° up meet
@@ -2202,6 +2214,13 @@ up to 17 cm² of her skin showed in front of the sleeve)
 | | What we chose | Alternative |
 |---|---|---|
 | D58 | Skin that comes out through a garment only as the arms hang is hidden, asked by hanging them (§5.2) | smaller distances to an opening for all covered skin: they cured the blouse too, but with the arms up one looked into a T-shirt's sleeve at up to 8 cm² of missing skin; or telling a close cuff from a wide one by its distance from the arm: a puffed sleeve's cuff stands 26 to 44 mm off under the arm, a robe's wide sleeve 21, so that doesn't tell them apart |
+
+**Ours, in force since 0.63, open to review** (found on 2026-12-31 on sewn cardigans and jackets made longer: in a stride up to
+300 cm² of the skirt came out through the coat)
+
+| | What we chose | Alternative |
+|---|---|---|
+| D59 | What of a skirt lies unseen under a long coat is left out of `avatar.vrm` below the hip joints (§5.2) | more room between the two: what comes out comes out farther; or weights: hanging both from the same spring chains cures a pleated skirt, not a plain one; or leaving it out round an open front as well, where one sees the cut edge even as she stands |
 
 **Proposed for review** (how D42 is written; each has the alternative named)
 
