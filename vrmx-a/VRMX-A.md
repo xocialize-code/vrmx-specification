@@ -2,8 +2,9 @@
 
 **Part of:** the VRMX family of specifications ([README](../README.md)). Rules shared by every format are listed in [VRMX.md](../VRMX.md). Brought over from the VRMXA specification at commit `bde6964` on 2026-12-02 with the formats renamed in prose; the normative text is unchanged.
 
-**Status:** draft 0.63 (2026-12-31). Proposed as **bundle version 5**. This is a base to build Avatar
-Studio against; details are expected to change as the app is developed. 0.63: what of a skirt lies unseen under a long coat may
+**Status:** draft 0.64 (2027-01-01). Proposed as **bundle version 5**. This is a base to build Avatar
+Studio against; details are expected to change as the app is developed. 0.64: an edge that lies on its own
+garment, such as a pocket's, is no opening where skin is hidden (§5.2, D60); no file changes until it is written again. 0.63: what of a skirt lies unseen under a long coat may
 be left out of `avatar.vrm` too (§5.2, D59); no file changes until it is written again. 0.62: skin that comes out through a garment only as
 the arms hang is hidden too (§5.2, D58); no file changes until it is written again. 0.61: what of a garment lies unseen under another one
 round the shoulders may be left out of `avatar.vrm`, as covered skin is (§5.2, D57); no file changes until it is written again. 0.60: covered skin that is seen past an opening
@@ -472,6 +473,10 @@ Both are UUIDs.
     over the skin, within 6 cm, and at least 15 cm from the garment's own swinging edge, its hem (D55). The skin nearer to
     the hem stays, since cloth that flies up shows it.
   - It doesn't hide within 1.5 cm of a garment's open edges (hems, cuffs, necklines) or of bare skin.
+  - An edge is no opening where the same garment goes on beneath it or right over it, within 1.5 cm (D60): a pocket sewn on a
+    front, or the tip of a turned-down collar. Skin beside it is hidden like any other. Two kinds of edge stay openings all the
+    same: one that lies on cloth that swings, or swings itself, since the two part as she moves; and one within 6 cm of bare skin. A
+    turned-down collar has no edge where one looks in, at its fold, and it shifts as the arms hang.
   - Within 10 cm of an open edge it doesn't hide skin that somebody can see past the clothes either (D56): a hood or a
     collar stands off the neck, and cloth lies over the skin there without covering it from every side. A writer looks from
     all round, from a little below her to well above, with the clothes and her own body in the way; one sees through lace
@@ -2221,6 +2226,13 @@ up to 17 cm² of her skin showed in front of the sleeve)
 | | What we chose | Alternative |
 |---|---|---|
 | D59 | What of a skirt lies unseen under a long coat is left out of `avatar.vrm` below the hip joints (§5.2) | more room between the two: what comes out comes out farther; or weights: hanging both from the same spring chains cures a pleated skirt, not a plain one; or leaving it out round an open front as well, where one sees the cut edge even as she stands |
+
+**Ours, in force since 0.64, open to review** (found on 2027-01-01 on shirts from drafted patterns, whose pockets are pieces of
+their own: up to 11 cm² of her skin came through the shirt beside a pocket as she moved)
+
+| | What we chose | Alternative |
+|---|---|---|
+| D60 | An edge that lies on its own garment is no opening, unless the cloth swings or bare skin is within 6 cm (§5.2) | without the 6 cm: a sliver of her neck was missing behind every collar, seen from above; or every free edge an opening, as until 0.63: a band of skin stays under each pocket, amid the cloth |
 
 **Proposed for review** (how D42 is written; each has the alternative named)
 
